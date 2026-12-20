@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tripcalc-1ut.pages.dev/sitemap.xml
+Sitemap: https://tripcalc.kr/sitemap.xml

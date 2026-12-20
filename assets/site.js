@@ -1,4 +1,6 @@
 /* 여행계산소 공통 스크립트: 광고, 제휴 링크, 환율 */
+/* 옛 주소(pages.dev)나 www로 들어오면 대표 주소 tripcalc.kr로 보내기 */
+(function(){var h=location.hostname;if(h==="tripcalc-1ut.pages.dev"||h==="www.tripcalc.kr"){location.replace("https://tripcalc.kr"+location.pathname+location.search+location.hash);}})();
 {
 const S = window.SITE || {};
 const TC = window.TC = {};

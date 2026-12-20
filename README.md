@@ -22,13 +22,12 @@
 ## 해선님이 하실 일 (제가 대신 못 하는 것만 모았어요)
 
 ### 1단계. 사이트 올리기 ✅ 완료 (2026-12-21)
-- 주소: **https://tripcalc-1ut.pages.dev**
+- 대표 주소: **https://tripcalc.kr**
 - 이 깃허브 저장소(`tripcalc`)와 Cloudflare Pages가 연결돼 있어요. Claude가 여기에 파일을 올리면 1~2분 뒤 사이트가 자동으로 바뀌어요.
+- 옛 주소(`tripcalc-1ut.pages.dev`)나 `www.tripcalc.kr`로 들어오면 자동으로 `tripcalc.kr`로 넘어가요.
 
-### 2단계. 내 도메인 붙이기 (선택, 10분)
-- 지금 주소로도 검색 등록과 수익화가 다 돼요. 더 외우기 쉬운 주소를 원할 때만 하면 돼요.
-- 가비아, Cloudflare 같은 곳에서 도메인을 사요. 보통 1년에 1~2만 원대예요. 예: `tripcalc.kr`, `yeohaengcalc.com`
-- Cloudflare Pages 프로젝트의 **사용자 지정 도메인**에서 연결하고, 산 주소를 Claude에게 알려 주세요. 사이트 안 주소를 다 바꿔 드릴게요.
+### 2단계. 도메인 ✅ 완료 (2026-12-21)
+- `tripcalc.kr`: 가비아에서 구매, 네임서버는 Cloudflare(`pola`, `randy`)로 변경. 연장 결제는 매년 가비아에서 해야 해요.
 
 ### 3단계. 검색에 나오게 등록 (15분)
 - **구글 서치 콘솔**(search.google.com/search-console)에 사이트 등록 → `sitemap.xml` 제출
