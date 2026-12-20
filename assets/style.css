@@ -1,0 +1,60 @@
+:root{color-scheme:light dark;--bg:light-dark(#faf6ef,#14161b);--card:light-dark(#fff,#1e2128);--ink:light-dark(#1b1b1f,#f2efe9);--mut:light-dark(#66625b,#a9a59d);--line:light-dark(#e7e0d4,#30343d);--pri:#1d4fb8;--pri2:#163f94;--acc:#ff5a36;--ok:#1f9d6b;--soft:light-dark(#eaf0fd,#1d2740)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:clamp(24px,3.6vw,32px);margin-top:1.4em}h3{font-size:21px;margin-top:1.2em}
+a{color:var(--pri)}:root[data-theme=dark] a{color:#9db8ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) a{color:#9db8ff}}
+p{margin:0 0 1em}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px;font-weight:700}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.nav{background:var(--pri2);color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:6px 18px;min-height:56px;flex-wrap:wrap;padding-block:6px}
+.nav a{color:#fff;text-decoration:none;font-size:15px}
+.nav .logo{font:400 22px/1 "Black Han Sans",sans-serif;margin-right:auto}
+.hero{background:var(--pri);color:#fff;padding:32px 0 88px}
+.hero p{max-width:640px;opacity:.92;font-size:17px}
+.hero a{color:#fff}
+.lift{margin-top:-60px;position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 10px 30px #0000000f}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px;font-weight:500}
+.inp{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);color:var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px}
+.btn{background:var(--pri);color:#fff}
+.btn-ghost{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.btn-warn{background:light-dark(#fff1ec,#3a2420);color:var(--acc)}
+.big{font:400 clamp(28px,5vw,40px)/1.1 "Black Han Sans",sans-serif;color:light-dark(var(--pri2),#cfdcff)}
+.note{font-size:14px;color:var(--mut)}
+.err{color:var(--acc);font-size:14px;min-height:20px}
+.article{max-width:760px}
+.article li{margin-bottom:.4em}
+.box{background:var(--soft);border-radius:16px;padding:16px 18px;margin:1em 0}
+.warn{background:light-dark(#fff1ec,#3a2420);border-radius:16px;padding:16px 18px;margin:1em 0}
+.bars{display:grid;gap:8px;margin-top:12px}
+.bars div{display:grid;grid-template-columns:6em minmax(0,1fr) 7.5em;gap:8px;align-items:center;font-size:14px}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pri);border-radius:6px}
+.bars .v{text-align:end;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start}
+td.n,th.n{text-align:end;white-space:nowrap}
+.aff{display:grid;gap:8px;margin:16px 0}
+.aff a{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--acc);color:#fff;text-decoration:none;border-radius:14px;padding:14px 16px;font-weight:700;min-height:48px}
+.aff small{display:block;color:var(--mut);font-size:12px}
+.ad{margin:20px 0;min-height:0}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tools a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.tools a b{display:block;font:400 22px/1.15 "Black Han Sans",sans-serif;color:var(--pri);margin-bottom:6px}
+:root[data-theme=dark] .tools a b{color:#9db8ff}
+.tools a span{font-size:14px;color:var(--mut)}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+footer{margin-top:48px;background:var(--pri2);color:#dfe6f7;padding:28px 0;font-size:14px}
+footer a{color:#fff}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

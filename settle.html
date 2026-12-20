@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>여행 경비 정산 계산기 (N빵) | 누가 누구에게 얼마 보낼지 자동 계산</title>
+<meta name="claude:search" content="여행에서 함께 쓴 돈을 나누는 N빵 정산 계산기입니다. 일행을 추가하고 누가 얼마를 냈는지, 누구와 나눌지 입력하면 여러 통화를 원화로 환산해 최소한의 송금으로 정산해 줍니다. 더치페이, Splitwise 같은 도구입니다.">
+<meta name="description" content="친구들과 여행에서 쓴 돈을 엔화, 달러, 원화 섞어서 입력하면 누가 누구에게 얼마 보내면 되는지 자동으로 계산해요. 결과는 카톡에 바로 붙여넣기.">
+<link rel="canonical" href="https://YOUR-DOMAIN.com/settle.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="여행 경비 정산 계산기 (N빵) | 누가 누구에게 얼마 보낼지 자동 계산">
+<meta property="og:description" content="친구들과 여행에서 쓴 돈을 엔화, 달러, 원화 섞어서 입력하면 누가 누구에게 얼마 보내면 되는지 자동으로 계산해요. 결과는 카톡에 바로 붙여넣기.">
+<meta property="og:url" content="https://YOUR-DOMAIN.com/settle.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://YOUR-DOMAIN.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#163f94">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<nav class="nav" aria-label="주요 메뉴"><div class="wrap">
+<a class="logo" href="index.html">여행계산소</a>
+<a href="exchange.html">환율</a>
+<a href="budget.html">경비</a>
+<a href="settle.html">N빵 정산</a>
+<a href="japan-tax-refund.html">일본 면세</a>
+</div></nav>
+<header class="hero"><div class="wrap">
+<h1>여행 N빵 정산</h1>
+<p>쓴 돈만 넣으세요. 누가 누구한테 얼마 보내면 되는지 알아서 계산해요. 엔화, 달러가 섞여도 괜찮아요.</p>
+<div id="members" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"></div>
+</div></header>
+<main class="wrap lift">
+<div class="grid2">
+<section class="card" aria-labelledby="h-add">
+<h2 id="h-add" style="margin-top:0">지출 추가</h2>
+<form id="addForm">
+<label for="eTitle">무엇에 썼나요</label>
+<input class="inp" id="eTitle" placeholder="예: 저녁 라멘" autocomplete="off">
+<label for="eAmount">금액</label>
+<div class="row"><input class="inp" id="eAmount" inputmode="decimal" placeholder="0"><select class="inp" id="eCur" aria-label="통화"></select></div>
+<label for="ePayer">누가 냈나요</label>
+<select class="inp" id="ePayer"></select>
+<label>누구랑 나눌까요</label>
+<div id="eSplit" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+<button class="btn" type="submit" style="width:100%;margin-top:16px">추가하기</button>
+<p class="err" id="formErr"></p>
+</form>
+</section>
+<section class="card" aria-labelledby="h-res">
+<h2 id="h-res" style="margin-top:0">이렇게 보내면 끝</h2>
+<p class="big" id="total" style="font-size:28px">₩0</p>
+<p class="note" id="each"></p>
+<ul id="settle" style="list-style:none;padding:0;margin:0;display:grid;gap:8px"></ul>
+<button class="btn" id="shareBtn" type="button" style="width:100%;margin-top:12px;background:var(--acc)">친구에게 정산 링크 보내기</button>
+<button class="btn-ghost" id="copyBtn" type="button" style="width:100%;margin-top:8px">결과만 글자로 복사</button>
+<p class="note" id="shareMsg"></p>
+<p class="note rate-credit"></p>
+</section>
+</div>
+<section class="card" style="margin-top:16px" aria-labelledby="h-list">
+<h2 id="h-list" style="margin-top:0">지출 내역</h2>
+<ul id="list" style="list-style:none;padding:0;margin:0"></ul>
+<button class="btn-warn" id="resetBtn" type="button" style="margin-top:12px">내역 모두 지우기</button>
+<p class="note" id="resetMsg"></p>
+</section>
+<div class="ad"></div>
+<article class="article">
+<h2>정산은 이렇게 계산해요</h2>
+<p>사람마다 "낸 돈"에서 "내 몫"을 빼서, 받을 사람과 보낼 사람을 나눠요. 그다음 제일 많이 보내야 하는 사람부터 제일 많이 받아야 하는 사람에게 연결해서, 송금 횟수가 최대한 적게 나오도록 짜요. 외화는 오늘 환율로 원화로 바꿔서 계산해요.</p>
+<p>입력한 내용은 이 기기 브라우저에만 저장돼요. 서버로 보내지 않아요. "친구에게 정산 링크 보내기"를 누르면 정산 내용이 링크 안에 담겨서, 받은 친구도 같은 화면을 열 수 있어요.</p>
+<div data-aff="flight,hotel" class="aff"></div>
+</article>
+</main>
+<footer><div class="wrap">
+<p><b>여행계산소</b> · 여행할 때 필요한 돈 계산을 무료로.</p>
+<p>일부 링크는 제휴 링크로, 이를 통해 예약하면 운영자가 수수료를 받을 수 있어요. 계산 결과는 참고용이며 실제 금액과 다를 수 있어요.</p>
+<p><a href="privacy.html">개인정보처리방침</a> · 문의 <span data-cfg="contactEmail">your-email@example.com</span> · © <span id="year">2026</span></p>
+</div></footer>
+<script>
+{
+const $=id=>document.getElementById(id),E=TC.esc;
+let st=TC.store.get('tc_settle',{members:['나','친구1','친구2'],expenses:[]});
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+const hm=location.hash.match(/^#d=(.+)$/);
+if(hm){try{const d=dec(hm[1]);if(Array.isArray(d.m)&&Array.isArray(d.e)){st={members:d.m.map(String).slice(0,30),expenses:d.e.slice(0,300).map((x,i)=>({id:'s'+i,title:String(x[0]),amount:TC.num(x[1]),cur:TC.FALLBACK[x[2]]?x[2]:'KRW',payer:String(x[3]),split:(x[4]||[]).map(String)}))};TC.store.set('tc_settle',st);setTimeout(()=>{document.getElementById('shareMsg').textContent='친구가 보낸 정산을 불러왔어요. 수정하면 내 기기에 저장돼요.';},0);}}catch(e){}history.replaceState(null,'',location.pathname);}
+let R={rates:{...TC.FALLBACK}};
+const save=()=>TC.store.set('tc_settle',st);
+const toW=e=>e.amount*(R.rates[e.cur]||1);
+function bal(){const b={};st.members.forEach(m=>b[m]=0);for(const e of st.expenses){const v=toW(e),s=e.split.filter(x=>x in b);if(!s.length)continue;b[e.payer]=(b[e.payer]||0)+v;s.forEach(x=>b[x]-=v/s.length);}return b;}
+function plan(b){const c=[],d=[];for(const[k,v]of Object.entries(b)){if(v>0.5)c.push([k,v]);else if(v<-0.5)d.push([k,-v]);}c.sort((a,b)=>b[1]-a[1]);d.sort((a,b)=>b[1]-a[1]);const o=[];let i=0,j=0;while(i<d.length&&j<c.length){const x=Math.min(d[i][1],c[j][1]);o.push([d[i][0],c[j][0],x]);d[i][1]-=x;c[j][1]-=x;if(d[i][1]<0.5)i++;if(c[j][1]<0.5)j++;}return o;}
+function drawMembers(){
+  $('members').innerHTML=st.members.map((m,i)=>`<span style="background:#fff;color:var(--pri2);border-radius:999px;padding:4px 4px 4px 14px;font-weight:700;display:flex;align-items:center;gap:4px">${E(m)}<button type="button" data-rm="${i}" aria-label="${E(m)} 빼기" style="min-height:32px;width:32px;padding:0;border-radius:50%;background:#e9eefb;color:var(--pri2)">×</button></span>`).join('')+
+  `<form id="addM" style="display:flex;gap:6px"><input id="newM" class="inp" placeholder="이름 추가" aria-label="일행 이름" style="width:130px;min-height:40px;background:transparent;color:#fff;border-color:#ffffff88"><button class="btn" style="background:var(--acc)">+ 추가</button></form>`;
+  const p=$('ePayer').value;$('ePayer').innerHTML=st.members.map(m=>`<option>${E(m)}</option>`).join('');if(st.members.includes(p))$('ePayer').value=p;
+  const was=new Set([...document.querySelectorAll('#eSplit input')].filter(x=>!x.checked).map(x=>x.value));
+  $('eSplit').innerHTML=st.members.map(m=>`<label style="margin:0;display:flex;gap:6px;align-items:center;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--ink);min-height:44px"><input type="checkbox" value="${E(m)}" ${was.has(m)?'':'checked'} style="width:18px;height:18px">${E(m)}</label>`).join('');
+}
+function draw(){
+  const tot=st.expenses.reduce((s,e)=>s+toW(e),0);
+  $('total').textContent='총 '+TC.won(tot);
+  $('each').textContent=st.members.length?`${st.members.length}명 · 1인당 평균 ${TC.won(tot/st.members.length)}`:'';
+  const p=plan(bal());
+  $('settle').innerHTML=p.length?p.map(([f,t,v])=>`<li style="background:var(--bg);border-radius:14px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><b>${E(f)}</b> → <b>${E(t)}</b><span style="margin-left:auto;color:var(--acc);font-weight:700">${TC.won(v)}</span></li>`).join(''):'<li class="note">정산할 돈이 없어요. 지출을 추가해 보세요.</li>';
+  $('list').innerHTML=st.expenses.length?[...st.expenses].reverse().map(e=>`<li style="display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)"><div><b>${E(e.title)}</b><div class="note">${E(e.payer)} 결제 · ${e.split.length}명</div></div><div style="text-align:end;font-weight:700">${E(TC.fmt(e.amount,e.cur))}${e.cur!=='KRW'?`<div class="note">${TC.won(toW(e))}</div>`:''}</div><button type="button" class="btn-ghost" data-del="${E(e.id)}" aria-label="삭제" style="padding:0">×</button></li>`).join(''):'<li class="note">아직 내역이 없어요.</li>';
+}
+$('eCur').innerHTML=TC.currencyOptions(TC.store.get('tc_settle_cur','JPY'));
+drawMembers();draw();
+TC.rates().then(r=>{R=r;draw();});
+$('members').addEventListener('click',e=>{const i=e.target.dataset?.rm;if(i==null)return;const m=st.members[i];if(st.expenses.some(x=>x.payer===m||x.split.includes(m))){$('formErr').textContent=`${m}님이 들어간 내역이 있어서 뺄 수 없어요.`;return;}st.members.splice(i,1);save();drawMembers();draw();});
+$('members').addEventListener('submit',e=>{e.preventDefault();const v=$('newM').value.trim();if(!v||st.members.includes(v))return;st.members.push(v);save();drawMembers();draw();$('newM').focus();});
+$('addForm').addEventListener('submit',e=>{e.preventDefault();$('formErr').textContent='';
+  const amount=TC.num($('eAmount').value),split=[...document.querySelectorAll('#eSplit input:checked')].map(x=>x.value);
+  if(!(amount>0)){$('formErr').textContent='금액을 넣어 주세요.';return;}
+  if(!split.length){$('formErr').textContent='나눌 사람을 한 명 이상 골라 주세요.';return;}
+  st.expenses.push({id:Date.now().toString(36),title:$('eTitle').value.trim()||'지출',amount,cur:$('eCur').value,payer:$('ePayer').value,split});
+  TC.store.set('tc_settle_cur',$('eCur').value);save();$('eTitle').value='';$('eAmount').value='';draw();});
+$('list').addEventListener('click',e=>{const id=e.target.dataset?.del;if(!id)return;st.expenses=st.expenses.filter(x=>x.id!==id);save();draw();});
+let armed=false;
+$('resetBtn').addEventListener('click',()=>{if(!armed){armed=true;$('resetBtn').textContent='한 번 더 누르면 지워져요';$('resetMsg').textContent='되돌릴 수 없어요.';setTimeout(()=>{armed=false;$('resetBtn').textContent='내역 모두 지우기';$('resetMsg').textContent='';},4000);return;}
+  st.expenses=[];save();draw();armed=false;$('resetBtn').textContent='내역 모두 지우기';$('resetMsg').textContent='지웠어요.';});
+$('shareBtn').addEventListener('click',async()=>{
+  if(!st.expenses.length){$('shareMsg').textContent='지출을 먼저 추가해 주세요.';return;}
+  const url=location.origin+location.pathname+'#d='+enc({m:st.members,e:st.expenses.map(x=>[x.title,x.amount,x.cur,x.payer,x.split])});
+  const p=plan(bal()),text='여행 정산 결과 확인해 줘! '+(p.length?p.map(([f,t,v])=>`${f}→${t} ${TC.won(v)}`).join(', '):'');
+  try{if(navigator.share){await navigator.share({title:'여행 정산',text,url});$('shareMsg').textContent='보냈어요.';return;}}catch(e){if(e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(text+'\n'+url);$('shareMsg').textContent='링크를 복사했어요. 카톡에 붙여넣어 보내세요.';}catch(e){$('shareMsg').textContent='복사가 막혔어요. 주소창의 링크를 직접 복사해 주세요.';history.replaceState(null,'',url);}
+});
+$('copyBtn').addEventListener('click',async()=>{const p=plan(bal());const t=`[여행 정산] 총 ${TC.won(st.expenses.reduce((s,e)=>s+toW(e),0))}\n`+(p.length?p.map(([f,to,v])=>`${f} → ${to} ${TC.won(v)}`).join('\n'):'정산할 돈 없음')+`\n- ${(window.SITE&&SITE.name)||'여행계산소'}에서 계산`;
+  try{await navigator.clipboard.writeText(t);$('copyBtn').textContent='복사했어요 ✓';}catch(e){$('copyBtn').textContent='복사가 막혔어요';}setTimeout(()=>$('copyBtn').textContent='결과만 글자로 복사',2000);});
+}
+</script>
+</body>
+</html>

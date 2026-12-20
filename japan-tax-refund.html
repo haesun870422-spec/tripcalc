@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일본 면세 환급 계산기 | 2026년 11월 바뀐 리펀드 방식, 얼마 돌려받나</title>
+<meta name="claude:search" content="일본 면세 환급 금액을 계산하는 도구와 2026년 11월부터 바뀐 리펀드 방식 안내입니다. 가게별 영수증 금액과 세율을 넣으면 5,000엔 기준을 넘는지, 돌려받는 소비세가 얼마인지 엔화와 원화로 보여 줍니다. 택스리펀드, 일본 면세 계산기로도 불립니다.">
+<meta name="description" content="2026년 11월 1일부터 일본 면세가 &#x27;세금 포함 결제 후 출국 때 환급&#x27; 방식으로 바뀌었어요. 영수증 금액만 넣으면 환급 대상인지, 얼마 돌려받는지 원화로 계산해 드려요.">
+<link rel="canonical" href="https://YOUR-DOMAIN.com/japan-tax-refund.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="일본 면세 환급 계산기 | 2026년 11월 바뀐 리펀드 방식, 얼마 돌려받나">
+<meta property="og:description" content="2026년 11월 1일부터 일본 면세가 &#x27;세금 포함 결제 후 출국 때 환급&#x27; 방식으로 바뀌었어요. 영수증 금액만 넣으면 환급 대상인지, 얼마 돌려받는지 원화로 계산해 드려요.">
+<meta property="og:url" content="https://YOUR-DOMAIN.com/japan-tax-refund.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://YOUR-DOMAIN.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#163f94">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "공항에 얼마나 일찍 가야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "면세 수속은 짐 부치기 전에 해야 해서, 평소보다 여유 있게 가는 게 안전해요. 공항들도 도착하면 환급 수속부터 하라고 안내하고 있어요."}}, {"@type": "Question", "name": "8%랑 10%가 섞인 영수증은요?", "acceptedAnswer": {"@type": "Answer", "text": "세율별로 줄을 나눠서 같은 가게 이름으로 넣어 주세요. 합계로 5,000엔 기준을 판단해요."}}, {"@type": "Question", "name": "쇼핑 예산은 어떻게 잡아요?", "acceptedAnswer": {"@type": "Answer", "text": "이제는 결제할 때 세금까지 내야 하니까, 카드 한도나 현금을 조금 넉넉히 잡으세요. 전체 예산은 여행 경비 계산기로 계산할 수 있어요."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<nav class="nav" aria-label="주요 메뉴"><div class="wrap">
+<a class="logo" href="index.html">여행계산소</a>
+<a href="exchange.html">환율</a>
+<a href="budget.html">경비</a>
+<a href="settle.html">N빵 정산</a>
+<a href="japan-tax-refund.html">일본 면세</a>
+</div></nav>
+<header class="hero"><div class="wrap">
+<h1>일본 면세 환급 계산기</h1>
+<p>2026년 11월부터 일본 면세는 <b>일단 세금 포함해서 사고, 출국할 때 돌려받는</b> 방식이에요. 영수증 금액을 넣으면 얼마 돌려받는지 바로 계산해 드려요.</p>
+</div></header>
+<main class="wrap lift">
+<div class="grid2">
+<section class="card" aria-labelledby="h-in">
+<h2 id="h-in" style="margin-top:0">영수증 넣기</h2>
+<p class="note" style="margin:0">같은 가게에서 같은 날 산 건 가게 이름을 똑같이 적어 주세요. 합쳐서 5,000엔 기준을 봐요.</p>
+<div id="rows"></div>
+<button class="btn-ghost" id="addRow" type="button" style="width:100%;margin-top:12px">+ 영수증 추가</button>
+<label for="fee">환급 수수료 (%)</label>
+<input class="inp" id="fee" inputmode="decimal" value="0">
+<p class="note">매장이나 환급 대행사에 따라 수수료를 떼기도 해요. 모르면 0으로 두세요.</p>
+</section>
+<section class="card" aria-labelledby="h-out">
+<h2 id="h-out" style="margin-top:0">돌려받는 돈</h2>
+<p class="big" id="refund">…</p>
+<p id="refundKrw" style="font-weight:700"></p>
+<div class="scroll"><table><thead><tr><th>가게</th><th class="n">세금 뺀 금액</th><th class="n">환급</th></tr></thead><tbody id="tab"></tbody></table></div>
+<p class="note rate-credit"></p>
+<div data-aff="esim,flight" class="aff"></div>
+</section>
+</div>
+<div class="ad"></div>
+<article class="article">
+<h2>뭐가 바뀌었나요</h2>
+<p>2026년 10월까지는 면세점에서 여권만 보여주면 처음부터 세금 뺀 가격으로 살 수 있었어요. 2026년 11월 1일 구매분부터는 매장에서 세금 포함 가격으로 결제하고, 출국하는 날 공항이나 항구에서 세관 확인을 받은 뒤 소비세만큼 돌려받아요.</p>
+<ul>
+<li><b>기준 금액:</b> 같은 가게에서 하루에 세금 빼고 5,000엔 이상 사면 대상이에요.</li>
+<li><b>상한:</b> 예전의 소모품 50만 엔 상한은 없어졌고, 대신 출국할 때 직접 들고 나갈 수 있는 양까지만 돼요.</li>
+<li><b>세율:</b> 일반 물건은 10%, 술을 뺀 음식·음료는 8%예요.</li>
+</ul>
+<h2>환급 받는 3단계</h2>
+<ol>
+<li><b>살 때:</b> 면세 매장에서 여권을 보여주고 세금 포함 가격으로 결제, 환급 받을 방법(카드 등)을 등록해요.</li>
+<li><b>출국할 때:</b> 짐을 부치기 <b>전에</b> 공항의 면세 수속 단말기에서 여권으로 세관 확인을 받아요. 구매일로부터 90일 안에 해야 해요.</li>
+<li><b>그 다음:</b> 반출이 확인되면 매장이나 환급 대행사에서 소비세만큼 돌려줘요.</li>
+</ol>
+<div class="warn">
+<h3 style="margin-top:0">이러면 못 돌려받아요</h3>
+<ul style="margin:0">
+<li>영수증 한 장에 있는 물건 중 하나라도 없으면, 그 영수증 전체가 안 돼요.</li>
+<li>음식, 음료, 화장품을 일본에서 먹거나 써 버린 경우.</li>
+<li>세관 확인 전에 물건을 수하물로 부쳐 버린 경우.</li>
+<li>비행기 타기 전까지 세관 확인을 못 마친 경우.</li>
+</ul>
+</div>
+<p class="note">이 페이지는 2026년 12월 기준 일본 관광청·국세청 안내를 바탕으로 정리했어요. 절차나 수수료는 매장마다 다를 수 있으니, 자세한 건 <a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00028.html" rel="noopener">일본 관광청 공식 안내</a>와 구매한 매장 안내를 꼭 확인하세요.</p>
+<h2>자주 묻는 질문</h2>
+<details><summary>공항에 얼마나 일찍 가야 하나요?</summary><p>면세 수속은 짐 부치기 전에 해야 해서, 평소보다 여유 있게 가는 게 안전해요. 공항들도 도착하면 환급 수속부터 하라고 안내하고 있어요.</p></details>
+<details><summary>8%랑 10%가 섞인 영수증은요?</summary><p>세율별로 줄을 나눠서 같은 가게 이름으로 넣어 주세요. 합계로 5,000엔 기준을 판단해요.</p></details>
+<details><summary>쇼핑 예산은 어떻게 잡아요?</summary><p>이제는 결제할 때 세금까지 내야 하니까, 카드 한도나 현금을 조금 넉넉히 잡으세요. 전체 예산은 <a href="budget.html">여행 경비 계산기</a>로 계산할 수 있어요.</p></details>
+</article>
+</main>
+<footer><div class="wrap">
+<p><b>여행계산소</b> · 여행할 때 필요한 돈 계산을 무료로.</p>
+<p>일부 링크는 제휴 링크로, 이를 통해 예약하면 운영자가 수수료를 받을 수 있어요. 계산 결과는 참고용이며 실제 금액과 다를 수 있어요.</p>
+<p><a href="privacy.html">개인정보처리방침</a> · 문의 <span data-cfg="contactEmail">your-email@example.com</span> · © <span id="year">2026</span></p>
+</div></footer>
+<script>
+{
+const $=id=>document.getElementById(id),E=TC.esc;
+let rows=TC.store.get('tc_tax',[{store:'드럭스토어',amt:'16500',rate:'10'},{store:'과자 가게',amt:'5940',rate:'8'}]);
+let R={rates:{...TC.FALLBACK}};
+function drawRows(){
+  $('rows').innerHTML=rows.map((r,i)=>`<fieldset style="border:1px solid var(--line);border-radius:14px;padding:4px 12px 12px;margin:12px 0 0"><legend class="note">영수증 ${i+1}</legend>
+  <label for="s${i}">가게 이름</label><input class="inp" id="s${i}" data-i="${i}" data-f="store" value="${E(r.store)}">
+  <div class="row" style="grid-template-columns:minmax(0,1fr) 130px"><div><label for="a${i}">세금 포함 금액(엔)</label><input class="inp" id="a${i}" data-i="${i}" data-f="amt" inputmode="numeric" value="${E(r.amt)}"></div>
+  <div><label for="r${i}">세율</label><select class="inp" id="r${i}" data-i="${i}" data-f="rate"><option value="10"${r.rate==='10'?' selected':''}>10% 일반</option><option value="8"${r.rate==='8'?' selected':''}>8% 음식</option></select></div></div>
+  <button type="button" class="btn-ghost" data-del="${i}" style="margin-top:8px">이 영수증 빼기</button></fieldset>`).join('');
+}
+function calc(){
+  TC.store.set('tc_tax',rows);
+  const fee=Math.min(100,Math.max(0,TC.num($('fee').value)));
+  const g={};
+  rows.forEach(r=>{const a=TC.num(r.amt),t=TC.num(r.rate)/100,ex=Math.round(a/(1+t)*100)/100,k=(r.store||'').trim()||'(이름 없음)';g[k]=g[k]||{ex:0,tax:0};g[k].ex+=ex;g[k].tax+=a-ex;});
+  let tot=0;
+  $('tab').innerHTML=Object.entries(g).map(([k,v])=>{const ok=Math.round(v.ex)>=5000;const back=ok?v.tax*(1-fee/100):0;tot+=back;
+    return `<tr><td>${E(k)}${ok?'':'<div class="note" style="color:var(--acc)">5,000엔 미만이라 대상 아님</div>'}</td><td class="n">¥${Math.round(v.ex).toLocaleString('ko-KR')}</td><td class="n">${ok?'¥'+Math.round(back).toLocaleString('ko-KR'):'-'}</td></tr>`;}).join('');
+  $('refund').textContent='¥'+Math.round(tot).toLocaleString('ko-KR');
+  $('refundKrw').textContent=`원화로 약 ${TC.won(tot*R.rates.JPY)}`;
+}
+drawRows();calc();TC.rates().then(r=>{R=r;calc();});
+$('rows').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;rows[i][e.target.dataset.f]=e.target.value;calc();});
+$('rows').addEventListener('click',e=>{const i=e.target.dataset?.del;if(i==null)return;rows.splice(+i,1);drawRows();calc();});
+$('addRow').addEventListener('click',()=>{rows.push({store:'',amt:'',rate:'10'});drawRows();calc();$('s'+(rows.length-1)).focus();});
+$('fee').addEventListener('input',calc);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>여행계산소 | 환율·여행 경비·N빵 정산·일본 면세 계산기</title>
+<meta name="claude:search" content="여행할 때 필요한 돈 계산을 모아 둔 무료 도구 사이트입니다. 환율 계산기, 해외여행 경비 계산기, 여행 경비 정산(N빵) 계산기, 일본 면세 환급 계산기와 여행 가이드가 있습니다. 파란 상단과 카드형 도구 목록으로 된 깔끔한 화면입니다.">
+<meta name="description" content="환율 계산, 해외여행 경비 예산, 여행 경비 N빵 정산, 일본 면세 환급 계산을 무료로 한 번에. 오늘 100엔이 몇 원인지도 바로 확인하세요.">
+<link rel="canonical" href="https://YOUR-DOMAIN.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="여행계산소 | 환율·여행 경비·N빵 정산·일본 면세 계산기">
+<meta property="og:description" content="환율 계산, 해외여행 경비 예산, 여행 경비 N빵 정산, 일본 면세 환급 계산을 무료로 한 번에. 오늘 100엔이 몇 원인지도 바로 확인하세요.">
+<meta property="og:url" content="https://YOUR-DOMAIN.com/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://YOUR-DOMAIN.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#163f94">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<nav class="nav" aria-label="주요 메뉴"><div class="wrap">
+<a class="logo" href="index.html">여행계산소</a>
+<a href="exchange.html">환율</a>
+<a href="budget.html">경비</a>
+<a href="settle.html">N빵 정산</a>
+<a href="japan-tax-refund.html">일본 면세</a>
+</div></nav>
+<header class="hero"><div class="wrap">
+<h1>여행 돈 계산,<br>여기서 한 번에</h1>
+<p>환율, 여행 경비 예산, N빵 정산, 일본 면세 환급까지. 여행 갈 때 필요한 계산을 무료로 바로 해 드려요.</p>
+<p style="margin:0">오늘 100엔은 <b id="jpy100" style="font:400 30px/1 'Black Han Sans',sans-serif">…</b></p>
+<p class="note rate-credit" style="color:#dfe6f7"></p>
+</div></header>
+<main class="wrap lift">
+<section class="tools" aria-label="계산기 목록">
+<a href="exchange.html"><b>환율 계산기</b><span>엔화·달러·바트 등 13개 통화를 오늘 환율로 바로 바꿔요.</span></a>
+<a href="budget.html"><b>여행 경비 계산기</b><span>항공·숙소·식비를 넣으면 총액과 1인당 예산이 나와요.</span></a>
+<a href="settle.html"><b>여행 N빵 정산</b><span>누가 누구에게 얼마 보낼지 자동으로 계산해요.</span></a>
+<a href="japan-tax-refund.html"><b>일본 면세 환급 계산기</b><span>2026년 11월부터 바뀐 환급 방식, 얼마 돌려받는지 계산.</span></a>
+</section>
+<div class="ad"></div>
+<section class="article">
+<h2>여행 가이드</h2>
+<div class="tools">
+<a href="guide/miyakojima.html"><b>미야코지마 여행 준비</b><span>직항, 렌터카, 경비 계산, 가볼 곳까지 한 번에.</span></a>
+</div>
+<h2>이런 분께 딱이에요</h2>
+<p>일본이나 동남아 여행을 앞두고 "그래서 총 얼마 드는데?"가 궁금한 분, 친구들이랑 여행 다녀와서 정산이 머리 아픈 분, 일본에서 면세 쇼핑할 계획인 분께 맞춰 만들었어요. 회원가입 없이 쓰고, 입력한 내용은 내 기기에만 저장돼요.</p>
+</section>
+</main>
+<footer><div class="wrap">
+<p><b>여행계산소</b> · 여행할 때 필요한 돈 계산을 무료로.</p>
+<p>일부 링크는 제휴 링크로, 이를 통해 예약하면 운영자가 수수료를 받을 수 있어요. 계산 결과는 참고용이며 실제 금액과 다를 수 있어요.</p>
+<p><a href="privacy.html">개인정보처리방침</a> · 문의 <span data-cfg="contactEmail">your-email@example.com</span> · © <span id="year">2026</span></p>
+</div></footer>
+<script>
+{
+TC.rates().then(r=>{document.getElementById('jpy100').textContent=TC.won(r.rates.JPY*100);});
+}
+</script>
+</body>
+</html>

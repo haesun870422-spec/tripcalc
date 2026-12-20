@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>환율 계산기 | 오늘 100엔 몇 원? 엔화·달러·바트 환율 바로 계산</title>
+<meta name="claude:search" content="오늘 환율로 엔화, 달러, 바트 같은 외화를 원화로 바꿔 주는 환율 계산기입니다. 금액과 통화를 고르면 바로 결과가 나오고, 자주 찾는 금액은 표로 보여 줍니다. 환전, 환율 변환기, 엔화 계산기로도 불립니다.">
+<meta name="description" content="오늘 환율로 엔화, 달러, 유로, 바트, 동 등 13개 통화를 원화로 바로 계산하세요. 100엔, 1만 엔, 100달러가 몇 원인지 표로 한눈에 확인할 수 있어요.">
+<link rel="canonical" href="https://YOUR-DOMAIN.com/exchange.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="환율 계산기 | 오늘 100엔 몇 원? 엔화·달러·바트 환율 바로 계산">
+<meta property="og:description" content="오늘 환율로 엔화, 달러, 유로, 바트, 동 등 13개 통화를 원화로 바로 계산하세요. 100엔, 1만 엔, 100달러가 몇 원인지 표로 한눈에 확인할 수 있어요.">
+<meta property="og:url" content="https://YOUR-DOMAIN.com/exchange.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://YOUR-DOMAIN.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#163f94">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "환율은 언제 바뀌나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 계산기는 하루에 한 번 갱신되는 환율을 써요. 위의 날짜가 기준일이에요."}}, {"@type": "Question", "name": "여행 경비 전체를 계산하고 싶어요", "acceptedAnswer": {"@type": "Answer", "text": "여행 경비 계산기에서 항공, 숙소, 식비를 넣으면 통화가 섞여 있어도 원화로 합쳐 드려요."}}, {"@type": "Question", "name": "일본 면세는 얼마나 돌려받나요?", "acceptedAnswer": {"@type": "Answer", "text": "일본 면세 환급 계산기에서 영수증 금액을 넣어 보세요."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<nav class="nav" aria-label="주요 메뉴"><div class="wrap">
+<a class="logo" href="index.html">여행계산소</a>
+<a href="exchange.html">환율</a>
+<a href="budget.html">경비</a>
+<a href="settle.html">N빵 정산</a>
+<a href="japan-tax-refund.html">일본 면세</a>
+</div></nav>
+<header class="hero"><div class="wrap">
+<h1>환율 계산기</h1>
+<p>오늘 환율로 바로 바꿔요. 엔화, 달러, 바트, 동까지 13개 통화.</p>
+</div></header>
+<main class="wrap lift">
+<div class="grid2">
+<section class="card" aria-labelledby="h-conv">
+<h2 id="h-conv" style="margin-top:0">얼마예요?</h2>
+<label for="amt">금액</label>
+<input class="inp" id="amt" inputmode="decimal" value="10000">
+<div class="row" style="margin-top:8px">
+<select class="inp" id="from" aria-label="바꿀 통화"></select>
+<button class="btn-ghost" id="swap" type="button" aria-label="통화 서로 바꾸기">⇄ 바꾸기</button>
+</div>
+<label for="to">받을 통화</label>
+<select class="inp" id="to"></select>
+<label for="fee">수수료 반영 (%)</label>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><input class="inp" id="fee" inputmode="decimal" value="0" style="flex:1 1 90px">
+<button type="button" class="btn-ghost" data-fee="0">기준 환율</button><button type="button" class="btn-ghost" data-fee="1.5">카드 결제쯤</button><button type="button" class="btn-ghost" data-fee="3">현금 환전쯤</button></div>
+<p class="note" style="margin:4px 0 0">카드사·은행·환율 우대에 따라 달라요. 내 카드 수수료를 알면 직접 넣으세요.</p>
+<p class="big" id="out" aria-live="polite" style="margin:16px 0 4px">…</p>
+<p class="note" id="unit"></p>
+<p class="note rate-credit"></p>
+</section>
+<section class="card" aria-labelledby="h-tab">
+<h2 id="h-tab" style="margin-top:0">자주 찾는 금액</h2>
+<div class="scroll"><table><thead><tr><th>외화</th><th class="n">원화</th></tr></thead><tbody id="tab"></tbody></table></div>
+</section>
+</div>
+<div class="ad"></div>
+<article class="article">
+<h2>환율 볼 때 꼭 알아둘 것</h2>
+<p>여기 나오는 환율은 은행끼리 거래할 때 쓰는 기준 환율에 가까운 값이에요. 실제로 은행에서 현금을 바꾸거나 해외에서 카드를 긁으면, 여기에 수수료가 붙어서 조금 더 비싸게 계산돼요. 그래서 예산을 짤 때는 이 계산 결과에 2~3% 정도 여유를 두면 마음이 편해요.</p>
+<h3>엔화는 100엔 단위로 보세요</h3>
+<p>은행이나 뉴스에서는 엔화를 보통 100엔 기준으로 알려줘요. 1엔 단위로 보면 숫자가 작아서 헷갈리니까, 위 표의 100엔 값을 기억해 두면 일본에서 가격표 볼 때 계산이 쉬워요.</p>
+<div data-aff="esim,flight" class="aff"></div>
+<h2>자주 묻는 질문</h2>
+<details><summary>환율은 언제 바뀌나요?</summary><p>이 계산기는 하루에 한 번 갱신되는 환율을 써요. 위의 날짜가 기준일이에요.</p></details>
+<details><summary>여행 경비 전체를 계산하고 싶어요</summary><p><a href="budget.html">여행 경비 계산기</a>에서 항공, 숙소, 식비를 넣으면 통화가 섞여 있어도 원화로 합쳐 드려요.</p></details>
+<details><summary>일본 면세는 얼마나 돌려받나요?</summary><p><a href="japan-tax-refund.html">일본 면세 환급 계산기</a>에서 영수증 금액을 넣어 보세요.</p></details>
+</article>
+</main>
+<footer><div class="wrap">
+<p><b>여행계산소</b> · 여행할 때 필요한 돈 계산을 무료로.</p>
+<p>일부 링크는 제휴 링크로, 이를 통해 예약하면 운영자가 수수료를 받을 수 있어요. 계산 결과는 참고용이며 실제 금액과 다를 수 있어요.</p>
+<p><a href="privacy.html">개인정보처리방침</a> · 문의 <span data-cfg="contactEmail">your-email@example.com</span> · © <span id="year">2026</span></p>
+</div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const saved=TC.store.get('tc_conv',{from:'JPY',to:'KRW',amt:'10000'});
+$('from').innerHTML=TC.currencyOptions(saved.from);$('to').innerHTML=TC.currencyOptions(saved.to);$('amt').value=saved.amt;
+let R=null;
+function draw(){
+  if(!R)return;
+  const a=TC.num($('amt').value),f=$('from').value,t=$('to').value,k=R.rates[f]/R.rates[t],fee=Math.max(0,TC.num($('fee').value));
+  const adj=t==='KRW'?1+fee/100:f==='KRW'?1/(1+fee/100):1;
+  $('out').textContent=TC.fmt(a*k*adj,t)+(fee>0&&adj!==1?' (수수료 포함)':'');
+  $('unit').textContent=`1 ${TC.NAME[f]} = ${(k).toLocaleString('ko-KR',{maximumFractionDigits:4})} ${TC.NAME[t]}`;
+  TC.store.set('tc_conv',{from:f,to:t,amt:$('amt').value});
+}
+const ROWS=[['JPY',100],['JPY',1000],['JPY',5000],['JPY',10000],['USD',1],['USD',100],['EUR',100],['THB',100],['VND',100000],['TWD',1000],['CNY',100],['PHP',1000]];
+TC.rates().then(r=>{R=r;draw();
+  $('tab').innerHTML=ROWS.map(([c,n])=>`<tr><td>${TC.fmt(n,c)} <span class="note">${TC.NAME[c]}</span></td><td class="n">${TC.won(n*r.rates[c])}</td></tr>`).join('');
+});
+['amt','from','to','fee'].forEach(id=>$(id).addEventListener('input',draw));
+document.querySelectorAll('[data-fee]').forEach(b=>b.addEventListener('click',()=>{$('fee').value=b.dataset.fee;draw();}));
+$('swap').addEventListener('click',()=>{const f=$('from').value;$('from').value=$('to').value;$('to').value=f;draw();});
+}
+</script>
+</body>
+</html>
