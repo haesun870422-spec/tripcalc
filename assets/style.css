@@ -256,24 +256,41 @@ details[open]::details-content{block-size:auto}
 .chip-add button{min-height:42px;border-radius:999px;background:var(--signal);color:var(--signal-ink);padding:0 16px}
 
 /* ── 그림 ─────────────────────────────── */
-/* 첫 화면: 인천에서 세 코스로 가는 노선도 (지도는 Natural Earth, 퍼블릭 도메인) */
-.home-hero .wrap{grid-template-areas:"text board" "map board";row-gap:6px}
-.hh-text{grid-area:text;align-self:end}
-.home-hero .board{grid-area:board}
-.hh-map{grid-area:map;align-self:start}
-@media(max-width:860px){.home-hero .wrap{grid-template-areas:"text" "board" "map";row-gap:22px}}
-.routemap{display:block;width:100%;max-width:500px;height:auto}
+/* 첫 화면 여행 코스: 노선도와 출발 안내판 목록을 나란히 (지도는 Natural Earth, 퍼블릭 도메인) */
+.routes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:stretch}
+@media(max-width:860px){.routes{grid-template-columns:minmax(0,1fr);gap:12px}}
+.routecard{background:var(--night);border:1px solid light-dark(transparent,var(--night-rule));border-radius:18px;display:grid;place-items:center;padding:12px 8px;overflow:hidden}
+.routes .deps{display:grid;grid-template-rows:auto repeat(3,1fr)}
+.routemap{display:block;width:100%;max-width:520px;height:auto}
 .rm-grid{fill:none;stroke:#183150;stroke-width:1}
 .rm-land{fill:#1A3757}
-.rm-route{fill:none;stroke:var(--signal);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:.5 8}
+.rm-route{fill:none;stroke:var(--signal);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:.5 8;transition:opacity 200ms ease,stroke-width 200ms var(--ease-out)}
 .rm-reveal{fill:none;stroke:#fff;stroke-width:10}
 .routemap text{font:600 25px/1 var(--sign);fill:#fff;letter-spacing:.04em}
 .routemap .rm-name{font:500 18px var(--sans);fill:var(--night-mute);letter-spacing:0}
-@media (prefers-reduced-motion:no-preference){
-  .rm-reveal{stroke-dasharray:1 1;stroke-dashoffset:1;animation:rm-draw 1400ms var(--ease-in-out) forwards;animation-delay:calc(250ms + var(--d,0ms))}
-  .rm-plane{animation:fade 400ms ease both;animation-delay:1500ms}
+.rm-link{cursor:pointer}
+/* 목록 줄 ↔ 지도 노선: 한쪽에 손을 대면 짝이 같이 표시돼요 */
+.routes:has(.dep:focus-visible) .rm-route{opacity:.3}
+.routes:has(.dep[href$="miyakojima.html"]:focus-visible) .rm-to-SHI,
+.routes:has(.dep[href$="fukuoka.html"]:focus-visible) .rm-to-FUK,
+.routes:has(.dep[href$="nhatrang.html"]:focus-visible) .rm-to-CXR{opacity:1;stroke-width:4}
+@media (hover:hover) and (pointer:fine){
+  .routes:has(.dep:hover,.rm-link:hover) .rm-route{opacity:.3}
+  .routes:has(.dep[href$="miyakojima.html"]:hover,.rm-at-SHI:hover) .rm-to-SHI,
+  .routes:has(.dep[href$="fukuoka.html"]:hover,.rm-at-FUK:hover) .rm-to-FUK,
+  .routes:has(.dep[href$="nhatrang.html"]:hover,.rm-at-CXR:hover) .rm-to-CXR{opacity:1;stroke-width:4}
+  .routes:has(.rm-at-SHI:hover) .dep[href$="miyakojima.html"],
+  .routes:has(.rm-at-FUK:hover) .dep[href$="fukuoka.html"],
+  .routes:has(.rm-at-CXR:hover) .dep[href$="nhatrang.html"]{background:var(--tint)}
 }
-@keyframes rm-draw{to{stroke-dashoffset:0}}
+/* 노선은 화면에 들어올 때 한 번 인천에서부터 그려져요 (스크립트 없거나 움직임 줄이기면 처음부터 다 보임) */
+@media (prefers-reduced-motion:no-preference){
+  .routemap.wait .rm-reveal{stroke-dasharray:1 1;stroke-dashoffset:1}
+  .routemap.wait .rm-plane{opacity:0}
+  .routemap.go .rm-reveal{stroke-dasharray:1 1;animation:rm-draw 1400ms var(--ease-in-out) both;animation-delay:calc(100ms + var(--d,0ms))}
+  .routemap.go .rm-plane{animation:fade 400ms ease both;animation-delay:1350ms}
+}
+@keyframes rm-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 
 /* 코스 페이지: 비행기 창밖 풍경 */
 .g-hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px}
