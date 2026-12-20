@@ -219,9 +219,15 @@ button:active,.btn:active,.btn-ghost:active,.aff a:active{transform:scale(.97)}
   .toollist a:hover,.dep:hover{background:var(--tint)}
 }
 /* 환율판 숫자: 처음 한 번만 공항 안내판처럼 넘어와요 */
-.brow .val{display:inline-block}
-.brow .val.in{animation:flap 520ms var(--ease-out) both;animation-delay:calc(var(--i,0) * 55ms)}
-@keyframes flap{from{opacity:0;transform:translateY(40%);filter:blur(3px)}}
+/* 3D: 행(row)이 원근을 갖고, 숫자판이 윗변을 경첩 삼아 앞으로 떨어지며 자리 잡아요 */
+.brow{perspective:640px;perspective-origin:80% 50%}
+.brow .val{display:inline-block;position:relative;transform-origin:50% 0;backface-visibility:hidden}
+.brow .val.in{animation:flap 720ms cubic-bezier(0.32,0.72,0,1) both;animation-delay:calc(var(--i,0) * 70ms)}
+@keyframes flap{from{transform:rotateX(-92deg);opacity:0}40%{opacity:1}}
+/* 3D: 코스 페이지의 공항 코드는 활주로에 칠한 글자처럼 뒤로 누워 있어요 */
+.gcode-scene{display:inline-block;perspective:420px;perspective-origin:50% 0;margin:2px 0 4px}
+.g-hero .gcode{transform-origin:50% 100%;transform:rotateX(36deg);margin:0;animation:runway 900ms var(--ease-out) both}
+@keyframes runway{from{transform:rotateX(72deg);opacity:0}}
 /* 일정 탭 바꿀 때 툭 바뀌지 않게 */
 .plan{transition:opacity 220ms var(--ease-out),transform 220ms var(--ease-out)}
 @starting-style{.plan{opacity:0;transform:translateY(6px)}}
@@ -230,6 +236,7 @@ details::details-content{block-size:0;overflow-y:clip;transition:block-size 240m
 details[open]::details-content{block-size:auto}
 @media (prefers-reduced-motion:reduce){
   .brow .val.in{animation:fade 200ms ease both}
+  .g-hero .gcode{animation:fade 200ms ease both}
   button:active,.btn:active,.btn-ghost:active,.aff a:active,.brow:active,.dep:active,.toollist a:active{transform:none}
   .plan{transition:opacity 200ms ease;transform:none}
   details::details-content{transition:none}
