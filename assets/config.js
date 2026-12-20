@@ -5,7 +5,7 @@
 */
 window.SITE = {
   name: "여행계산소",
-  url: "https://YOUR-DOMAIN.com",          // 산 도메인 주소 (끝에 / 없이)
+  url: "https://tripcalc-1ut.pages.dev",          // 산 도메인 주소 (끝에 / 없이)
   contactEmail: "your-email@example.com",   // 문의용 이메일 (애드센스 심사에 필요)
 
   // 구글 애드센스: 승인 후 받은 "ca-pub-..." 번호
