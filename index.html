@@ -24,13 +24,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=202612210224">
-<script src="assets/config.js?v=202612210224"></script>
-<script src="assets/site.js?v=202612210224"></script>
+<link rel="stylesheet" href="assets/style.css?v=202612210230">
+<script src="assets/config.js?v=202612210230"></script>
+<script src="assets/site.js?v=202612210230"></script>
 </head>
 <body>
 <nav class="nav" aria-label="주요 메뉴"><div class="wrap">
-<a class="logo" href="index.html"><span class="mark" aria-hidden="true">₩</span>여행계산소</a>
+<a class="logo" href="index.html">여행계산소</a>
 <div class="links"><a href="exchange.html">환율</a><a href="budget.html">경비</a><a href="settle.html">N빵 정산</a><a href="japan-tax-refund.html">일본 면세</a><a href="index.html#guides">여행 코스</a></div>
 </div></nav>
 <header class="hero home-hero"><div class="wrap">
@@ -40,6 +40,11 @@
 </div>
 <div class="board" aria-label="오늘의 환율">
 <div class="board-head"><b>오늘의 환율</b><span>원화로 얼마?</span></div>
+<div class="quick">
+<label class="sr" for="qa">바꿀 금액</label><input id="qa" inputmode="decimal" autocomplete="off" value="10000">
+<label class="sr" for="qc">통화</label><select id="qc"><option value="JPY">엔</option><option value="USD">달러</option><option value="VND">동</option><option value="THB">바트</option><option value="TWD">대만달러</option><option value="EUR">유로</option></select>
+<p class="res" style="margin:0"><span>원화로</span><output id="qo" for="qa qc" aria-live="polite">…</output></p>
+</div>
 <a class="brow" href="exchange.html?from=JPY&amp;amt=100"><span class="code">JPY</span><span class="qty">100엔</span><span class="val" data-rate="JPY" data-n="100">…</span></a>
 <a class="brow" href="exchange.html?from=USD&amp;amt=1"><span class="code">USD</span><span class="qty">1달러</span><span class="val" data-rate="USD" data-n="1">…</span></a>
 <a class="brow" href="exchange.html?from=VND&amp;amt=10000"><span class="code">VND</span><span class="qty">1만 동</span><span class="val" data-rate="VND" data-n="10000">…</span></a>
@@ -50,17 +55,17 @@
 </div></header>
 <main class="wrap lift">
 <nav class="toollist" aria-label="계산기">
-<a href="exchange.html"><span class="tile" aria-hidden="true">¥₩</span><span><b>환율 계산기</b><span class="d">엔화, 달러, 동 등 13개 통화를 오늘 환율로 바꿔요.</span></span><span class="chev" aria-hidden="true"></span></a>
-<a href="budget.html"><span class="tile" aria-hidden="true">Σ</span><span><b>여행 경비 계산기</b><span class="d">항공, 숙소, 식비를 넣으면 총액과 1인당 예산이 나와요.</span></span><span class="chev" aria-hidden="true"></span></a>
-<a href="settle.html"><span class="tile" aria-hidden="true">N÷</span><span><b>여행 N빵 정산</b><span class="d">누가 누구에게 얼마 보낼지 자동으로 계산해요.</span></span><span class="chev" aria-hidden="true"></span></a>
-<a href="japan-tax-refund.html"><span class="tile" aria-hidden="true">TAX</span><span><b>일본 면세 환급 계산기</b><span class="d">2026년 11월 바뀐 방식으로 얼마 돌려받는지 계산해요.</span></span><span class="chev" aria-hidden="true"></span></a>
+<a href="exchange.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14.5"/><path d="M15 4.5 18.5 8 15 11.5"/><path d="M20 16H5.5"/><path d="M9 12.5 5.5 16 9 19.5"/></svg></span><span><b>환율 계산기</b><span class="d">엔화, 달러, 동 등 13개 통화를 오늘 환율로 바꿔요.</span></span></a>
+<a href="budget.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h11.5v3"/><rect x="3.5" y="8" width="17" height="11.5" rx="2.5"/><path d="M15.5 13.75h2"/></svg></span><span><b>여행 경비 계산기</b><span class="d">항공, 숙소, 식비를 넣으면 총액과 1인당 예산이 나와요.</span></span></a>
+<a href="settle.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5V10"/><path d="M12 10 6 16v4.5"/><path d="M12 10l6 6v4.5"/><path d="M12 10v10.5"/></svg></span><span><b>여행 N빵 정산</b><span class="d">누가 누구에게 얼마 보낼지 자동으로 계산해요.</span></span></a>
+<a href="japan-tax-refund.html"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"/><path d="M9.5 14.5l5-5"/><circle cx="9.75" cy="9.75" r="1"/><circle cx="14.25" cy="14.25" r="1"/></svg></span><span><b>일본 면세 환급 계산기</b><span class="d">2026년 11월 바뀐 방식으로 얼마 돌려받는지 계산해요.</span></span></a>
 </nav>
 <div class="ad"></div>
 <section aria-labelledby="guides">
 <h2 id="guides">여행 코스</h2>
 <p class="note" style="margin-top:-.4em">날짜별, 시간대별 일정에 이동 시간과 경비까지 정리했어요.</p>
 <div class="passes">
-<a class="pass" href="guide/miyakojima.html"><div class="pass-main"><span class="route">ICN <i aria-hidden="true"></i> SHI</span><strong>미야코지마</strong><span class="sub">3박 4일 렌터카 섬 일주</span></div><div class="pass-stub"><small>비행 약</small><span class="code">2:35</span></div></a><a class="pass" href="guide/fukuoka.html"><div class="pass-main"><span class="route">ICN <i aria-hidden="true"></i> FUK</span><strong>후쿠오카</strong><span class="sub">2박 3일 하카타·다자이후·텐진</span></div><div class="pass-stub"><small>비행 약</small><span class="code">1:20</span></div></a><a class="pass" href="guide/nhatrang.html"><div class="pass-main"><span class="route">ICN <i aria-hidden="true"></i> CXR</span><strong>나트랑</strong><span class="sub">3박 5일 시내·바다·빈원더스</span></div><div class="pass-stub"><small>비행 약</small><span class="code">5:00</span></div></a>
+<div class="deps" role="list" aria-label="여행 코스"><div class="deps-head" aria-hidden="true"><span>공항</span><span>목적지와 코스</span><span>비행 시간</span></div><a class="dep" href="guide/miyakojima.html" role="listitem"><span class="code">SHI</span><span><b>미야코지마</b><span class="sub">3박 4일, 렌터카로 섬 일주</span></span><span class="fly"><small>약</small>2:35</span></a><a class="dep" href="guide/fukuoka.html" role="listitem"><span class="code">FUK</span><span><b>후쿠오카</b><span class="sub">2박 3일, 하카타와 다자이후, 텐진</span></span><span class="fly"><small>약</small>1:20</span></a><a class="dep" href="guide/nhatrang.html" role="listitem"><span class="code">CXR</span><span><b>나트랑</b><span class="sub">3박 5일, 시내와 바다, 빈원더스</span></span><span class="fly"><small>약</small>5:00</span></a></div>
 </div>
 </section>
 <section class="article" aria-labelledby="h-who">
@@ -69,7 +74,7 @@
 </section>
 </main>
 <footer><div class="wrap">
-<p class="logo"><span class="mark" aria-hidden="true">₩</span>여행계산소</p>
+<p class="logo">여행계산소</p>
 <p>여행할 때 필요한 돈 계산을 무료로 해 드려요. 계산 결과는 참고용이며 실제 금액과 다를 수 있어요.</p>
 <p>일부 링크는 제휴 링크예요. 이 링크로 예약하면 운영자가 수수료를 받을 수 있지만, 여러분이 내는 가격은 같아요.</p>
 <p><a href="privacy.html">개인정보처리방침</a>, 문의 <a href="mailto:hello@tripcalc.kr">hello@tripcalc.kr</a></p>
@@ -77,7 +82,14 @@
 </div></footer>
 <script>
 {
-TC.rates().then(r=>document.querySelectorAll('[data-rate]').forEach(el=>{el.textContent=TC.won(r.rates[el.dataset.rate]*Number(el.dataset.n));}));
+const qa=document.getElementById('qa'),qc=document.getElementById('qc'),qo=document.getElementById('qo');
+const q0=TC.store.get('tc_quick',{a:'10000',c:'JPY'});qa.value=q0.a;qc.value=q0.c;
+let R=null;
+const quick=()=>{if(!R)return;qo.textContent=TC.won(TC.num(qa.value)*R.rates[qc.value]);TC.store.set('tc_quick',{a:qa.value,c:qc.value});};
+qa.addEventListener('input',quick);qc.addEventListener('change',quick);
+TC.rates().then(r=>{R=r;quick();
+  document.querySelectorAll('[data-rate]').forEach((el,i)=>{el.textContent=TC.won(r.rates[el.dataset.rate]*Number(el.dataset.n));el.style.setProperty('--i',i);el.classList.add('in');});
+});
 }
 </script>
 </body>

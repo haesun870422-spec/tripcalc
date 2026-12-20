@@ -38,8 +38,8 @@ TC.rates = () => ratesP || (ratesP = (async () => {
   }
 })());
 TC.creditHTML = r => r.live
-  ? `${TC.esc(r.date)} 기준 환율 · <a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a>`
-  : `지금은 실시간 환율을 못 불러와서 대략적인 값을 보여주고 있어요 · <a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a>`;
+  ? `${TC.esc(r.date)} 기준 환율, 출처 <a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a>`
+  : `지금은 실시간 환율을 못 불러와서 대략적인 값이에요. 출처 <a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a>`;
 TC.currencyOptions = (sel) => Object.keys(TC.FALLBACK).map(c => `<option value="${c}"${c===sel?' selected':''}>${c} ${TC.NAME[c]}</option>`).join('');
 
 function boot(){
