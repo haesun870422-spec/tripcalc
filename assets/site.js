@@ -48,21 +48,24 @@ document.addEventListener('input', e => { const t = e.target; if (t && t.matches
 
 /* 환율: ExchangeRate-API 무료 엔드포인트(하루 1회 갱신, 출처 표시 필수) */
 let ratesP = null;
+/* 저장해 둔 환율에 새로 추가한 통화(예: 루피아)가 없으면 다시 받아요. 그래도 없는 통화는 대략값으로 채워요 */
+const fill = rates => { const out = {...rates}; for (const c of Object.keys(TC.FALLBACK)) if (!(out[c] > 0)) out[c] = TC.FALLBACK[c]; return out; };
+const complete = c => !!(c && c.rates && Object.keys(TC.FALLBACK).every(k => c.rates[k] > 0));
 TC.rates = () => ratesP || (ratesP = (async () => {
   const cached = TC.store.get('tc_rates', null);
-  if (cached && Date.now() - cached.at < 6 * 3600e3) return cached;
+  if (complete(cached) && Date.now() - cached.at < 6 * 3600e3) return cached;
   try {
     const r = await fetch('https://open.er-api.com/v6/latest/KRW');
     const j = await r.json();
     if (j.result !== 'success') throw 0;
     const rates = {KRW: 1};
-    for (const c of Object.keys(TC.FALLBACK)) if (j.rates[c] > 0) rates[c] = 1 / j.rates[c];
+    for (const c of Object.keys(TC.FALLBACK)) rates[c] = j.rates[c] > 0 ? 1 / j.rates[c] : TC.FALLBACK[c];
     const d = new Date(j.time_last_update_unix * 1000);
     const out = {rates, date: `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`, live: true, at: Date.now()};
     TC.store.set('tc_rates', out);
     return out;
   } catch(e) {
-    return cached ? {...cached, stale: true} : {rates: {...TC.FALLBACK}, date: '', live: false, at: 0};
+    return cached && cached.rates ? {...cached, rates: fill(cached.rates), stale: true} : {rates: {...TC.FALLBACK}, date: '', live: false, at: 0};
   }
 })());
 TC.creditHTML = r => r.live
