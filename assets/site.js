@@ -118,8 +118,16 @@ TC.flight = hero => {
   const W = hero.clientWidth, H = hero.clientHeight;
   if (W < 200 || H < 200) return;
   const NS = 'http://www.w3.org/2000/svg', narrow = W < 700;
-  const y0 = H * (narrow ? .36 : .82), y1 = H * (narrow ? .02 : .06);
-  const d = `M ${-60} ${y0.toFixed(1)} C ${(W * .3).toFixed(1)} ${(y0 - H * .02).toFixed(1)}, ${(W * .62).toFixed(1)} ${(H * (narrow ? .22 : .42)).toFixed(1)}, ${W + 70} ${y1.toFixed(1)}`;
+  let d;
+  const txt = hero.querySelector('.hh-text'), brd = hero.querySelector('.board');
+  if (narrow && txt && brd) {
+    /* 폰에서는 글과 환율판 사이 빈 하늘로 지나가요 */
+    const hr = hero.getBoundingClientRect(), g = (txt.getBoundingClientRect().bottom + brd.getBoundingClientRect().top) / 2 - hr.top;
+    d = `M -60 ${(g + 26).toFixed(1)} C ${(W * .3).toFixed(1)} ${(g + 18).toFixed(1)}, ${(W * .62).toFixed(1)} ${(g - 4).toFixed(1)}, ${W + 70} ${(g - 46).toFixed(1)}`;
+  } else {
+    const y0 = H * (narrow ? .36 : .82), y1 = H * (narrow ? .02 : .06);
+    d = `M ${-60} ${y0.toFixed(1)} C ${(W * .3).toFixed(1)} ${(y0 - H * .02).toFixed(1)}, ${(W * .62).toFixed(1)} ${(H * (narrow ? .22 : .42)).toFixed(1)}, ${W + 70} ${y1.toFixed(1)}`;
+  }
   const box = document.createElement('div'); box.className = 'flight'; box.setAttribute('aria-hidden', 'true');
   const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'none');
   const mk = (w, o) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('class', 'trail'); p.setAttribute('pathLength', '1');
