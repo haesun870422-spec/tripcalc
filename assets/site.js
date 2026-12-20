@@ -68,9 +68,19 @@ TC.rates = () => ratesP || (ratesP = (async () => {
     return cached && cached.rates ? {...cached, rates: fill(cached.rates), stale: true} : {rates: {...TC.FALLBACK}, date: '', live: false, at: 0};
   }
 })());
-TC.creditHTML = r => r.live
-  ? `${TC.esc(r.date)} 기준 환율, 출처 <a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a>`
-  : `지금은 실시간 환율을 못 불러와서 대략적인 값이에요. 출처 <a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a>`;
+/* 페이지 언어(ko, en, ja, zh, id) */
+TC.lang = (document.documentElement.lang || 'ko').slice(0, 2);
+const CREDIT = {
+  ko: [d => `${d} 기준 환율, 출처`, '지금은 실시간 환율을 못 불러와서 대략적인 값이에요. 출처'],
+  en: [d => `Rates as of ${d}. Source:`, 'Live rates are unavailable right now, so these are estimates. Source:'],
+  ja: [d => `${d}時点のレート。出典：`, 'いまはリアルタイムのレートを取得できないため概算です。出典：'],
+  zh: [d => `${d}的汇率，来源：`, '暂时无法获取实时汇率，以下为估算值。来源：'],
+  id: [d => `Kurs per ${d}. Sumber:`, 'Kurs langsung sedang tidak tersedia, jadi ini perkiraan. Sumber:']
+};
+TC.creditHTML = r => {
+  const c = CREDIT[TC.lang] || CREDIT.ko;
+  return (r.live ? c[0](TC.esc(r.date)) : c[1]) + ' <a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a>';
+};
 TC.currencyOptions = (sel) => Object.keys(TC.FALLBACK).map(c => `<option value="${c}"${c===sel?' selected':''}>${c} ${TC.NAME[c]}</option>`).join('');
 
 function boot(){
@@ -102,5 +112,47 @@ function boot(){
   TC.fmtAll(document);
   if ('MutationObserver' in window) new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.matches && n.matches(NUMSEL)) { if (n.value) n.value = TC.groupStr(n.value); } else TC.fmtAll(n); } }))).observe(document.body, {childList: true, subtree: true});
 }
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+/* 머리 영역 하늘을 비행기가 한 번 가로질러요(움직임 줄이기 설정이면 안 해요) */
+TC.flight = hero => {
+  if (!hero || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const W = hero.clientWidth, H = hero.clientHeight;
+  if (W < 200 || H < 200) return;
+  const NS = 'http://www.w3.org/2000/svg', narrow = W < 700;
+  const y0 = H * (narrow ? .36 : .82), y1 = H * (narrow ? .02 : .06);
+  const d = `M ${-60} ${y0.toFixed(1)} C ${(W * .3).toFixed(1)} ${(y0 - H * .02).toFixed(1)}, ${(W * .62).toFixed(1)} ${(H * (narrow ? .22 : .42)).toFixed(1)}, ${W + 70} ${y1.toFixed(1)}`;
+  const box = document.createElement('div'); box.className = 'flight'; box.setAttribute('aria-hidden', 'true');
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'none');
+  const mk = (w, o) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('class', 'trail'); p.setAttribute('pathLength', '1');
+    p.style.strokeWidth = w; p.style.opacity = o; p.style.strokeDasharray = '1 1'; p.style.strokeDashoffset = '1'; svg.appendChild(p); return p; };
+  const wide = mk(7, .38), thin = mk(1.6, .95);
+  const plane = document.createElement('div'); plane.className = 'plane';
+  plane.innerHTML = '<svg viewBox="-24 -20 48 40"><path fill="currentColor" d="M22 0c0-1.5-1.4-2.3-3.2-2.3H7L-3.4-16.8h-3.9l5.3 14.5H-12.2l-3.6-4.6h-3l2.4 6.9-2.4 6.9h3l3.6-4.6H-2l-5.3 14.5h3.9L7 2.3h11.8C20.6 2.3 22 1.5 22 0z"/></svg>';
+  plane.style.offsetPath = `path('${d}')`;
+  box.append(svg, plane); hero.prepend(box);
+  const T = narrow ? 3200 : 4200, ease = 'cubic-bezier(.45,.05,.3,1)', opt = {duration: T, delay: 350, easing: ease, fill: 'forwards'};
+  if (!('offsetPath' in plane.style) || !plane.animate) { box.remove(); return; }
+  plane.animate([{offsetDistance: '0%'}, {offsetDistance: '100%'}], opt);
+  [wide, thin].forEach(p => p.animate([{strokeDashoffset: 1}, {strokeDashoffset: 0}], opt));
+  box.animate([{opacity: 1}, {opacity: 0}], {duration: 2600, delay: T + 900, fill: 'forwards', easing: 'ease-out'}).finished.then(() => box.remove()).catch(() => {});
+};
+/* 숫자가 바뀌면 탑승권 위로 금빛이 한 번 지나가요 */
+TC.tick = el => { if (!el) return; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); };
+/* 한국어 페이지에 다른 언어를 쓰는 방문자가 오면 한 줄 안내 */
+const langbar = () => {
+  if (TC.lang !== 'ko') return;
+  const nl = (navigator.languages && navigator.languages[0] || navigator.language || 'ko').toLowerCase();
+  if (nl.startsWith('ko') || TC.store.get('tc_langbar', 0)) return;
+  const links = [...document.querySelectorAll('.lang a[hreflang]')].filter(a => !a.hreflang.startsWith('ko'));
+  if (!links.length) return;
+  const msg = {ja: 'このサイトは日本語でも読めます', zh: '本网站也有中文版', id: 'Situs ini juga tersedia dalam bahasa Indonesia'}[nl.slice(0, 2)] || 'This site is also in';
+  const bar = document.createElement('div'); bar.className = 'langbar';
+  bar.innerHTML = `<div class="wrap"><span>${msg}</span>${links.map(a => `<a href="${a.getAttribute('href')}" lang="${a.lang}">${TC.esc(a.textContent)}</a>`).join('')}<button type="button" aria-label="Close">×</button></div>`;
+  bar.querySelector('button').addEventListener('click', () => { TC.store.set('tc_langbar', 1); bar.remove(); });
+  document.body.prepend(bar);
+};
+/* 언어 메뉴: 바깥을 누르거나 Esc를 누르면 닫혀요 */
+document.addEventListener('click', e => document.querySelectorAll('details.lang[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('details.lang[open]').forEach(d => { d.open = false; d.querySelector('summary').focus(); }); });
+const boot2 = () => { boot(); langbar(); const h = document.querySelector('.hero[data-flight]'); if (h) requestAnimationFrame(() => TC.flight(h)); };
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot2); else boot2();
 }
