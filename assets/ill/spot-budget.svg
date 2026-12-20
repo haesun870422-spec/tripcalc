@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160"><defs></defs><rect x="104" y="14" width="5" height="34" rx="2" fill="#A9B8C9"/><rect x="126" y="14" width="5" height="34" rx="2" fill="#A9B8C9"/>
+<rect x="100" y="8" width="35" height="10" rx="5" fill="#C9D4E0"/>
+<rect x="76" y="44" width="84" height="98" rx="14" fill="#FFC629"/><rect x="92" y="50" width="5" height="84" rx="2.5" fill="#E2A900"/><rect x="110" y="50" width="5" height="84" rx="2.5" fill="#E2A900"/><rect x="128" y="50" width="5" height="84" rx="2.5" fill="#E2A900"/>
+<rect x="76" y="44" width="84" height="12" rx="6" fill="#FFD866"/>
+<circle cx="90" cy="148" r="7" fill="#081829"/><circle cx="146" cy="148" r="7" fill="#081829"/>
+<circle cx="90" cy="148" r="2.5" fill="#5E6F85"/><circle cx="146" cy="148" r="2.5" fill="#5E6F85"/>
+<path d="M160 70C172 70 176 78 176 86" fill="none" stroke="#E7ECF2" stroke-width="2"/>
+<g transform="rotate(10 178 100)"><rect x="164" y="86" width="30" height="40" rx="5" fill="#fff"/><circle cx="179" cy="93" r="3" fill="#0E2238"/>
+<text x="179" y="116" font-size="13" fill="#0E2238" text-anchor="middle" textLength="22" lengthAdjust="spacingAndGlyphs" font-family="'Barlow Semi Condensed','Arial Narrow',sans-serif" font-weight="600">ICN</text></g>
+<g transform="rotate(-6 40 96)"><path d="M18 52H62V136L56 132 50 136 44 132 38 136 32 132 26 136 18 132Z" fill="#F4F6F9"/>
+<rect x="25" y="64" width="30" height="4" rx="2" fill="#C3CDD9"/><rect x="25" y="76" width="22" height="4" rx="2" fill="#C3CDD9"/><rect x="25" y="88" width="28" height="4" rx="2" fill="#C3CDD9"/><rect x="25" y="100" width="18" height="4" rx="2" fill="#C3CDD9"/>
+<rect x="25" y="114" width="30" height="5" rx="2.5" fill="#0E2238"/></g></svg>

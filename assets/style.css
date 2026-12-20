@@ -254,3 +254,54 @@ details[open]::details-content{block-size:auto}
 .chip-add input::placeholder{color:#C3CFDD}
 .chip-add input:focus-visible{outline:2px solid var(--signal);outline-offset:0;border-color:transparent}
 .chip-add button{min-height:42px;border-radius:999px;background:var(--signal);color:var(--signal-ink);padding:0 16px}
+
+/* ── 그림 ─────────────────────────────── */
+/* 첫 화면: 인천에서 세 코스로 가는 노선도 (지도는 Natural Earth, 퍼블릭 도메인) */
+.home-hero .wrap{grid-template-areas:"text board" "map board";row-gap:6px}
+.hh-text{grid-area:text;align-self:end}
+.home-hero .board{grid-area:board}
+.hh-map{grid-area:map;align-self:start}
+@media(max-width:860px){.home-hero .wrap{grid-template-areas:"text" "board" "map";row-gap:22px}}
+.routemap{display:block;width:100%;max-width:500px;height:auto}
+.rm-grid{fill:none;stroke:#183150;stroke-width:1}
+.rm-land{fill:#1A3757}
+.rm-route{fill:none;stroke:var(--signal);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:.5 8}
+.rm-reveal{fill:none;stroke:#fff;stroke-width:10}
+.routemap text{font:600 25px/1 var(--sign);fill:#fff;letter-spacing:.04em}
+.routemap .rm-name{font:500 18px var(--sans);fill:var(--night-mute);letter-spacing:0}
+@media (prefers-reduced-motion:no-preference){
+  .rm-reveal{stroke-dasharray:1 1;stroke-dashoffset:1;animation:rm-draw 1400ms var(--ease-in-out) forwards;animation-delay:calc(250ms + var(--d,0ms))}
+  .rm-plane{animation:fade 400ms ease both;animation-delay:1500ms}
+}
+@keyframes rm-draw{to{stroke-dashoffset:0}}
+
+/* 코스 페이지: 비행기 창밖 풍경 */
+.g-hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px}
+.g-hero .wrap>*{grid-column:1}
+.g-hero .facts{grid-column:1/-1}
+.g-hero .wrap>.gwin{grid-column:2;grid-row:1/span 4;align-self:center;width:230px;height:auto;margin:6px 0 10px}
+@media(max-width:700px){
+  .g-hero .wrap{column-gap:14px}
+  .g-hero .wrap>.gwin{grid-row:1;width:86px;align-self:center;margin:0}
+  .g-hero .gcode-scene{align-self:center}
+  .g-hero .wrap>:not(.gcode-scene,.gwin){grid-column:1/-1}
+}
+
+/* 계산기 페이지: 머리 영역 오른쪽 소품 그림 */
+.has-spot .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px}
+.has-spot .wrap>*{grid-column:1}
+.has-spot .spot{grid-column:2;grid-row:1/span 3;align-self:center;width:190px;height:auto}
+@media(max-width:700px){
+  .has-spot .wrap{column-gap:12px}
+  .has-spot .spot{grid-row:1;width:88px;align-self:center;margin-bottom:6px}
+  .has-spot .wrap>:not(h1,.spot){grid-column:1/-1}
+}
+
+/* 여행 코스 목록: 넓은 화면에서 창문 썸네일 */
+.dep-win{display:none}
+@media(min-width:700px){
+  .deps-head,.dep{grid-template-columns:40px 4.6em minmax(0,1fr) auto}
+  .dep-win{display:block;width:40px;height:50px}
+  .deps-head .dep-win{height:0}
+}
+

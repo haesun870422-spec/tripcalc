@@ -72,3 +72,7 @@ Claude에게 **"여행계산소 다음 글 써줘: (키워드)"** 라고 하면,
 - 서버 비용 0원 (Cloudflare Pages 무료).
 - 방문자 수: Cloudflare → Workers & Pages → tripcalc → 메트릭에서 Web Analytics를 켜면 날마다 방문자 수를 볼 수 있어요(무료, 쿠키 없음).
 - 배포: 깃허브 `main` 브랜치 → Cloudflare Pages 자동 배포. 빌드 명령 없음, 출력 폴더는 저장소 루트.
+
+## 그림
+- `assets/ill/` 비행기 창문 풍경 3장(코스 페이지), 계산기 소품 그림 4장. 모두 직접 그린 SVG예요.
+- 첫 화면 노선도의 땅 모양은 Natural Earth(퍼블릭 도메인) 1:50m 데이터를 단순하게 그린 거예요.

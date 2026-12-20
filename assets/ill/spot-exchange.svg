@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" width="200" height="160"><defs></defs><g transform="rotate(-9 92 70)"><rect x="30" y="36" width="118" height="66" rx="7" fill="#D9E7F5"/>
+<rect x="37" y="43" width="104" height="52" rx="4" fill="none" stroke="#9DB6D2" stroke-width="2"/>
+<circle cx="112" cy="69" r="15" fill="#BBD0E6"/><text x="46" y="80" font-size="22" fill="#4E6C8E" textLength="44" lengthAdjust="spacingAndGlyphs" font-family="'Barlow Semi Condensed','Arial Narrow',sans-serif" font-weight="600">1000</text></g>
+<g transform="rotate(7 110 92)"><rect x="52" y="64" width="118" height="66" rx="7" fill="#DCEBD3"/>
+<rect x="59" y="71" width="104" height="52" rx="4" fill="none" stroke="#9CBC8F" stroke-width="2"/>
+<circle cx="84" cy="97" r="15" fill="#C3DBB8"/><text x="110" y="108" font-size="22" fill="#557A47" textLength="34" lengthAdjust="spacingAndGlyphs" font-family="'Barlow Semi Condensed','Arial Narrow',sans-serif" font-weight="600">100</text></g>
+<path d="M130 122a22 22 0 1 0 44 0a22 22 0 1 0 -44 0ZM146 122a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z" fill="#E9B746" fill-rule="evenodd"/>
+<path d="M136 122a16 16 0 1 0 32 0a16 16 0 1 0 -32 0ZM146 122a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z" fill="none" stroke="#C99520" stroke-width="1.5"/>
+<circle cx="40" cy="124" r="19" fill="#CBD5E0"/><circle cx="40" cy="124" r="14" fill="none" stroke="#9AA9BA" stroke-width="1.5"/>
+<text x="40" y="129" font-size="14" fill="#5E6E81" text-anchor="middle" textLength="22" lengthAdjust="spacingAndGlyphs" font-family="'Barlow Semi Condensed','Arial Narrow',sans-serif" font-weight="600">500</text>
+<path d="M150 30a34 34 0 0 1 32 30" fill="none" stroke="#FFC629" stroke-width="4" stroke-linecap="round"/>
+<path d="M176 52l6 9 6-10" fill="none" stroke="#FFC629" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
