@@ -5,10 +5,10 @@
 const S = window.SITE || {};
 const TC = window.TC = {};
 
-TC.CUR = {KRW:'₩',JPY:'¥',USD:'$',EUR:'€',THB:'฿',VND:'₫',TWD:'NT$',CNY:'元',IDR:'Rp',PHP:'₱',HKD:'HK$',SGD:'S$',GBP:'£',AUD:'A$'};
-TC.NAME = {KRW:'원',JPY:'엔',USD:'달러',EUR:'유로',THB:'바트',VND:'동',TWD:'대만달러',CNY:'위안',IDR:'루피아',PHP:'페소',HKD:'홍콩달러',SGD:'싱가포르달러',GBP:'파운드',AUD:'호주달러'};
+TC.CUR = {KRW:'₩',JPY:'¥',USD:'$',EUR:'€',THB:'฿',VND:'₫',TWD:'NT$',CNY:'元',IDR:'Rp',PHP:'₱',HKD:'HK$',SGD:'S$',GBP:'£',AUD:'A$',MYR:'RM'};
+TC.NAME = {KRW:'원',JPY:'엔',USD:'달러',EUR:'유로',THB:'바트',VND:'동',TWD:'대만달러',CNY:'위안',IDR:'루피아',PHP:'페소',HKD:'홍콩달러',SGD:'싱가포르달러',GBP:'파운드',AUD:'호주달러',MYR:'링깃'};
 /* 인터넷이 안 될 때만 쓰는 대략적인 값(1단위 = 원) */
-TC.FALLBACK = {KRW:1,JPY:8.22,USD:1315,EUR:1600,THB:42,VND:0.056,TWD:45,CNY:200,IDR:0.088,PHP:25,HKD:186,SGD:1080,GBP:1850,AUD:950};
+TC.FALLBACK = {KRW:1,JPY:8.22,USD:1315,EUR:1600,THB:42,VND:0.056,TWD:45,CNY:200,IDR:0.088,PHP:25,HKD:186,SGD:1080,GBP:1850,AUD:950,MYR:310};
 TC.esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 TC.won = n => '₩' + Math.round(n).toLocaleString('ko-KR');
 TC.fmt = (n, c) => (TC.CUR[c] || '') + Number(n).toLocaleString('ko-KR', {maximumFractionDigits: c === 'KRW' || c === 'JPY' || c === 'VND' || c === 'IDR' ? 0 : 2});
@@ -161,6 +161,165 @@ const langbar = () => {
 /* 언어 메뉴: 바깥을 누르거나 Esc를 누르면 닫혀요 */
 document.addEventListener('click', e => document.querySelectorAll('details.lang[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('details.lang[open]').forEach(d => { d.open = false; d.querySelector('summary').focus(); }); });
-const boot2 = () => { boot(); langbar(); const h = document.querySelector('.hero[data-flight]'); if (h) requestAnimationFrame(() => TC.flight(h)); };
+
+/* ───── 코스 지도: 오픈스트리트맵 타일 + 번호 표시, 날짜별 ───── */
+const T256 = 256, lon2x = (lo, z) => (lo + 180) / 360 * T256 * 2 ** z,
+  lat2y = (la, z) => { const s = Math.sin(la * Math.PI / 180); return (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * T256 * 2 ** z; };
+const DAYC = ['#0F1D3A', '#C2410C', '#0E7490', '#7C3AED', '#15803D', '#BE185D', '#A16207'];
+TC.rmap = root => {
+  if (root.dataset.ready) return; root.dataset.ready = 1;
+  const data = JSON.parse(root.querySelector('.rm-data').textContent);
+  const box = root.querySelector('.rm-box'), tiles = box.querySelector('.rm-tiles'), svg = box.querySelector('.rm-svg'), marks = box.querySelector('.rm-marks'), gdir = root.querySelector('.rm-gdir');
+  let cur = 1;
+  const render = () => {
+    const W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
+    const groups = (cur ? [[cur, data.days[cur - 1]]] : data.days.map((d, i) => [i + 1, d])).filter(([, d]) => d && d.pts.length);
+    const pts = groups.flatMap(([n, d]) => d.pts.map(p => ({...p, day: n})));
+    tiles.textContent = ''; marks.textContent = ''; svg.textContent = '';
+    box.classList.toggle('empty', !pts.length);
+    if (!pts.length) { gdir.hidden = true; return; }
+    let z = 15;
+    for (; z > 3; z--) {
+      const xs = pts.map(p => lon2x(p.ll[1], z)), ys = pts.map(p => lat2y(p.ll[0], z));
+      if (Math.max(...xs) - Math.min(...xs) <= W - 64 && Math.max(...ys) - Math.min(...ys) <= H - 72) break;
+    }
+    const xs = pts.map(p => lon2x(p.ll[1], z)), ys = pts.map(p => lat2y(p.ll[0], z));
+    const x0 = (Math.max(...xs) + Math.min(...xs)) / 2 - W / 2, y0 = (Math.max(...ys) + Math.min(...ys)) / 2 - H / 2 + 6;
+    const hi = (window.devicePixelRatio || 1) >= 1.5, tz = hi ? z + 1 : z, ts = hi ? T256 / 2 : T256, n = 2 ** tz;
+    for (let ty = Math.floor(y0 / ts); ty <= Math.floor((y0 + H) / ts); ty++) {
+      if (ty < 0 || ty >= n) continue;
+      for (let tx = Math.floor(x0 / ts); tx <= Math.floor((x0 + W) / ts); tx++) {
+        const im = new Image(); im.alt = ''; im.decoding = 'async'; im.loading = 'lazy';
+        im.src = `https://tile.openstreetmap.org/${tz}/${((tx % n) + n) % n}/${ty}.png`;
+        im.style.cssText = `left:${tx * ts - x0}px;top:${ty * ts - y0}px;width:${ts}px;height:${ts}px`;
+        tiles.appendChild(im);
+      }
+    }
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const NS = 'http://www.w3.org/2000/svg';
+    /* 너무 가까운 표시는 살짝 비켜 놓아서 모두 누를 수 있게 해요 */
+    const at = new Map(), placed = [];
+    pts.forEach(p => {
+      const ox = lon2x(p.ll[1], z) - x0, oy = lat2y(p.ll[0], z) - y0; let x = ox, y = oy, k = 0;
+      while (k < 18 && placed.some(o => Math.hypot(o[0] - x, o[1] - y) < 26)) { k++; const a = k * 2.4, r = 18 + 5 * Math.floor(k / 4); x = ox + Math.cos(a) * r; y = oy + Math.sin(a) * r; }
+      placed.push([x, y]); at.set(p.day + '-' + p.n, [x, y]);
+    });
+    groups.forEach(([dn, d]) => {
+      if (d.pts.length < 2) return;
+      const pl = document.createElementNS(NS, 'polyline');
+      pl.setAttribute('points', d.pts.map(p => at.get(dn + '-' + p.n).map(v => v.toFixed(1)).join(',')).join(' '));
+      pl.setAttribute('class', 'rm-line'); if (!cur) pl.style.stroke = DAYC[(dn - 1) % DAYC.length];
+      svg.appendChild(pl);
+    });
+    pts.forEach(p => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'rm-pin pk-' + p.k;
+      const [px, py] = at.get(p.day + '-' + p.n); b.style.left = px + 'px'; b.style.top = py + 'px';
+      if (!cur) b.style.setProperty('--dc', DAYC[(p.day - 1) % DAYC.length]);
+      b.innerHTML = `<span>${cur ? p.n : p.day + '·' + p.n}</span>`; b.title = p.name; b.setAttribute('aria-label', `${p.day}일차 ${p.n}번 ${p.name}`);
+      b.addEventListener('click', () => { const el = document.getElementById(p.id); if (!el) return;
+        el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
+        el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); });
+      marks.appendChild(b);
+    });
+    const g = cur ? data.days[cur - 1].pts : [];
+    gdir.hidden = g.length < 2;
+    if (g.length >= 2) gdir.href = 'https://www.google.com/maps/dir/' + g.slice(0, 10).map(p => encodeURIComponent(p.q)).join('/');
+  };
+  const set = d => { cur = d; root.dataset.day = d; root.querySelectorAll('.rm-chips button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.d === d))); lw = box.clientWidth; lh = box.clientHeight; render(); };
+  root.querySelectorAll('.rm-chips button').forEach(b => b.addEventListener('click', () => set(+b.dataset.d)));
+  /* 크기가 바뀌거나 숨어 있던 탭이 보이면 다시 그려요 */
+  let rt, lw = 0, lh = 0;
+  const re = () => { const w = box.clientWidth, h = box.clientHeight; if (w && h && (w !== lw || h !== lh)) { lw = w; lh = h; render(); } };
+  if ('ResizeObserver' in window) new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(re, 120); }).observe(box);
+  else addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(re, 160); });
+  /* 넓은 화면에선 지도가 옆에 붙어 있어서, 읽고 있는 날짜를 따라 지도가 바뀌어요 */
+  const plan = root.closest('.g-plan');
+  /* 좁은 화면: 날짜마다 '지도' 버튼을 달아, 누르면 그 날 지도로 올라가요 */
+  if (plan) plan.querySelectorAll('.day[data-day]').forEach(d => {
+    const n = +d.dataset.day, dd = data.days[n - 1]; if (!dd || !dd.pts.length) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'day-map';
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a7 7 0 0 0-7 7c0 5.2 7 12 7 12s7-6.8 7-12a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg>지도';
+    b.setAttribute('aria-label', `${n}일차 지도 보기`);
+    b.addEventListener('click', () => { set(n); root.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); });
+    const h = d.querySelector('.day-head'); if (h) h.appendChild(b);
+  });
+  if (plan && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (innerWidth < 1000) return; es.forEach(e => { if (e.isIntersecting && cur !== 0) set(+e.target.dataset.day); }); }, {rootMargin: '-40% 0px -55% 0px'});
+    plan.querySelectorAll('.day[data-day]').forEach(d => io.observe(d));
+  }
+  set(1);
+};
+
+/* ───── 지금 날씨 (Open-Meteo) ───── */
+const WXI = {
+  sun: '<circle cx="12" cy="12" r="4.6" fill="#F5B53C"/><g stroke="#F5B53C" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4 7 7M17 17l1.6 1.6M5.4 18.6 7 17M17 7l1.6-1.6"/></g>',
+  moon: '<path d="M15.5 3.6a8.4 8.4 0 1 0 5 14.6A7 7 0 0 1 15.5 3.6z" fill="#C9B47A"/>',
+  pc: '<circle cx="9" cy="9" r="4" fill="#F5B53C"/><path d="M8.5 19.5h9a3.6 3.6 0 0 0 .3-7.2 5 5 0 0 0-9.6 1.4 2.9 2.9 0 0 0 .3 5.8z" fill="#B9C6D8"/>',
+  cloud: '<path d="M7 19h10.5a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.8 1.6A3.2 3.2 0 0 0 7 19z" fill="#9AAAC0"/>',
+  fog: '<path d="M7 13h10.5a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.8 1.6A3.2 3.2 0 0 0 7 13z" fill="#AEB9C9"/><path d="M4 16.5h16M6 20h12" stroke="#AEB9C9" stroke-width="1.8" stroke-linecap="round"/>',
+  rain: '<path d="M7 14h10.5a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.8 1.6A3.2 3.2 0 0 0 7 14z" fill="#8EA0B8"/><path d="M8.5 16.5 7.5 19.5M12.5 16.5l-1 3M16.5 16.5l-1 3" stroke="#3B82C4" stroke-width="1.8" stroke-linecap="round"/>',
+  snow: '<path d="M7 14h10.5a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.8 1.6A3.2 3.2 0 0 0 7 14z" fill="#A9B8CC"/><g fill="#7FA6D6"><circle cx="8.5" cy="18" r="1.2"/><circle cx="12.5" cy="20" r="1.2"/><circle cx="16.5" cy="18" r="1.2"/></g>',
+  storm: '<path d="M7 13.5h10.5a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.8 1.6A3.2 3.2 0 0 0 7 13.5z" fill="#7F8EA6"/><path d="M12.6 13.5 10 18h2.6l-1.4 4 4.2-5.6h-2.6l1.4-2.9z" fill="#F5B53C"/>'
+};
+const wxKind = (c, day) => c === 0 || c === 1 ? (day ? 'sun' : 'moon') : c === 2 ? 'pc' : c === 3 ? 'cloud' : c === 45 || c === 48 ? 'fog'
+  : (c >= 71 && c <= 77) || c === 85 || c === 86 ? 'snow' : c >= 95 ? 'storm' : (c >= 51 && c <= 67) || (c >= 80 && c <= 82) ? 'rain' : 'cloud';
+const WXN = {sun: '맑음', moon: '맑음', pc: '구름 조금', cloud: '흐림', fog: '안개', rain: '비', snow: '눈', storm: '뇌우'};
+TC.wxIcon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${WXI[k]}</svg>`;
+TC.weather = async el => {
+  const {lat, lng, name} = el.dataset, key = `tc_wx_${lat},${lng}`;
+  let j = TC.store.get(key, null);
+  if (!j || Date.now() - j.at > 30 * 60e3) {
+    try {
+      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=4`);
+      if (!r.ok) throw 0; j = await r.json(); j.at = Date.now(); TC.store.set(key, j);
+    } catch (e) { if (!j) { el.innerHTML = `<p class="wx-load">지금은 ${TC.esc(name)} 날씨를 못 불러왔어요.</p>`; return; } }
+  }
+  const c = j.current, k = wxKind(c.weather_code, c.is_day), d = j.daily, wd = ['일', '월', '화', '수', '목', '금', '토'];
+  const days = [1, 2, 3].map(i => { const t = new Date(d.time[i] + 'T12:00:00'), kk = wxKind(d.weather_code[i], 1);
+    return `<li><span>${wd[t.getDay()]}</span>${TC.wxIcon(kk)}<b>${Math.round(d.temperature_2m_max[i])}°</b><small>${Math.round(d.temperature_2m_min[i])}°</small></li>`; }).join('');
+  el.innerHTML = `<div class="wx-now">${TC.wxIcon(k)}<div><p class="wx-l">지금 ${TC.esc(name)}</p><p class="wx-t"><b>${Math.round(c.temperature_2m)}°</b>${WXN[k]}</p>`
+    + `<p class="wx-s">오늘 최고 ${Math.round(d.temperature_2m_max[0])}° 최저 ${Math.round(d.temperature_2m_min[0])}°${d.precipitation_probability_max[0] != null ? `, 비 올 확률 ${d.precipitation_probability_max[0]}%` : ''}</p></div></div>`
+    + `<ol class="wx-days">${days}</ol><p class="wx-src">날씨 <a href="https://open-meteo.com" rel="noopener">Open-Meteo</a></p>`;
+};
+
+/* ───── 오늘 환율 한 줄 ───── */
+TC.fxLine = el => TC.rates().then(r => {
+  const c = el.dataset.cur, u = c === 'JPY' ? 100 : (c === 'VND' || c === 'IDR') ? 10000 : 1;
+  el.querySelector('b span').textContent = `${u.toLocaleString('ko-KR')} ${c}`;
+  el.querySelector('output').textContent = TC.fmt((r.rates[c] || 0) * u, 'KRW');
+});
+
+/* ───── 앱 아이콘: 앱스토어 공식 이미지를 불러와요(7일 보관) ───── */
+TC.appIcons = () => {
+  const els = [...document.querySelectorAll('.app[data-ios]')]; if (!els.length) return;
+  const cache = TC.store.get('tc_icons', {}), fresh = id => cache[id] && Date.now() - cache[id].at < 7 * 864e5;
+  const apply = () => els.forEach(a => { const c = cache[a.dataset.ios]; if (!c || a.dataset.icon) return;
+    const im = new Image(); im.alt = ''; im.width = 52; im.height = 52; im.decoding = 'async';
+    im.onload = () => { a.querySelector('.mono').prepend(im); a.dataset.icon = 1; }; im.src = c.u; });
+  apply();
+  const by = {}; els.forEach(a => { const id = a.dataset.ios; if (!fresh(id)) (by[a.dataset.cc] = by[a.dataset.cc] || new Set()).add(id); });
+  Object.entries(by).forEach(([cc, ids], i) => {
+    const cb = `__tcIcons${i}_${Date.now() % 1e6}`, s = document.createElement('script');
+    const done = () => { delete window[cb]; s.remove(); };
+    window[cb] = j => { (j.results || []).forEach(x => { const u = x.artworkUrl100 || x.artworkUrl60; if (u) cache[x.trackId] = {u: u.replace('100x100bb', '128x128bb'), at: Date.now()}; });
+      TC.store.set('tc_icons', cache); apply(); done(); };
+    s.onerror = done; s.src = `https://itunes.apple.com/lookup?id=${[...ids].join(',')}&country=${cc}&entity=software&callback=${cb}`;
+    document.head.appendChild(s); setTimeout(() => window[cb] && done(), 8000);
+  });
+};
+const boot3 = () => {
+  document.querySelectorAll('.wx[data-lat]').forEach(TC.weather);
+  document.querySelectorAll('.fx[data-cur]').forEach(TC.fxLine);
+  TC.appIcons();
+  const maps = [...document.querySelectorAll('.rmap')];
+  if (maps.length) {
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { TC.rmap(e.target); io.unobserve(e.target); } }), {rootMargin: '300px'});
+      maps.forEach(m => io.observe(m));
+    } else maps.forEach(TC.rmap);
+  }
+};
+
+const boot2 = () => { boot(); langbar(); boot3(); const h = document.querySelector('.hero[data-flight]'); if (h) requestAnimationFrame(() => TC.flight(h)); };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot2); else boot2();
 }

@@ -165,42 +165,20 @@ td.n,th.n{text-align:end;white-space:nowrap;font-family:var(--sign);font-variant
 }
 
 /* 첫 화면 여행 코스: 밤하늘 노선도와 출발 목록 (지도는 Natural Earth, 퍼블릭 도메인) */
-.routes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:stretch}
+.routes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:start}
 @media(max-width:860px){.routes{grid-template-columns:minmax(0,1fr);gap:12px}}
 .routecard{background:var(--night);border-radius:20px;display:grid;place-items:center;padding:12px 8px;overflow:hidden;box-shadow:var(--shadow)}
-.routes .deps{display:grid;grid-template-rows:auto;grid-auto-rows:1fr}
+.routes .deps{display:grid;grid-template-rows:auto}
 .routes-talk{margin-top:12px}
 .routemap{display:block;width:100%;max-width:520px;height:auto}
 .rm-grid{fill:none;stroke:#1A3459;stroke-width:1}
 .rm-land{fill:#1C3A5E}
 .rm-route{fill:none;stroke:var(--signal);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:.5 8;transition:opacity 200ms ease,stroke-width 200ms var(--ease-out)}
 .rm-reveal{fill:none;stroke:#fff;stroke-width:10}
-.routemap text{font:600 25px/1 var(--sign);fill:#fff;letter-spacing:.04em}
-.routemap .rm-name{font:500 18px var(--sans);fill:var(--night-mute);letter-spacing:0}
+.routemap text{font:600 21px/1 var(--sign);fill:#fff;letter-spacing:.04em}
+.routemap .rm-name{font:500 16px var(--sans);fill:var(--night-mute);letter-spacing:0}
 .rm-link{cursor:pointer}
-/* 목록 줄과 지도 노선: 한쪽에 손을 대면 짝이 같이 표시돼요 */
-.routes:has(.dep:focus-visible) .rm-route{opacity:.3}
-.routes:has(.dep[href$="miyakojima.html"]:focus-visible) .rm-to-SHI,
-.routes:has(.dep[href$="fukuoka.html"]:focus-visible) .rm-to-FUK,
-.routes:has(.dep[href$="nhatrang.html"]:focus-visible) .rm-to-CXR,
-.routes:has(.dep[href$="shanghai.html"]:focus-visible) .rm-to-PVG,
-.routes:has(.dep[href$="sapporo.html"]:focus-visible) .rm-to-CTS,
-.routes:has(.dep[href$="bali.html"]:focus-visible) .rm-to-DPS{opacity:1;stroke-width:4}
-@media (hover:hover) and (pointer:fine){
-  .routes:has(.dep:hover,.rm-link:hover) .rm-route{opacity:.3}
-  .routes:has(.dep[href$="miyakojima.html"]:hover,.rm-at-SHI:hover) .rm-to-SHI,
-  .routes:has(.dep[href$="fukuoka.html"]:hover,.rm-at-FUK:hover) .rm-to-FUK,
-  .routes:has(.dep[href$="nhatrang.html"]:hover,.rm-at-CXR:hover) .rm-to-CXR,
-  .routes:has(.dep[href$="shanghai.html"]:hover,.rm-at-PVG:hover) .rm-to-PVG,
-  .routes:has(.dep[href$="sapporo.html"]:hover,.rm-at-CTS:hover) .rm-to-CTS,
-  .routes:has(.dep[href$="bali.html"]:hover,.rm-at-DPS:hover) .rm-to-DPS{opacity:1;stroke-width:4}
-  .routes:has(.rm-at-SHI:hover) .dep[href$="miyakojima.html"],
-  .routes:has(.rm-at-FUK:hover) .dep[href$="fukuoka.html"],
-  .routes:has(.rm-at-CXR:hover) .dep[href$="nhatrang.html"],
-  .routes:has(.rm-at-PVG:hover) .dep[href$="shanghai.html"],
-  .routes:has(.rm-at-CTS:hover) .dep[href$="sapporo.html"],
-  .routes:has(.rm-at-DPS:hover) .dep[href$="bali.html"]{background:var(--tint)}
-}
+/* 목록 줄과 지도 노선의 짝 표시 규칙은 build.py 가 공항마다 만들어 붙여요 */
 
 /* 코스 페이지 */
 .g-hero{padding-bottom:32px}
@@ -724,3 +702,196 @@ footer .logo{color:var(--gold-hi);font-family:var(--serif)}
 /* 메뉴(언어 고르기)가 아래 하늘 영역에 가려지지 않게 */
 .nav{position:relative;z-index:40}
 @media(min-width:861px){.nav{position:sticky;top:0}}
+
+/* ───── 2026-12 코스 페이지 2: 방문지 그림, 지도, 영업시간, 구글 지도, 날씨 ───── */
+.stops .s:has(.pk){padding-left:34px}
+.stops .s:has(.pk)::before{display:none}
+.pk{position:absolute;left:-19px;top:-3px;width:36px;height:36px;border-radius:50%;background:var(--pk,#2F4F8F);display:grid;place-items:center;box-shadow:0 0 0 3px var(--paper),0 6px 12px -6px rgba(15,29,58,.5)}
+.pk svg{width:21px;height:21px;fill:#fff}
+.stops .s b .no{display:inline-grid;place-items:center;min-width:21px;height:21px;padding:0 5px;margin-right:7px;border-radius:999px;background:var(--night);color:var(--gold-hi);font:700 12px/1 var(--sign);font-style:normal;vertical-align:2px}
+.hrs{display:inline-flex;align-items:center;gap:4px;margin:4px 0 0 8px;padding:2px 9px;border-radius:999px;background:#EAF4EE;color:#1D6B4A;font:600 12.5px/1.6 var(--sans);vertical-align:1px;white-space:nowrap}
+.hrs svg{width:13px;height:13px}
+.gm{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:4px 11px 4px 8px;border-radius:999px;border:1px solid var(--rule-2);background:var(--paper);color:var(--ink);font-size:13px;font-weight:700;text-decoration:none;transition:border-color 160ms var(--ease-out),background-color 160ms var(--ease-out)}
+.gm svg{width:14px;height:14px;fill:#D93025}
+.gm:hover{border-color:var(--ink);background:var(--tint)}
+.stops li.st{scroll-margin-top:96px}
+.stops li.flash .s{animation:flash 1.4s var(--ease-out)}
+@keyframes flash{0%,40%{background:var(--gold-soft)}100%{background:transparent}}
+.g-plan{display:grid;gap:18px}
+.g-map{order:-1}
+@media(min-width:1000px){.g-plan{grid-template-columns:minmax(0,1fr) 400px;align-items:start}.g-map{order:0;position:sticky;top:76px}}
+.rmap{background:var(--paper);border:1px solid var(--rule);border-radius:22px;padding:10px;box-shadow:var(--shadow)}
+.rm-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.rm-chips::-webkit-scrollbar{display:none}
+.rm-chips button{flex:none;min-height:34px;padding:0 13px;border-radius:999px;background:var(--tint);color:var(--ink-2);font-size:14px;font-weight:700}
+.rm-chips button[aria-pressed=true]{background:var(--night);color:#fff}
+.rm-box{position:relative;height:clamp(260px,62vw,420px);border-radius:16px;overflow:hidden;background:#E8EDF3}
+@media(min-width:1000px){.rm-box{height:min(560px,calc(100vh - 230px))}}
+.rm-tiles img{position:absolute;max-width:none;filter:saturate(.55) contrast(1.02) brightness(1.03);user-select:none}
+.rm-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rm-line{fill:none;stroke:var(--night);stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.rm-pin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;padding:0;min-height:0;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:var(--dc,var(--night));border:2px solid #fff;box-shadow:0 4px 10px -3px rgba(9,20,48,.6);display:grid;place-items:center;cursor:pointer;transition:transform 160ms var(--ease-out)}
+.rm-pin span{transform:rotate(45deg);color:#fff;font:700 12px/1 var(--sign)}
+.rm-pin:hover{transform:rotate(-45deg) scale(1.15);z-index:2}
+.rm-osm{position:absolute;right:6px;bottom:6px;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.88);font-size:11px;color:var(--ink-2)}
+.rm-box.empty::after{content:"이 날은 지도에 표시할 장소가 없어요";position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
+.rm-gdir{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;min-height:42px;border-radius:12px;background:var(--tint);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none}
+.rm-gdir svg{width:16px;height:16px;fill:#D93025}
+.rm-gdir[hidden]{display:none}
+.today{display:grid;gap:12px;margin:4px 0 20px}
+@media(min-width:760px){.today{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+.wx,.fx{background:var(--paper);border:1px solid var(--rule);border-radius:20px;padding:14px 16px;box-shadow:var(--shadow-lo)}
+.wx{display:grid;gap:10px}
+@media(min-width:560px){.wx{grid-template-columns:minmax(0,1fr) auto;align-items:center}}
+.wx-load{margin:0;color:var(--mute);font-size:14px}
+.wx-now{display:flex;gap:12px;align-items:center}
+.wx-now>svg{width:54px;height:54px;flex:none}
+.wx-l{margin:0;font-size:13px;color:var(--mute);font-weight:700}
+.wx-t{margin:0;display:flex;align-items:baseline;gap:8px;font-weight:700}
+.wx-t b{font:600 34px/1 var(--sign);color:var(--ink)}
+.wx-s{margin:2px 0 0;font-size:13.5px;color:var(--ink-2)}
+.wx-days{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+.wx-days li{display:grid;justify-items:center;gap:1px;min-width:52px;padding:6px 4px;border-radius:12px;background:var(--tint);font-size:12px;color:var(--mute)}
+.wx-days svg{width:24px;height:24px}
+.wx-days b{font:600 15px/1 var(--sign);color:var(--ink)}
+.wx-src{grid-column:1/-1;margin:0;font-size:11.5px;color:var(--mute)}
+.fx{display:grid;align-content:center;gap:2px}
+.fx-l{font-size:13px;color:var(--mute);font-weight:700}
+.fx b{font:600 22px/1.3 var(--sign);color:var(--ink)}
+.fx b span{color:var(--gold-ink)}
+.fx a{font-size:14px;font-weight:700}
+.money-tips{margin:0;padding:0;list-style:none;counter-reset:m;display:grid;gap:10px}
+.money-tips li{counter-increment:m;position:relative;padding:14px 16px 14px 52px;background:var(--paper);border:1px solid var(--rule);border-radius:16px;box-shadow:var(--shadow-lo);line-height:1.65}
+.money-tips li::before{content:counter(m);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--gold-soft);color:var(--gold-ink);display:grid;place-items:center;font:700 13px/1 var(--sign)}
+.c-block{margin-top:26px}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:18px 0}
+.app .mono{position:relative;overflow:hidden}
+.app .mono img{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;object-fit:cover}
+.app[data-icon] .mono{background:var(--paper);box-shadow:0 0 0 1px rgba(15,29,58,.08)}
+.app[data-icon] .mono b{visibility:hidden}
+.app.must[data-icon] .mono{box-shadow:0 0 0 2px var(--gold-hi)}
+.stores{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.st-btn{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px 0 9px;border-radius:10px;background:var(--night);color:#fff;font-size:13px;font-weight:700;text-decoration:none}
+.st-btn svg{width:15px;height:15px}
+.st-btn:hover{background:var(--signal-hi)}
+.st-none{display:inline-flex;align-items:center;min-height:34px;padding:0 10px;border-radius:10px;background:var(--tint);color:var(--mute);font-size:12.5px}
+.app.web .mono{background:linear-gradient(145deg,#8A6A35,#5E4620)}
+@media (prefers-reduced-motion:reduce){.stops li.flash .s{animation:none}}
+.pk-airport{--pk:#4A6FA5}.pk-hotel{--pk:#5B5FC7}.pk-food{--pk:#E07A2E}.pk-cafe{--pk:#9A6B4C}.pk-market{--pk:#D9534F}.pk-shop{--pk:#D6457A}.pk-temple{--pk:#B23A48}.pk-palace{--pk:#7A4FB3}.pk-museum{--pk:#6D5BA8}.pk-church{--pk:#8A5A9E}.pk-park{--pk:#3E9B5C}.pk-beach{--pk:#1E9AA8}.pk-boat{--pk:#1B85C4}.pk-view{--pk:#2F4F8F}.pk-night{--pk:#3A3F8F}.pk-walk{--pk:#8A6F55}.pk-nature{--pk:#2F7D53}.pk-theme{--pk:#C0399A}.pk-spa{--pk:#C4566B}.pk-train{--pk:#5A6E8A}.pk-festival{--pk:#C08A2A}
+
+/* 첫 화면: 지역 고르기와 따라오는 노선도 */
+.rg-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.rg-chips[hidden]{display:none}
+.rg-chips button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--rule-2);background:var(--paper);color:var(--ink);font-size:15px;font-weight:700;transition:background-color 160ms var(--ease-out),color 160ms var(--ease-out),border-color 160ms var(--ease-out)}
+.rg-chips button small{margin-left:3px;font:600 13px/1 var(--sign);color:var(--mute)}
+.rg-chips button[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff}
+.rg-chips button[aria-pressed=true] small{color:var(--gold-hi)}
+@media(min-width:861px){.routecard{position:sticky;top:84px}}
+.more-deps{margin-top:12px}
+
+/* 코스 시간표: 동그란 그림이 시간 글자를 가리지 않게 */
+.stops:has(.pk) li{gap:0 24px}
+.day-map{display:none}
+@media(max-width:999px){
+  .day-map{display:inline-flex;align-items:center;gap:4px;margin-left:auto;align-self:center;min-height:34px;padding:0 12px 0 9px;border-radius:999px;border:1px solid var(--rule-2);background:var(--paper);color:var(--ink);font-size:13px;font-weight:700;white-space:nowrap}
+  .day-map svg{width:14px;height:14px;fill:#D93025}
+}
+@media(max-width:560px){
+  .stops:has(.pk) li{grid-template-columns:3.1em minmax(0,1fr);gap:0 20px}
+  .stops:has(.pk) .t{font-size:14px}
+  .pk{width:32px;height:32px;left:-17px;top:-2px}
+  .pk svg{width:18px;height:18px}
+  .stops .s:has(.pk){padding-left:24px}
+  .hrs{margin-left:0;display:flex;width:max-content}
+}
+.day-no{min-width:1.6em;text-align:center}
+.day-no small{white-space:nowrap}
+.day-map,.day-map svg,.gm svg,.st-btn svg,.rm-gdir svg,.hrs svg,.wx-now>svg{flex:none}
+.plan:has(.g-plan){max-width:none}
+@media(min-width:1000px){.plan:has(.g-plan) .plan-intro{max-width:620px}}
+@media(max-width:560px){.rg-chips{gap:6px}.rg-chips button{padding:0 12px;font-size:14px;min-height:38px}}
+.gm.nv b{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:3px;background:#03C75A;color:#fff;font:800 9px/1 var(--sans)}
+.hrs.off{background:#FDF1E3;color:#9A4B00}
+.app>:not(.mono){grid-column:2}
+/* 나라별 예약·이동 앱 한눈에 */
+.book-grid{display:grid;gap:10px;margin:8px 0 28px}
+@media(min-width:620px){.book-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.book-grid{grid-template-columns:1fr 1fr 1fr}}
+.bk{background:var(--paper);border:1px solid var(--rule);border-radius:18px;padding:14px 16px 10px;box-shadow:var(--shadow-lo)}
+.bk h3{margin:0 0 6px;font-size:17px}
+.bk dl{margin:0;display:grid;gap:0}
+.bk dl div{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid var(--rule)}
+.bk dt{font-size:13px;color:var(--mute);padding-top:1px}
+.bk dd{margin:0;font-size:15px;font-weight:600;color:var(--ink)}
+
+/* build.py 가 만든 노선도 규칙 */
+.routes:has(.dep:focus-visible) .rm-route{opacity:.3}
+.routes:has(.dep[data-code="SHI"]:focus-visible) .rm-to-SHI,
+.routes:has(.dep[data-code="FUK"]:focus-visible) .rm-to-FUK,
+.routes:has(.dep[data-code="CXR"]:focus-visible) .rm-to-CXR,
+.routes:has(.dep[data-code="PVG"]:focus-visible) .rm-to-PVG,
+.routes:has(.dep[data-code="CTS"]:focus-visible) .rm-to-CTS,
+.routes:has(.dep[data-code="DPS"]:focus-visible) .rm-to-DPS,
+.routes:has(.dep[data-code="KIX"]:focus-visible) .rm-to-KIX,
+.routes:has(.dep[data-code="NRT"]:focus-visible) .rm-to-NRT,
+.routes:has(.dep[data-code="TAO"]:focus-visible) .rm-to-TAO,
+.routes:has(.dep[data-code="TPE"]:focus-visible) .rm-to-TPE,
+.routes:has(.dep[data-code="HKG"]:focus-visible) .rm-to-HKG,
+.routes:has(.dep[data-code="CEB"]:focus-visible) .rm-to-CEB,
+.routes:has(.dep[data-code="TAG"]:focus-visible) .rm-to-TAG,
+.routes:has(.dep[data-code="BKK"]:focus-visible) .rm-to-BKK,
+.routes:has(.dep[data-code="SIN"]:focus-visible) .rm-to-SIN,
+.routes:has(.dep[data-code="HKT"]:focus-visible) .rm-to-HKT,
+.routes:has(.dep[data-code="KUL"]:focus-visible) .rm-to-KUL{opacity:1;stroke-width:4}
+@media (hover:hover) and (pointer:fine){
+  .routes:has(.dep:hover,.rm-link:hover) .rm-route{opacity:.3}
+  .routes:has(.dep[data-code="SHI"]:hover,.rm-at-SHI:hover) .rm-to-SHI,
+  .routes:has(.dep[data-code="FUK"]:hover,.rm-at-FUK:hover) .rm-to-FUK,
+  .routes:has(.dep[data-code="CXR"]:hover,.rm-at-CXR:hover) .rm-to-CXR,
+  .routes:has(.dep[data-code="PVG"]:hover,.rm-at-PVG:hover) .rm-to-PVG,
+  .routes:has(.dep[data-code="CTS"]:hover,.rm-at-CTS:hover) .rm-to-CTS,
+  .routes:has(.dep[data-code="DPS"]:hover,.rm-at-DPS:hover) .rm-to-DPS,
+  .routes:has(.dep[data-code="KIX"]:hover,.rm-at-KIX:hover) .rm-to-KIX,
+  .routes:has(.dep[data-code="NRT"]:hover,.rm-at-NRT:hover) .rm-to-NRT,
+  .routes:has(.dep[data-code="TAO"]:hover,.rm-at-TAO:hover) .rm-to-TAO,
+  .routes:has(.dep[data-code="TPE"]:hover,.rm-at-TPE:hover) .rm-to-TPE,
+  .routes:has(.dep[data-code="HKG"]:hover,.rm-at-HKG:hover) .rm-to-HKG,
+  .routes:has(.dep[data-code="CEB"]:hover,.rm-at-CEB:hover) .rm-to-CEB,
+  .routes:has(.dep[data-code="TAG"]:hover,.rm-at-TAG:hover) .rm-to-TAG,
+  .routes:has(.dep[data-code="BKK"]:hover,.rm-at-BKK:hover) .rm-to-BKK,
+  .routes:has(.dep[data-code="SIN"]:hover,.rm-at-SIN:hover) .rm-to-SIN,
+  .routes:has(.dep[data-code="HKT"]:hover,.rm-at-HKT:hover) .rm-to-HKT,
+  .routes:has(.dep[data-code="KUL"]:hover,.rm-at-KUL:hover) .rm-to-KUL{opacity:1;stroke-width:4}
+  .routes:has(.rm-at-SHI:hover) .dep[data-code="SHI"],
+  .routes:has(.rm-at-FUK:hover) .dep[data-code="FUK"],
+  .routes:has(.rm-at-CXR:hover) .dep[data-code="CXR"],
+  .routes:has(.rm-at-PVG:hover) .dep[data-code="PVG"],
+  .routes:has(.rm-at-CTS:hover) .dep[data-code="CTS"],
+  .routes:has(.rm-at-DPS:hover) .dep[data-code="DPS"],
+  .routes:has(.rm-at-KIX:hover) .dep[data-code="KIX"],
+  .routes:has(.rm-at-NRT:hover) .dep[data-code="NRT"],
+  .routes:has(.rm-at-TAO:hover) .dep[data-code="TAO"],
+  .routes:has(.rm-at-TPE:hover) .dep[data-code="TPE"],
+  .routes:has(.rm-at-HKG:hover) .dep[data-code="HKG"],
+  .routes:has(.rm-at-CEB:hover) .dep[data-code="CEB"],
+  .routes:has(.rm-at-TAG:hover) .dep[data-code="TAG"],
+  .routes:has(.rm-at-BKK:hover) .dep[data-code="BKK"],
+  .routes:has(.rm-at-SIN:hover) .dep[data-code="SIN"],
+  .routes:has(.rm-at-HKT:hover) .dep[data-code="HKT"],
+  .routes:has(.rm-at-KUL:hover) .dep[data-code="KUL"]{background:var(--tint)}
+}
+.rm-route{transition:opacity 200ms ease,stroke-width 200ms var(--ease-out),stroke-opacity 200ms ease}
+.rm-dot,.rm-link{transition:opacity 200ms ease}
+.routes[data-rg] .dep{display:none}
+.routes[data-rg] .rm-dot[data-region],.routes[data-rg] .rm-link{opacity:.16}
+.routes[data-rg] .rm-route{stroke-opacity:.12}
+.routes[data-rg]:not([data-rg="sea"]) .rm-plane{visibility:hidden}
+.routes[data-rg="jp"] .dep[data-region="jp"]{display:grid}
+.routes[data-rg="jp"] .rm-dot[data-region="jp"],.routes[data-rg="jp"] .rm-link[data-region="jp"]{opacity:1}
+.routes[data-rg="jp"] .rm-route[data-region="jp"]{stroke-opacity:1}
+.routes[data-rg="cn"] .dep[data-region="cn"]{display:grid}
+.routes[data-rg="cn"] .rm-dot[data-region="cn"],.routes[data-rg="cn"] .rm-link[data-region="cn"]{opacity:1}
+.routes[data-rg="cn"] .rm-route[data-region="cn"]{stroke-opacity:1}
+.routes[data-rg="sea"] .dep[data-region="sea"]{display:grid}
+.routes[data-rg="sea"] .rm-dot[data-region="sea"],.routes[data-rg="sea"] .rm-link[data-region="sea"]{opacity:1}
+.routes[data-rg="sea"] .rm-route[data-region="sea"]{stroke-opacity:1}
