@@ -24,9 +24,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=202612210242">
-<script src="assets/config.js?v=202612210242"></script>
-<script src="assets/site.js?v=202612210242"></script>
+<link rel="stylesheet" href="assets/style.css?v=202612210245">
+<script src="assets/config.js?v=202612210245"></script>
+<script src="assets/site.js?v=202612210245"></script>
 </head>
 <body>
 <nav class="nav" aria-label="주요 메뉴"><div class="wrap">
@@ -60,7 +60,7 @@
 <p class="big" id="total" style="font-size:28px">₩0</p>
 <p class="note" id="each"></p>
 <ul id="settle" style="list-style:none;padding:0;margin:0;display:grid;gap:8px"></ul>
-<button class="btn" id="shareBtn" type="button" style="width:100%;margin-top:12px;background:var(--acc)">친구에게 정산 링크 보내기</button>
+<button class="btn" id="shareBtn" type="button" style="width:100%;margin-top:12px">친구에게 정산 링크 보내기</button>
 <button class="btn-ghost" id="copyBtn" type="button" style="width:100%;margin-top:8px">결과만 글자로 복사</button>
 <p class="note" id="shareMsg"></p>
 <p class="note rate-credit"></p>
@@ -101,19 +101,19 @@ const toW=e=>e.amount*(R.rates[e.cur]||1);
 function bal(){const b={};st.members.forEach(m=>b[m]=0);for(const e of st.expenses){const v=toW(e),s=e.split.filter(x=>x in b);if(!s.length)continue;b[e.payer]=(b[e.payer]||0)+v;s.forEach(x=>b[x]-=v/s.length);}return b;}
 function plan(b){const c=[],d=[];for(const[k,v]of Object.entries(b)){if(v>0.5)c.push([k,v]);else if(v<-0.5)d.push([k,-v]);}c.sort((a,b)=>b[1]-a[1]);d.sort((a,b)=>b[1]-a[1]);const o=[];let i=0,j=0;while(i<d.length&&j<c.length){const x=Math.min(d[i][1],c[j][1]);o.push([d[i][0],c[j][0],x]);d[i][1]-=x;c[j][1]-=x;if(d[i][1]<0.5)i++;if(c[j][1]<0.5)j++;}return o;}
 function drawMembers(){
-  $('members').innerHTML=st.members.map((m,i)=>`<span style="background:#fff;color:var(--pri2);border-radius:999px;padding:4px 4px 4px 14px;font-weight:700;display:flex;align-items:center;gap:4px">${E(m)}<button type="button" data-rm="${i}" aria-label="${E(m)} 빼기" style="min-height:32px;width:32px;padding:0;border-radius:50%;background:#e9eefb;color:var(--pri2)">×</button></span>`).join('')+
-  `<form id="addM" style="display:flex;gap:6px"><input id="newM" class="inp" placeholder="이름 추가" aria-label="일행 이름" style="width:130px;min-height:40px;background:transparent;color:#fff;border-color:#ffffff88"><button class="btn" style="background:var(--acc)">+ 추가</button></form>`;
+  $('members').innerHTML=st.members.map((m,i)=>`<span class="chip">${E(m)}<button type="button" data-rm="${i}" aria-label="${E(m)} 빼기">×</button></span>`).join('')+
+  `<form id="addM" class="chip-add"><input id="newM" placeholder="이름 추가" aria-label="일행 이름" autocomplete="off"><button>+ 추가</button></form>`;
   const p=$('ePayer').value;$('ePayer').innerHTML=st.members.map(m=>`<option>${E(m)}</option>`).join('');if(st.members.includes(p))$('ePayer').value=p;
   const was=new Set([...document.querySelectorAll('#eSplit input')].filter(x=>!x.checked).map(x=>x.value));
-  $('eSplit').innerHTML=st.members.map(m=>`<label style="margin:0;display:flex;gap:6px;align-items:center;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--ink);min-height:44px"><input type="checkbox" value="${E(m)}" ${was.has(m)?'':'checked'} style="width:18px;height:18px">${E(m)}</label>`).join('');
+  $('eSplit').innerHTML=st.members.map(m=>`<label style="margin:0;display:flex;gap:6px;align-items:center;border:1.5px solid var(--rule);border-radius:999px;padding:8px 14px;color:var(--ink);min-height:44px"><input type="checkbox" value="${E(m)}" ${was.has(m)?'':'checked'} style="width:18px;height:18px">${E(m)}</label>`).join('');
 }
 function draw(){
   const tot=st.expenses.reduce((s,e)=>s+toW(e),0);
   $('total').textContent='총 '+TC.won(tot);
   $('each').textContent=st.members.length?`${st.members.length}명 · 1인당 평균 ${TC.won(tot/st.members.length)}`:'';
   const p=plan(bal());
-  $('settle').innerHTML=p.length?p.map(([f,t,v])=>`<li style="background:var(--bg);border-radius:14px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><b>${E(f)}</b> → <b>${E(t)}</b><span style="margin-left:auto;color:var(--acc);font-weight:700">${TC.won(v)}</span></li>`).join(''):'<li class="note">정산할 돈이 없어요. 지출을 추가해 보세요.</li>';
-  $('list').innerHTML=st.expenses.length?[...st.expenses].reverse().map(e=>`<li style="display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)"><div><b>${E(e.title)}</b><div class="note">${E(e.payer)} 결제 · ${e.split.length}명</div></div><div style="text-align:end;font-weight:700">${E(TC.fmt(e.amount,e.cur))}${e.cur!=='KRW'?`<div class="note">${TC.won(toW(e))}</div>`:''}</div><button type="button" class="btn-ghost" data-del="${E(e.id)}" aria-label="삭제" style="padding:0">×</button></li>`).join(''):'<li class="note">아직 내역이 없어요.</li>';
+  $('settle').innerHTML=p.length?p.map(([f,t,v])=>`<li style="background:var(--ground);border:1px solid var(--rule);border-radius:14px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><b>${E(f)}</b> → <b>${E(t)}</b><span class="num" style="margin-left:auto;font-weight:600;font-size:20px">${TC.won(v)}</span></li>`).join(''):'<li class="note">정산할 돈이 없어요. 지출을 추가해 보세요.</li>';
+  $('list').innerHTML=st.expenses.length?[...st.expenses].reverse().map(e=>`<li style="display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)"><div><b>${E(e.title)}</b><div class="note">${E(e.payer)} 결제 · ${e.split.length}명</div></div><div style="text-align:end;font-weight:700">${E(TC.fmt(e.amount,e.cur))}${e.cur!=='KRW'?`<div class="note">${TC.won(toW(e))}</div>`:''}</div><button type="button" class="btn-ghost" data-del="${E(e.id)}" aria-label="삭제" style="padding:0">×</button></li>`).join(''):'<li class="note">아직 내역이 없어요.</li>';
 }
 $('eCur').innerHTML=TC.currencyOptions(TC.store.get('tc_settle_cur','JPY'));
 drawMembers();draw();

@@ -12,6 +12,9 @@
   --tint:light-dark(#E9EEF6,#1A2A3D);
   --caution:light-dark(#FFF4D6,#2E2710);
   --focus:light-dark(#1B58C8,#FFC629);
+  --caution-ink:light-dark(#A15C00,#FFB86B);
+  /* 예전 색 이름 (혹시 남아 있어도 안 깨지게) */
+  --pri:var(--link);--pri2:var(--night);--line:var(--rule);--acc:var(--caution-ink);--bg:var(--ground);--card:var(--paper);--soft:var(--tint);--ok:#1f9d6b;
   --sans:"Pretendard Variable",Pretendard,"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo",system-ui,sans-serif;
   --sign:"Barlow Semi Condensed","Barlow","Roboto Condensed","Arial Narrow",var(--sans);
   --ease-out:cubic-bezier(0.23,1,0.32,1);
@@ -242,3 +245,12 @@ details[open]::details-content{block-size:auto}
   details::details-content{transition:none}
 }
 @keyframes fade{from{opacity:0}}
+
+/* N빵 정산: 일행 이름 칩 */
+.chip{display:inline-flex;align-items:center;gap:4px;background:#fff;color:var(--night);border-radius:999px;padding:4px 4px 4px 14px;font-weight:700}
+.chip button{min-height:32px;width:32px;padding:0;border-radius:50%;background:#E9EEF6;color:var(--night);font-size:18px;line-height:1}
+.chip-add{display:flex;gap:6px}
+.chip-add input{width:132px;min-height:42px;border-radius:999px;border:1.5px solid #ffffff66;background:transparent;color:#fff;padding:0 14px;caret-color:var(--signal)}
+.chip-add input::placeholder{color:#C3CFDD}
+.chip-add input:focus-visible{outline:2px solid var(--signal);outline-offset:0;border-color:transparent}
+.chip-add button{min-height:42px;border-radius:999px;background:var(--signal);color:var(--signal-ink);padding:0 16px}

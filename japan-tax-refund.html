@@ -24,9 +24,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=202612210242">
-<script src="assets/config.js?v=202612210242"></script>
-<script src="assets/site.js?v=202612210242"></script>
+<link rel="stylesheet" href="assets/style.css?v=202612210245">
+<script src="assets/config.js?v=202612210245"></script>
+<script src="assets/site.js?v=202612210245"></script>
 </head>
 <body>
 <nav class="nav" aria-label="주요 메뉴"><div class="wrap">
@@ -101,7 +101,7 @@ const $=id=>document.getElementById(id),E=TC.esc;
 let rows=TC.store.get('tc_tax',[{store:'드럭스토어',amt:'16500',rate:'10'},{store:'과자 가게',amt:'5940',rate:'8'}]);
 let R={rates:{...TC.FALLBACK}};
 function drawRows(){
-  $('rows').innerHTML=rows.map((r,i)=>`<fieldset style="border:1px solid var(--line);border-radius:14px;padding:4px 12px 12px;margin:12px 0 0"><legend class="note">영수증 ${i+1}</legend>
+  $('rows').innerHTML=rows.map((r,i)=>`<fieldset style="border:1px solid var(--rule);border-radius:14px;padding:4px 12px 12px;margin:12px 0 0"><legend class="note">영수증 ${i+1}</legend>
   <label for="s${i}">가게 이름</label><input class="inp" id="s${i}" data-i="${i}" data-f="store" value="${E(r.store)}">
   <div class="row" style="grid-template-columns:minmax(0,1fr) 130px"><div><label for="a${i}">세금 포함 금액(엔)</label><input class="inp" id="a${i}" data-i="${i}" data-f="amt" inputmode="numeric" value="${E(r.amt)}"></div>
   <div><label for="r${i}">세율</label><select class="inp" id="r${i}" data-i="${i}" data-f="rate"><option value="10"${r.rate==='10'?' selected':''}>10% 일반</option><option value="8"${r.rate==='8'?' selected':''}>8% 음식</option></select></div></div>
@@ -114,7 +114,7 @@ function calc(){
   rows.forEach(r=>{const a=TC.num(r.amt),t=TC.num(r.rate)/100,ex=Math.round(a/(1+t)*100)/100,k=(r.store||'').trim()||'(이름 없음)';g[k]=g[k]||{ex:0,tax:0};g[k].ex+=ex;g[k].tax+=a-ex;});
   let tot=0;
   $('tab').innerHTML=Object.entries(g).map(([k,v])=>{const ok=Math.round(v.ex)>=5000;const back=ok?v.tax*(1-fee/100):0;tot+=back;
-    return `<tr><td>${E(k)}${ok?'':'<div class="note" style="color:var(--acc)">5,000엔 미만이라 대상 아님</div>'}</td><td class="n">¥${Math.round(v.ex).toLocaleString('ko-KR')}</td><td class="n">${ok?'¥'+Math.round(back).toLocaleString('ko-KR'):'-'}</td></tr>`;}).join('');
+    return `<tr><td>${E(k)}${ok?'':'<div class="note" style="color:var(--caution-ink)">5,000엔 미만이라 대상 아님</div>'}</td><td class="n">¥${Math.round(v.ex).toLocaleString('ko-KR')}</td><td class="n">${ok?'¥'+Math.round(back).toLocaleString('ko-KR'):'-'}</td></tr>`;}).join('');
   $('refund').textContent='¥'+Math.round(tot).toLocaleString('ko-KR');
   $('refundKrw').textContent=`원화로 약 ${TC.won(tot*R.rates.JPY)}`;
 }
