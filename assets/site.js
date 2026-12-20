@@ -45,11 +45,16 @@ TC.currencyOptions = (sel) => Object.keys(TC.FALLBACK).map(c => `<option value="
 function boot(){
   /* 설정값 채우기 */
   document.querySelectorAll('[data-cfg]').forEach(el => { const v = S[el.dataset.cfg]; if (v) el.textContent = v; });
+  /* 문의 이메일: 진짜 주소가 들어 있을 때만 보여요 */
+  const ok = k => { const v = S[k]; return typeof v === 'string' && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) && !/example\.com$/.test(v); };
+  document.querySelectorAll('[data-mail]').forEach(a => { const k = a.dataset.mail; if (ok(k)) { a.href = 'mailto:' + S[k]; a.textContent = S[k]; } });
+  document.querySelectorAll('[data-show]').forEach(el => { if (ok(el.dataset.show)) el.hidden = false; });
+  document.querySelectorAll('[data-hide]').forEach(el => { if (ok(el.dataset.hide)) el.hidden = true; });
   /* 제휴 링크 상자 */
   document.querySelectorAll('[data-aff]').forEach(box => {
     const items = box.dataset.aff.split(',').map(k => S.affiliate?.[k.trim()]).filter(a => a && /^https:\/\//.test(a.url));
     if (!items.length) { box.hidden = true; return; }
-    box.innerHTML = items.map(a => `<a href="${TC.esc(a.url)}" rel="sponsored noopener" target="_blank">${TC.esc(a.label)} <span aria-hidden="true">→</span></a>`).join('') +
+    box.innerHTML = items.map(a => `<a href="${TC.esc(a.url)}" rel="sponsored noopener" target="_blank">${TC.esc(a.label)}</a>`).join('') +
       '<small>이 링크로 예약하면 운영자가 제휴 수수료를 받을 수 있어요. 여러분이 내는 가격은 같아요.</small>';
   });
   /* 애드센스: 번호가 있을 때만 불러와요(자동 광고) */

@@ -14,24 +14,24 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://tripcalc.kr/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#163f94">
+<meta name="theme-color" content="#0E2238">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "환율은 언제 바뀌나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 계산기는 하루에 한 번 갱신되는 환율을 써요. 위의 날짜가 기준일이에요."}}, {"@type": "Question", "name": "여행 경비 전체를 계산하고 싶어요", "acceptedAnswer": {"@type": "Answer", "text": "여행 경비 계산기에서 항공, 숙소, 식비를 넣으면 통화가 섞여 있어도 원화로 합쳐 드려요."}}, {"@type": "Question", "name": "일본 면세는 얼마나 돌려받나요?", "acceptedAnswer": {"@type": "Answer", "text": "일본 면세 환급 계산기에서 영수증 금액을 넣어 보세요."}}]}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/config.js"></script>
 <script src="assets/site.js"></script>
 </head>
 <body>
 <nav class="nav" aria-label="주요 메뉴"><div class="wrap">
-<a class="logo" href="index.html">여행계산소</a>
-<a href="exchange.html">환율</a>
-<a href="budget.html">경비</a>
-<a href="settle.html">N빵 정산</a>
-<a href="japan-tax-refund.html">일본 면세</a>
+<a class="logo" href="index.html"><span class="mark" aria-hidden="true">₩</span>여행계산소</a>
+<div class="links"><a href="exchange.html" aria-current="page">환율</a><a href="budget.html">경비</a><a href="settle.html">N빵 정산</a><a href="japan-tax-refund.html">일본 면세</a><a href="index.html#guides">여행 코스</a></div>
 </div></nav>
 <header class="hero"><div class="wrap">
 <h1>환율 계산기</h1>
@@ -76,14 +76,18 @@
 </article>
 </main>
 <footer><div class="wrap">
-<p><b>여행계산소</b> · 여행할 때 필요한 돈 계산을 무료로.</p>
-<p>일부 링크는 제휴 링크로, 이를 통해 예약하면 운영자가 수수료를 받을 수 있어요. 계산 결과는 참고용이며 실제 금액과 다를 수 있어요.</p>
-<p><a href="privacy.html">개인정보처리방침</a> · 문의 <span data-cfg="contactEmail">your-email@example.com</span> · © <span id="year">2026</span></p>
+<p class="logo"><span class="mark" aria-hidden="true">₩</span>여행계산소</p>
+<p>여행할 때 필요한 돈 계산을 무료로 해 드려요. 계산 결과는 참고용이며 실제 금액과 다를 수 있어요.</p>
+<p>일부 링크는 제휴 링크예요. 이 링크로 예약하면 운영자가 수수료를 받을 수 있지만, 여러분이 내는 가격은 같아요.</p>
+<p><a href="privacy.html">개인정보처리방침</a><span data-show="contactEmail" hidden>, 문의 <a data-mail="contactEmail" href="#"></a></span></p>
+<p>© <span id="year">2026</span> 여행계산소</p>
 </div></footer>
 <script>
 {
 const $=id=>document.getElementById(id);
 const saved=TC.store.get('tc_conv',{from:'JPY',to:'KRW',amt:'10000'});
+const q=new URLSearchParams(location.search);
+if(q.has('from')&&TC.NAME[q.get('from')]){saved.from=q.get('from');saved.to='KRW';if(q.has('amt'))saved.amt=String(TC.num(q.get('amt')));}
 $('from').innerHTML=TC.currencyOptions(saved.from);$('to').innerHTML=TC.currencyOptions(saved.to);$('amt').value=saved.amt;
 let R=null;
 function draw(){

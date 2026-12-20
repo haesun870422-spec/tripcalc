@@ -13,7 +13,9 @@
 | budget.html | 여행 경비 계산기 | 일본 여행 경비, 여행 예산 계산 |
 | settle.html | 여행 N빵 정산 | 여행 정산, N빵 계산기, 더치페이 |
 | japan-tax-refund.html | 일본 면세 환급 계산기 (2026년 11월 바뀐 제도) | 일본 면세 변경, 일본 택스리펀드 |
-| guide/miyakojima.html | 미야코지마 여행 준비 | 미야코지마 여행, 미야코지마 직항 |
+| guide/miyakojima.html | 미야코지마 3박 4일·2박 3일 코스 | 미야코지마 여행 코스, 미야코지마 3박4일 |
+| guide/fukuoka.html | 후쿠오카 2박 3일·3박 4일 코스 | 후쿠오카 2박3일, 후쿠오카 여행 코스 |
+| guide/nhatrang.html | 나트랑 3박 5일 코스 | 나트랑 3박5일, 나트랑 여행 코스 |
 | privacy.html | 개인정보처리방침 (애드센스 심사에 필요) | |
 | assets/config.js | **해선님이 고치는 유일한 파일** | |
 
@@ -68,4 +70,5 @@ Claude에게 **"여행계산소 다음 글 써줘: (키워드)"** 라고 하면,
 - 환율: ExchangeRate-API 무료 공개 데이터(하루 1회 갱신). 출처 링크를 지우면 안 돼요(이용 조건).
 - 계산기 입력값은 방문자 브라우저에만 저장되고 서버로 안 가요.
 - 서버 비용 0원 (Cloudflare Pages 무료).
+- 방문자 수: Cloudflare → Workers & Pages → tripcalc → 메트릭에서 Web Analytics를 켜면 날마다 방문자 수를 볼 수 있어요(무료, 쿠키 없음).
 - 배포: 깃허브 `main` 브랜치 → Cloudflare Pages 자동 배포. 빌드 명령 없음, 출력 폴더는 저장소 루트.

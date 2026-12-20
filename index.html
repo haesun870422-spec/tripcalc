@@ -14,56 +14,70 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://tripcalc.kr/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#163f94">
+<meta name="theme-color" content="#0E2238">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/config.js"></script>
 <script src="assets/site.js"></script>
 </head>
 <body>
 <nav class="nav" aria-label="주요 메뉴"><div class="wrap">
-<a class="logo" href="index.html">여행계산소</a>
-<a href="exchange.html">환율</a>
-<a href="budget.html">경비</a>
-<a href="settle.html">N빵 정산</a>
-<a href="japan-tax-refund.html">일본 면세</a>
+<a class="logo" href="index.html"><span class="mark" aria-hidden="true">₩</span>여행계산소</a>
+<div class="links"><a href="exchange.html">환율</a><a href="budget.html">경비</a><a href="settle.html">N빵 정산</a><a href="japan-tax-refund.html">일본 면세</a><a href="index.html#guides">여행 코스</a></div>
 </div></nav>
-<header class="hero"><div class="wrap">
+<header class="hero home-hero"><div class="wrap">
+<div>
 <h1>여행 돈 계산,<br>여기서 한 번에</h1>
-<p>환율, 여행 경비 예산, N빵 정산, 일본 면세 환급까지. 여행 갈 때 필요한 계산을 무료로 바로 해 드려요.</p>
-<p style="margin:0">오늘 100엔은 <b id="jpy100" style="font:400 30px/1 'Black Han Sans',sans-serif">…</b></p>
-<p class="note rate-credit" style="color:#dfe6f7"></p>
+<p>환율, 여행 경비, N빵 정산, 일본 면세 환급까지. 가입 없이 바로 계산하고, 입력한 내용은 내 폰에만 남아요.</p>
+</div>
+<div class="board" aria-label="오늘의 환율">
+<div class="board-head"><b>오늘의 환율</b><span>원화로 얼마?</span></div>
+<a class="brow" href="exchange.html?from=JPY&amp;amt=100"><span class="code">JPY</span><span class="qty">100엔</span><span class="val" data-rate="JPY" data-n="100">…</span></a>
+<a class="brow" href="exchange.html?from=USD&amp;amt=1"><span class="code">USD</span><span class="qty">1달러</span><span class="val" data-rate="USD" data-n="1">…</span></a>
+<a class="brow" href="exchange.html?from=VND&amp;amt=10000"><span class="code">VND</span><span class="qty">1만 동</span><span class="val" data-rate="VND" data-n="10000">…</span></a>
+<a class="brow" href="exchange.html?from=THB&amp;amt=100"><span class="code">THB</span><span class="qty">100바트</span><span class="val" data-rate="THB" data-n="100">…</span></a>
+<a class="brow" href="exchange.html?from=TWD&amp;amt=100"><span class="code">TWD</span><span class="qty">100대만달러</span><span class="val" data-rate="TWD" data-n="100">…</span></a>
+<p class="rate-credit"></p>
+</div>
 </div></header>
 <main class="wrap lift">
-<section class="tools" aria-label="계산기 목록">
-<a href="exchange.html"><b>환율 계산기</b><span>엔화·달러·바트 등 13개 통화를 오늘 환율로 바로 바꿔요.</span></a>
-<a href="budget.html"><b>여행 경비 계산기</b><span>항공·숙소·식비를 넣으면 총액과 1인당 예산이 나와요.</span></a>
-<a href="settle.html"><b>여행 N빵 정산</b><span>누가 누구에게 얼마 보낼지 자동으로 계산해요.</span></a>
-<a href="japan-tax-refund.html"><b>일본 면세 환급 계산기</b><span>2026년 11월부터 바뀐 환급 방식, 얼마 돌려받는지 계산.</span></a>
-</section>
+<nav class="toollist" aria-label="계산기">
+<a href="exchange.html"><span class="tile" aria-hidden="true">¥₩</span><span><b>환율 계산기</b><span class="d">엔화, 달러, 동 등 13개 통화를 오늘 환율로 바꿔요.</span></span><span class="chev" aria-hidden="true"></span></a>
+<a href="budget.html"><span class="tile" aria-hidden="true">Σ</span><span><b>여행 경비 계산기</b><span class="d">항공, 숙소, 식비를 넣으면 총액과 1인당 예산이 나와요.</span></span><span class="chev" aria-hidden="true"></span></a>
+<a href="settle.html"><span class="tile" aria-hidden="true">N÷</span><span><b>여행 N빵 정산</b><span class="d">누가 누구에게 얼마 보낼지 자동으로 계산해요.</span></span><span class="chev" aria-hidden="true"></span></a>
+<a href="japan-tax-refund.html"><span class="tile" aria-hidden="true">TAX</span><span><b>일본 면세 환급 계산기</b><span class="d">2026년 11월 바뀐 방식으로 얼마 돌려받는지 계산해요.</span></span><span class="chev" aria-hidden="true"></span></a>
+</nav>
 <div class="ad"></div>
-<section class="article">
-<h2>여행 가이드</h2>
-<div class="tools">
-<a href="guide/miyakojima.html"><b>미야코지마 여행 준비</b><span>직항, 렌터카, 경비 계산, 가볼 곳까지 한 번에.</span></a>
+<section aria-labelledby="guides">
+<h2 id="guides">여행 코스</h2>
+<p class="note" style="margin-top:-.4em">날짜별, 시간대별 일정에 이동 시간과 경비까지 정리했어요.</p>
+<div class="passes">
+<a class="pass" href="guide/miyakojima.html"><div class="pass-main"><span class="route">ICN <i aria-hidden="true"></i> SHI</span><strong>미야코지마</strong><span class="sub">3박 4일 렌터카 섬 일주</span></div><div class="pass-stub"><small>비행 약</small><span class="code">2:35</span></div></a><a class="pass" href="guide/fukuoka.html"><div class="pass-main"><span class="route">ICN <i aria-hidden="true"></i> FUK</span><strong>후쿠오카</strong><span class="sub">2박 3일 하카타·다자이후·텐진</span></div><div class="pass-stub"><small>비행 약</small><span class="code">1:20</span></div></a><a class="pass" href="guide/nhatrang.html"><div class="pass-main"><span class="route">ICN <i aria-hidden="true"></i> CXR</span><strong>나트랑</strong><span class="sub">3박 5일 시내·바다·빈원더스</span></div><div class="pass-stub"><small>비행 약</small><span class="code">5:00</span></div></a>
 </div>
-<h2>이런 분께 딱이에요</h2>
-<p>일본이나 동남아 여행을 앞두고 "그래서 총 얼마 드는데?"가 궁금한 분, 친구들이랑 여행 다녀와서 정산이 머리 아픈 분, 일본에서 면세 쇼핑할 계획인 분께 맞춰 만들었어요. 회원가입 없이 쓰고, 입력한 내용은 내 기기에만 저장돼요.</p>
+</section>
+<section class="article" aria-labelledby="h-who">
+<h2 id="h-who">이런 분께 맞춰 만들었어요</h2>
+<p>일본이나 동남아 여행을 앞두고 "그래서 총 얼마 드는데?"가 궁금한 분, 친구들이랑 다녀와서 정산이 머리 아픈 분, 일본에서 면세 쇼핑할 계획인 분이요. 회원가입 없이 쓰고, 입력한 내용은 내 기기에만 저장돼요.</p>
 </section>
 </main>
 <footer><div class="wrap">
-<p><b>여행계산소</b> · 여행할 때 필요한 돈 계산을 무료로.</p>
-<p>일부 링크는 제휴 링크로, 이를 통해 예약하면 운영자가 수수료를 받을 수 있어요. 계산 결과는 참고용이며 실제 금액과 다를 수 있어요.</p>
-<p><a href="privacy.html">개인정보처리방침</a> · 문의 <span data-cfg="contactEmail">your-email@example.com</span> · © <span id="year">2026</span></p>
+<p class="logo"><span class="mark" aria-hidden="true">₩</span>여행계산소</p>
+<p>여행할 때 필요한 돈 계산을 무료로 해 드려요. 계산 결과는 참고용이며 실제 금액과 다를 수 있어요.</p>
+<p>일부 링크는 제휴 링크예요. 이 링크로 예약하면 운영자가 수수료를 받을 수 있지만, 여러분이 내는 가격은 같아요.</p>
+<p><a href="privacy.html">개인정보처리방침</a><span data-show="contactEmail" hidden>, 문의 <a data-mail="contactEmail" href="#"></a></span></p>
+<p>© <span id="year">2026</span> 여행계산소</p>
 </div></footer>
 <script>
 {
-TC.rates().then(r=>{document.getElementById('jpy100').textContent=TC.won(r.rates.JPY*100);});
+TC.rates().then(r=>document.querySelectorAll('[data-rate]').forEach(el=>{el.textContent=TC.won(r.rates[el.dataset.rate]*Number(el.dataset.n));}));
 }
 </script>
 </body>
