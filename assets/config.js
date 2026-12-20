@@ -6,7 +6,7 @@
 window.SITE = {
   name: "여행계산소",
   url: "https://tripcalc.kr",          // 산 도메인 주소 (끝에 / 없이)
-  contactEmail: "",   // 문의용 이메일 (애드센스 심사에 필요). 넣으면 사이트 아래쪽과 개인정보처리방침에 나와요
+  contactEmail: "hello@tripcalc.kr",   // 문의용 이메일 (애드센스 심사에 필요). 넣으면 사이트 아래쪽과 개인정보처리방침에 나와요
 
   // 구글 애드센스: 승인 후 받은 "ca-pub-..." 번호
   adsenseClient: "",
