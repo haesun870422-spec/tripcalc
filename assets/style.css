@@ -840,6 +840,12 @@ footer .logo{color:var(--gold-hi);font-family:var(--serif)}
 .talk-big:lang(zh-HK),.sc-local:lang(zh-HK),.ph-local:lang(zh-HK),.sign:lang(zh-HK),.nums span:lang(zh-HK){font-family:"PingFang HK","Noto Sans HK","PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",var(--sans)}
 .talk-big:lang(th),.sc-local:lang(th),.ph-local:lang(th),.sign:lang(th),.nums span:lang(th){font-family:"Thonburi","Noto Sans Thai","Leelawadee UI","Tahoma",var(--sans)}
 
+/* 클룩 제휴 상자: 코스 아래, 금색 테두리 카드 */
+.aff-klook{margin:28px 0 8px;max-width:820px}
+.aff-klook a{justify-content:flex-start;padding:16px 22px}
+.aff-klook a small{display:block;color:var(--gold-hi,#E4CB96);font-weight:500;font-size:13px;margin-top:2px}
+.aff-klook>small{color:var(--mute);font-size:12px;line-height:1.5}
+
 /* build.py 가 만든 노선도 규칙 */
 .routes:has(.dep:focus-visible) .rm-route{opacity:.3}
 .routes:has(.dep[data-code="SHI"]:focus-visible) .rm-to-SHI,
