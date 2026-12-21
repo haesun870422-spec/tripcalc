@@ -68,14 +68,19 @@ TC.rates = () => ratesP || (ratesP = (async () => {
     return cached && cached.rates ? {...cached, rates: fill(cached.rates), stale: true} : {rates: {...TC.FALLBACK}, date: '', live: false, at: 0};
   }
 })());
-/* 페이지 언어(ko, en, ja, zh, id) */
-TC.lang = (document.documentElement.lang || 'ko').slice(0, 2);
+/* 페이지 언어(ko, en, ja, zh, zh-hant, th, vi, ms, id, fil) */
+TC.lang = (() => { const l = (document.documentElement.lang || 'ko').toLowerCase(); return l.startsWith('zh-hant') ? 'zh-hant' : l.startsWith('fil') ? 'fil' : l.slice(0, 2); })();
 const CREDIT = {
   ko: [d => `${d} 기준 환율, 출처`, '지금은 실시간 환율을 못 불러와서 대략적인 값이에요. 출처'],
   en: [d => `Rates as of ${d}. Source:`, 'Live rates are unavailable right now, so these are estimates. Source:'],
   ja: [d => `${d}時点のレート。出典：`, 'いまはリアルタイムのレートを取得できないため概算です。出典：'],
   zh: [d => `${d}的汇率，来源：`, '暂时无法获取实时汇率，以下为估算值。来源：'],
-  id: [d => `Kurs per ${d}. Sumber:`, 'Kurs langsung sedang tidak tersedia, jadi ini perkiraan. Sumber:']
+  'zh-hant': [d => `${d} 的匯率，來源：`, '暫時無法取得即時匯率，以下為估計值。來源：'],
+  th: [d => `อัตราแลกเปลี่ยน ณ ${d} ที่มา:`, 'ตอนนี้ดึงอัตราแลกเปลี่ยนล่าสุดไม่ได้ ตัวเลขนี้จึงเป็นค่าประมาณ ที่มา:'],
+  vi: [d => `Tỷ giá ngày ${d}. Nguồn:`, 'Hiện chưa lấy được tỷ giá trực tiếp nên đây là số ước tính. Nguồn:'],
+  ms: [d => `Kadar pada ${d}. Sumber:`, 'Kadar langsung tidak tersedia buat masa ini, jadi ini anggaran. Sumber:'],
+  id: [d => `Kurs per ${d}. Sumber:`, 'Kurs langsung sedang tidak tersedia, jadi ini perkiraan. Sumber:'],
+  fil: [d => `Rate noong ${d}. Pinagmulan:`, 'Hindi makuha ngayon ang live na rate, kaya tantiya lang ang mga ito. Pinagmulan:']
 };
 TC.creditHTML = r => {
   const c = CREDIT[TC.lang] || CREDIT.ko;
@@ -145,16 +150,20 @@ TC.flight = hero => {
 };
 /* 숫자가 바뀌면 탑승권 위로 금빛이 한 번 지나가요 */
 TC.tick = el => { if (!el) return; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); };
-/* 한국어 페이지에 다른 언어를 쓰는 방문자가 오면 한 줄 안내 */
+/* 한국어 페이지에 다른 언어를 쓰는 방문자가 오면 한 줄 안내: 그 사람 언어 링크 하나만(없으면 영어) */
+const LANGBAR = {ja: 'このサイトは日本語でも読めます', 'zh-hans': '本网站也有中文版', 'zh-hant': '本網站也有繁體中文版', th: 'เว็บไซต์นี้มีภาษาไทยด้วย',
+  vi: 'Trang này cũng có tiếng Việt', ms: 'Laman ini juga ada dalam bahasa Melayu', id: 'Situs ini juga tersedia dalam bahasa Indonesia', fil: 'May Filipino rin ang site na ito'};
 const langbar = () => {
   if (TC.lang !== 'ko') return;
   const nl = (navigator.languages && navigator.languages[0] || navigator.language || 'ko').toLowerCase();
   if (nl.startsWith('ko') || TC.store.get('tc_langbar', 0)) return;
-  const links = [...document.querySelectorAll('.lang a[hreflang]')].filter(a => !a.hreflang.startsWith('ko'));
-  if (!links.length) return;
-  const msg = {ja: 'このサイトは日本語でも読めます', zh: '本网站也有中文版', id: 'Situs ini juga tersedia dalam bahasa Indonesia'}[nl.slice(0, 2)] || 'This site is also in';
+  const want = /^zh-(hant|tw|hk|mo)/.test(nl) ? 'zh-hant' : nl.startsWith('zh') ? 'zh-hans' : /^(fil|tl)\b/.test(nl) ? 'fil' : /^in\b/.test(nl) ? 'id' : nl.split('-')[0];
+  const links = [...document.querySelectorAll('.lang a[hreflang]')];
+  const a = links.find(x => x.hreflang.toLowerCase() === want) || links.find(x => x.hreflang.toLowerCase() === 'en');
+  if (!a) return;
+  const msg = LANGBAR[a.hreflang.toLowerCase()] || 'This site is also in';
   const bar = document.createElement('div'); bar.className = 'langbar';
-  bar.innerHTML = `<div class="wrap"><span>${msg}</span>${links.map(a => `<a href="${a.getAttribute('href')}" lang="${a.lang}">${TC.esc(a.textContent)}</a>`).join('')}<button type="button" aria-label="Close">×</button></div>`;
+  bar.innerHTML = `<div class="wrap"><span lang="${a.lang}">${msg}</span><a href="${a.getAttribute('href')}" lang="${a.lang}">${TC.esc(a.textContent)}</a><button type="button" aria-label="Close">×</button></div>`;
   bar.querySelector('button').addEventListener('click', () => { TC.store.set('tc_langbar', 1); bar.remove(); });
   document.body.prepend(bar);
 };
