@@ -823,6 +823,11 @@ footer .logo{color:var(--gold-hi);font-family:var(--serif)}
 .bk dl div{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid var(--rule)}
 .bk dt{font-size:13px;color:var(--mute);padding-top:1px}
 .bk dd{margin:0;font-size:15px;font-weight:600;color:var(--ink)}
+/* 회화: 나라 10곳은 줄을 바꿔 다 보이게, 번체 글꼴 */
+.country{flex-wrap:wrap}
+.talk-big:lang(zh-TW),.sc-local:lang(zh-TW),.ph-local:lang(zh-TW),.sign:lang(zh-TW),.nums span:lang(zh-TW){font-family:"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",var(--sans)}
+.talk-big:lang(zh-HK),.sc-local:lang(zh-HK),.ph-local:lang(zh-HK),.sign:lang(zh-HK),.nums span:lang(zh-HK){font-family:"PingFang HK","Noto Sans HK","PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",var(--sans)}
+.talk-big:lang(th),.sc-local:lang(th),.ph-local:lang(th),.sign:lang(th),.nums span:lang(th){font-family:"Thonburi","Noto Sans Thai","Leelawadee UI","Tahoma",var(--sans)}
 
 /* build.py 가 만든 노선도 규칙 */
 .routes:has(.dep:focus-visible) .rm-route{opacity:.3}
