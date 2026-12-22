@@ -253,7 +253,7 @@ TC.rmap = root => {
   set(1);
 };
 
-/* ───── 지금 날씨 (Open-Meteo) ───── */
+/* ───── 지금 날씨 (MET Norway, functions/api/weather.js 가 대신 받아 와요) ───── */
 const WXI = {
   sun: '<circle cx="12" cy="12" r="4.6" fill="#F5B53C"/><g stroke="#F5B53C" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4 7 7M17 17l1.6 1.6M5.4 18.6 7 17M17 7l1.6-1.6"/></g>',
   moon: '<path d="M15.5 3.6a8.4 8.4 0 1 0 5 14.6A7 7 0 0 1 15.5 3.6z" fill="#C9B47A"/>',
@@ -264,25 +264,22 @@ const WXI = {
   snow: '<path d="M7 14h10.5a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.8 1.6A3.2 3.2 0 0 0 7 14z" fill="#A9B8CC"/><g fill="#7FA6D6"><circle cx="8.5" cy="18" r="1.2"/><circle cx="12.5" cy="20" r="1.2"/><circle cx="16.5" cy="18" r="1.2"/></g>',
   storm: '<path d="M7 13.5h10.5a4 4 0 0 0 .4-8 5.6 5.6 0 0 0-10.8 1.6A3.2 3.2 0 0 0 7 13.5z" fill="#7F8EA6"/><path d="M12.6 13.5 10 18h2.6l-1.4 4 4.2-5.6h-2.6l1.4-2.9z" fill="#F5B53C"/>'
 };
-const wxKind = (c, day) => c === 0 || c === 1 ? (day ? 'sun' : 'moon') : c === 2 ? 'pc' : c === 3 ? 'cloud' : c === 45 || c === 48 ? 'fog'
-  : (c >= 71 && c <= 77) || c === 85 || c === 86 ? 'snow' : c >= 95 ? 'storm' : (c >= 51 && c <= 67) || (c >= 80 && c <= 82) ? 'rain' : 'cloud';
 const WXN = {sun: '맑음', moon: '맑음', pc: '구름 조금', cloud: '흐림', fog: '안개', rain: '비', snow: '눈', storm: '뇌우'};
 TC.wxIcon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${WXI[k]}</svg>`;
 TC.weather = async el => {
-  const {lat, lng, name} = el.dataset, key = `tc_wx_${lat},${lng}`;
+  const {c, name} = el.dataset, key = `tc_wx2_${c}`;
   let j = TC.store.get(key, null);
   if (!j || Date.now() - j.at > 30 * 60e3) {
     try {
-      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=4`);
+      const r = await fetch(`/api/weather?c=${c}`);
       if (!r.ok) throw 0; j = await r.json(); j.at = Date.now(); TC.store.set(key, j);
-    } catch (e) { if (!j) { el.innerHTML = `<p class="wx-load">지금은 ${TC.esc(name)} 날씨를 못 불러왔어요.</p>`; return; } }
+    } catch (e) { if (!j || Date.now() - j.at > 6 * 3600e3) { el.innerHTML = `<p class="wx-load">지금은 ${TC.esc(name)} 날씨를 못 불러왔어요.</p>`; return; } }
   }
-  const c = j.current, k = wxKind(c.weather_code, c.is_day), d = j.daily, wd = ['일', '월', '화', '수', '목', '금', '토'];
-  const days = [1, 2, 3].map(i => { const t = new Date(d.time[i] + 'T12:00:00'), kk = wxKind(d.weather_code[i], 1);
-    return `<li><span>${wd[t.getDay()]}</span>${TC.wxIcon(kk)}<b>${Math.round(d.temperature_2m_max[i])}°</b><small>${Math.round(d.temperature_2m_min[i])}°</small></li>`; }).join('');
-  el.innerHTML = `<div class="wx-now">${TC.wxIcon(k)}<div><p class="wx-l">지금 ${TC.esc(name)}</p><p class="wx-t"><b>${Math.round(c.temperature_2m)}°</b>${WXN[k]}</p>`
-    + `<p class="wx-s">오늘 최고 ${Math.round(d.temperature_2m_max[0])}° 최저 ${Math.round(d.temperature_2m_min[0])}°${d.precipitation_probability_max[0] != null ? `, 비 올 확률 ${d.precipitation_probability_max[0]}%` : ''}</p></div></div>`
-    + `<ol class="wx-days">${days}</ol><p class="wx-src">날씨 <a href="https://open-meteo.com" rel="noopener">Open-Meteo</a></p>`;
+  const wd = ['일', '월', '화', '수', '목', '금', '토'], n = x => Math.round(x) + 0, ic = k => TC.wxIcon(WXI[k] ? k : 'cloud');
+  const days = j.days.map(d => `<li><span>${wd[d.wd]}</span>${ic(d.k)}<b>${n(d.max)}°</b><small>${n(d.min)}°</small></li>`).join('');
+  el.innerHTML = `<div class="wx-now">${ic(j.now.k)}<div><p class="wx-l">지금 ${TC.esc(name)}</p><p class="wx-t"><b>${n(j.now.c)}°</b>${WXN[j.now.k] || '흐림'}</p>`
+    + `<p class="wx-s">앞으로 24시간 최고 ${n(j.max)}° 최저 ${n(j.min)}°${j.rain >= .5 ? `, 비나 눈 약 ${j.rain < 1 ? 1 : n(j.rain)}mm` : ''}</p></div></div>`
+    + `<ol class="wx-days">${days}</ol><p class="wx-src">날씨 자료 <a href="https://www.met.no/en" rel="noopener">MET Norway</a>(<a href="https://creativecommons.org/licenses/by/4.0/deed.ko" rel="noopener">CC BY 4.0</a>)를 요약했어요</p>`;
 };
 
 /* ───── 오늘 환율 한 줄 ───── */
@@ -311,7 +308,7 @@ TC.appIcons = () => {
   });
 };
 const boot3 = () => {
-  document.querySelectorAll('.wx[data-lat]').forEach(TC.weather);
+  document.querySelectorAll('.wx[data-c]').forEach(TC.weather);
   document.querySelectorAll('.fx[data-cur]').forEach(TC.fxLine);
   TC.appIcons();
   const maps = [...document.querySelectorAll('.rmap')];
