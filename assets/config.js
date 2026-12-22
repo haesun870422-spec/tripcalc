@@ -18,5 +18,12 @@ window.SITE = {
     rentcar: { label: "렌터카 예약",        url: "" },   // 예: 마이리얼트립·클룩 제휴 링크
     esim:    { label: "일본 eSIM (클룩)",   url: "https://www.klook.com/ko/activity/109393-japan-esim-high-speed-internet-qr-code-voucher/?aid=149452" },
     tour:    { label: "현지 투어·입장권 (클룩)", url: "https://www.klook.com/ko/?aid=149452" }
+  },
+
+  // 맞춤 여행 짜기의 준비판 링크: 승인받은 제휴 링크를 따옴표 안에 넣으면 '제휴' 표시와 함께 바뀌어요. 비워 두면 그냥 그 사이트가 열려요
+  partners: {
+    skyscanner: "", tripcomFlight: "", tripcomHotel: "", agoda: "", kkday: "", maaltalk: "",
+    // 쿠팡 파트너스: 물건별 링크 (https://link.coupang.com/... )
+    coupang: { "캐리어": "", "여행용 어댑터": "", "보조배터리": "", "목베개": "", "세면도구 세트": "", "일회용품": "", "옷 압축팩": "", "파우치": "", "접는 보조 가방": "", "우산": "", "방수팩": "", "자외선 차단제": "" }
   }
 };

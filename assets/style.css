@@ -876,6 +876,18 @@ footer .logo{color:var(--gold-hi);font-family:var(--serif)}
 #pl .bl{padding-left:20px;margin:0}#pl .bl li{margin-bottom:7px}#pl .nt{background:var(--tint);border-radius:12px;padding:14px 16px;font-size:20px;font-weight:700;margin:0}
 /* 첫 화면 도구 목록: 맨 위 한 줄은 맞춤 여행 짜기 */
 @media(min-width:861px){.toollist .tl-plan{grid-column:1/-1;border-right:0!important}.toollist a:nth-child(even){border-right:1px solid var(--rule)}.toollist a:nth-child(odd){border-right:0}}
+/* 준비판, 날짜별 일정, AI 예시 */
+#pl .bh{margin:22px 0 8px}#pl .pbr{height:10px;border-radius:5px;background:var(--tint);overflow:hidden}#pl .pbr span{display:block;height:100%;background:var(--gold);border-radius:5px}
+#pl .ds{color:var(--mute);font-size:14px;margin:12px 0 0}#pl .ds i,#pl .lk i{font-style:normal;font-size:12px;font-weight:600;border-radius:5px;padding:1px 6px;background:var(--gold-soft);color:var(--gold-ink)}
+#pl .bd{list-style:none;padding:0;margin:8px 0 0}#pl .bd li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--rule)}
+#pl .bd .mk{width:24px;height:24px;border-radius:50%;border:2px solid var(--rule-2);margin-top:1px}#pl .bd .ok .mk{border-color:var(--night);background:var(--night) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E4CB96' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/18px no-repeat}
+#pl .bd b{font-size:17px}#pl .bd p{margin:0;color:var(--mute);font-size:15px;line-height:1.5}#pl .bd .ok b{color:var(--mute)}
+#pl .bd button{border:1.5px solid var(--rule-2);background:var(--paper);color:var(--ink);border-radius:10px;min-height:44px;padding:0 13px;font-weight:600;font-size:15px}#pl .bd .ok button{border-color:transparent;color:var(--mute);font-weight:500}
+#pl .lk{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#pl .lk a{display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:0 16px;border-radius:12px;background:var(--night);color:#fff;font-weight:700;font-size:15px;text-decoration:none}#pl .lk i{background:var(--gold-hi);color:var(--night)}
+#pl .dy{border-top:2px solid var(--ink);padding-top:12px;margin-top:22px}#pl .dy h4{margin:0 0 10px;font-size:17px}#pl .dy h4 span{display:block;font-weight:500;color:var(--mute);font-size:15px}#pl .tl .pfl::before{background:var(--paper);border:2px solid var(--gold)}
+#pl .tx [id=kdh]{margin-bottom:0}
+#sample{margin-top:22px;scroll-margin-top:12px}#sample h2{margin:6px 0 10px}#sample .tag{display:inline-block;margin:0;background:var(--gold-soft);color:var(--gold-ink);font-weight:700;font-size:14px;border-radius:8px;padding:4px 10px}#sample .cond{background:var(--tint);border-radius:12px;padding:13px 16px}
+#sample>p{max-width:760px}#sample .sd{border-top:1px solid var(--rule);padding:4px 0}#sample .sd summary{font-weight:700;font-size:17px;padding:12px 0;cursor:pointer}#sample .tl{list-style:none;border-left:2px solid var(--rule-2);margin:4px 0 0 7px;padding:0;max-width:740px}#sample .tl li{padding:0 0 14px 20px;position:relative}#sample .tl li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--gold)}#sample .tl time{font-weight:700;color:var(--gold-ink);margin-right:8px}#sample .tl p{margin:0;color:var(--mute);font-size:15px}#sample .why{margin:0 0 8px;font-size:15px}
 
 /* build.py 가 만든 노선도 규칙 */
 .routes:has(.dep:focus-visible) .rm-route{opacity:.3}
