@@ -378,11 +378,10 @@ TC.fxCalc = (root, base, opt = {}) => {
   draw(); TC.rates().then(r => { R = r; draw(); $('.rate-c').innerHTML = TC.creditHTML(r); });
 };
 TC.fxBtn = () => { const b = document.querySelector('.fxbtn'); if (!b) return;
-  TC.rates().then(r => { b.querySelector('b').textContent = Math.round(r.rates.JPY * 100).toLocaleString('ko-KR') + '원'; });
   if (b.hasAttribute('aria-current') || !window.HTMLDialogElement) return;
   let d; b.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault();
     if (!d) { d = document.createElement('dialog'); d.className = 'fxd'; d.setAttribute('aria-labelledby', 'fxd-t');
-      d.innerHTML = '<div class="fxd-h"><h2 id="fxd-t">환율 계산기</h2><button type="button" aria-label="닫기">✕</button></div><div></div>'; document.body.append(d);
+      d.innerHTML = '<div class="fxd-h"><h2 id="fxd-t">환전계산기</h2><button type="button" aria-label="닫기">✕</button></div><div></div>'; document.body.append(d);
       TC.fxCalc(d.lastElementChild, b.getAttribute('href').replace(/exchange\.html$/, ''), {keys: d});
       d.querySelector('.fxd-h button').addEventListener('click', () => d.close()); d.addEventListener('click', ev => { if (ev.target === d) d.close(); }); }
     d.showModal(); });

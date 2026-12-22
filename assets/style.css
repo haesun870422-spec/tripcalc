@@ -911,11 +911,11 @@ footer .logo{color:var(--gold-hi);font-family:var(--serif)}
 
 /* 맨 위 환율 버튼 */
 .links{-webkit-mask:none!important;mask:none!important}
-.fxbtn{order:3;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 11px;border-radius:14px;background:var(--night);color:#fff;text-decoration:none;white-space:nowrap;flex:none}
-.fxbtn svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--gold-hi);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.fxbtn span{display:grid;line-height:1.2}.fxbtn small{font-size:12px;color:#C9D3E6}.fxbtn b{font-size:15px;font-variant-numeric:tabular-nums}
+.fxbtn{order:3;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 12px;border-radius:999px;background:var(--paper);border:1px solid var(--rule-2);color:var(--ink);text-decoration:none;white-space:nowrap;flex:none}
+.fxbtn svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--gold-ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.fxbtn b{font-size:15px;font-weight:600}
 .nav .lang{order:4}
 @media(max-width:560px){.nav .wrap{gap:4px 8px}.logo{margin-right:auto}.fxbtn,.nav .lang{order:2}.nav .links{order:5;justify-content:space-between;padding-right:0;margin:0 -8px;flex-basis:calc(100% + 16px)}.links a{padding:10px 7px}.links:has(+.fxbtn) a{font-size:16px}.fxbtn+.lang summary span{display:none}.fxbtn+.lang summary{min-height:44px;width:44px;padding:0;justify-content:center}}
-@media(max-width:374px){.links a{padding-inline:5px;font-size:15px}}
+@media(max-width:374px){.fxbtn{padding:0 11px}.fxbtn svg{display:none}.nav .wrap{column-gap:6px}.links a{padding-inline:5px;font-size:15px}}
 /* 숫자판 환율 계산기 */
 .fc{display:grid;gap:10px;max-width:440px;margin-inline:auto;width:100%}
 .fc-d{background:var(--night);color:#fff;border-radius:18px;padding:12px 16px}.fc-l{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;min-height:56px}.fc-l+.fc-l{border-top:1px solid var(--night-rule)}
