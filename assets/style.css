@@ -890,6 +890,15 @@ footer .logo{color:var(--gold-hi);font-family:var(--serif)}
 #sample{margin-top:22px;scroll-margin-top:12px}#sample h2{margin:6px 0 10px}#sample .tag{display:inline-block;margin:0;background:var(--gold-soft);color:var(--gold-ink);font-weight:700;font-size:14px;border-radius:8px;padding:4px 10px}#sample .cond{background:var(--tint);border-radius:12px;padding:13px 16px}
 #sample>p{max-width:760px}#sample .sd{border-top:1px solid var(--rule);padding:4px 0}#sample .sd summary{font-weight:700;font-size:17px;padding:12px 0;cursor:pointer}#sample .tl{list-style:none;border-left:2px solid var(--rule-2);margin:4px 0 0 7px;padding:0;max-width:740px}#sample .tl li{padding:0 0 14px 20px;position:relative}#sample .tl li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--gold)}#sample .tl time{font-weight:700;color:var(--gold-ink);margin-right:8px}#sample .tl p{margin:0;color:var(--mute);font-size:15px}#sample .why{margin:0 0 8px;font-size:15px}
 
+/* 가족 여행 경비 (family.html) */
+.fm{padding:24px 22px}.fm h2{font-size:22px;margin:0 0 12px}.fm h2+.fm-r{margin-top:0}#fm-h{margin-top:28px}
+.fm-c{border:0;padding:0;margin:20px 0 0;min-width:0}.fm-c legend{font-weight:700;padding:0;margin:0 0 8px}.fm-c>div{display:flex;flex-wrap:wrap;gap:8px}.fm-p{margin:0 0 10px}
+.fm-c button{border:1.5px solid var(--rule-2);background:var(--paper);color:var(--ink);border-radius:12px;min-height:46px;padding:8px 14px;font-weight:500}.fm-c button[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff;font-weight:700}
+.fm-f{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font-weight:700;max-width:520px}.fm-f small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.fm-s{display:grid;grid-template-columns:48px 40px 48px;align-items:center;text-align:center;border:1.5px solid var(--rule-2);border-radius:12px;flex:none}.fm-s button{border:0;background:none;color:var(--ink);min-height:46px;font-size:22px;padding:0}.fm-s button:disabled{opacity:.3}.fm-s output{font-size:18px}
+.fm-x{display:flex;gap:10px;align-items:center;min-height:48px;margin-top:14px;font-weight:600;color:var(--ink)}.fm-x input{width:22px;height:22px;flex:none;accent-color:var(--night)}
+.fm-r{list-style:none;margin:0;padding:0}.fm-r li{margin:0;border-bottom:1px solid var(--rule)}.fm-r a{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:13px 0;color:var(--ink);text-decoration:none}.fm-r b{font-size:17px}.fm-w{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}.fm-r i{grid-column:1/-1;display:block;height:8px;border-radius:4px;background:var(--gold)}.fm-r li:first-child i{background:var(--night)}.fm-r small{grid-column:1/-1;color:var(--mute);font-size:14px}
+
 /* build.py 가 만든 노선도 규칙 */
 .routes:has(.dep:focus-visible) .rm-route{opacity:.3}
 .routes:has(.dep[data-code="SHI"]:focus-visible) .rm-to-SHI,
