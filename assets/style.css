@@ -842,6 +842,41 @@ footer .logo{color:var(--gold-hi);font-family:var(--serif)}
 .app:not(:lang(ko)){grid-template-columns:66px minmax(0,1fr)}
 .c-block .app.web .st-btn svg{fill:#fff}
 
+/* 맞춤 여행 짜기 (plan.html) */
+.pl-pass{background:var(--paper);border-radius:20px;box-shadow:var(--shadow);max-width:680px;margin-top:22px;position:relative}
+.pl-pass .a{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:18px 24px 14px}
+.pl-pass .c{display:block;font:600 clamp(40px,12vw,58px)/1 "Barlow Semi Condensed",var(--sans-ko);letter-spacing:-.01em}
+.pl-pass .a>:last-child{text-align:right}.pl-pass .a small{color:var(--mute);font-size:14px}.pl-pass svg{width:32px;color:var(--gold)}
+.pl-pass dl{margin:0;border-top:2px dashed var(--rule-2);display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:13px 24px 17px}
+.pl-pass dt{color:var(--mute);font-size:13px}.pl-pass dd{margin:0;font-weight:700;font-size:15px;line-height:1.35}
+@media(max-width:560px){.pl-pass dl{grid-template-columns:1fr 1fr}.pl-pass .a,.pl-pass dl{padding-inline:18px}}
+#pl{padding:0 0 26px;overflow:hidden}#pl [hidden]{display:none!important}
+#pl #nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--rule);padding:0 12px;scroll-margin-top:8px;position:relative}
+#pl #nav::-webkit-scrollbar{display:none}
+#pl #nav button{flex:none;border:0;background:none;min-height:54px;padding:0 12px;color:var(--mute);font-weight:600;border-bottom:3px solid transparent;border-radius:0}
+#pl #nav button[aria-current]{color:var(--ink);font-weight:700;border-color:var(--gold)}
+#pl #form,#pl #res{padding:26px 22px 0;max-width:760px}#pl h2{margin:0;font-size:25px}#pl h3{font-size:20px;margin:34px 0 10px}#pl h4{font-size:16px;margin:18px 0 0}#pl .pz-lead{color:var(--mute);margin:4px 0 0}
+#pl .ex{background:var(--gold-soft);border-radius:14px;padding:8px 16px;margin:18px 22px 0;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:15px}
+#pl #res .ex{margin:16px 0 0}#pl .ex button{border:0;background:none;color:var(--gold-ink);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px;flex:none;padding:0}
+#pl .f{border:0;margin:24px 0 0;padding:0;min-width:0}#pl .f>legend,#pl .f>label{font-weight:700;font-size:16px;color:var(--ink);padding:0;margin:0 0 8px;display:block}#pl .f .h{color:var(--mute);font-size:14px;margin:6px 0 0}
+#pl .ch{display:flex;flex-wrap:wrap;gap:8px}#pl .ch button{border:1.5px solid var(--rule-2);background:var(--paper);color:var(--ink);border-radius:12px;min-height:46px;padding:8px 15px;font-weight:500}
+#pl .ch button[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff;font-weight:700}
+#pl input:not([type=checkbox]),#pl select,#pl textarea{width:100%;min-width:0;border:1.5px solid var(--rule-2);background:var(--paper);color:var(--ink);border-radius:12px;min-height:50px;padding:10px 14px;font:inherit;font-size:16px;-webkit-appearance:none;appearance:none;text-align:left}
+#pl select{-webkit-appearance:auto;appearance:auto}#pl textarea{min-height:92px;resize:vertical;display:block}
+#pl .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}@media(max-width:350px){#pl .two{grid-template-columns:1fr}}
+#pl .pz-st{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;max-width:210px;text-align:center;border:1.5px solid var(--rule-2);border-radius:12px}#pl .pz-st button{border:0;background:none;min-height:48px;font-size:22px;color:var(--ink)}#pl .pz-st output{font-weight:700;font-size:18px}
+#pl .pz-go{display:flex;justify-content:space-between;gap:12px;margin-top:32px}#pl .pz-go button{min-height:50px;padding:0 24px;font-weight:700}
+#pl .al{list-style:none;padding:0;display:grid;gap:8px;margin:16px 0 0}#pl .al li{background:var(--caution);border-radius:12px;padding:12px 16px}#pl .al b{color:var(--caution-ink)}
+#pl .tx{background:var(--night);color:#fff;border-radius:18px;padding:22px 20px;margin-top:22px}#pl .tx h3{margin:0 0 12px;color:#fff}#pl .tx p{margin:12px 0 0;font-size:15px;color:#D5DDEB}#pl .tx a{color:var(--gold-hi);font-weight:700}
+#pl .tx .ch button{background:transparent;color:#fff;border-color:#4A5D86}#pl .tx .ch button[aria-pressed=true]{background:var(--gold-hi);border-color:var(--gold-hi);color:var(--night)}
+#pl .tx textarea{height:260px;margin-top:12px;font-size:16px;line-height:1.55;border-color:transparent}
+#pl .tb{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:12px}#pl .tb button{min-height:50px;font-weight:700}#pl .tx .btn{background:var(--gold-hi);color:var(--night)}#pl .tx .btn-ghost{background:transparent;color:#fff;border-color:#8093B8}#pl #cm:empty{display:none}
+#pl .tl{list-style:none;border-left:2px solid var(--rule-2);margin:0 0 0 7px;padding:0}#pl .tl li{padding:0 0 16px 20px;position:relative}#pl .tl li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--gold)}#pl .tl time{font-weight:700;color:var(--gold-ink);margin-right:8px}#pl .tl p{color:var(--mute);font-size:15px;margin:0}
+#pl .pz-pk{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 20px}#pl .pz-pk label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;margin:0;border-bottom:1px solid var(--rule);height:100%;font-size:16px;font-weight:500;color:var(--ink)}#pl .pz-pk input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--night)}#pl .pz-pk small{display:block;color:var(--mute);font-size:14px}#pl .pz-pk input:checked+span{color:var(--mute);text-decoration:line-through}
+#pl .bl{padding-left:20px;margin:0}#pl .bl li{margin-bottom:7px}#pl .nt{background:var(--tint);border-radius:12px;padding:14px 16px;font-size:20px;font-weight:700;margin:0}
+/* 첫 화면 도구 목록: 맨 위 한 줄은 맞춤 여행 짜기 */
+@media(min-width:861px){.toollist .tl-plan{grid-column:1/-1;border-right:0!important}.toollist a:nth-child(even){border-right:1px solid var(--rule)}.toollist a:nth-child(odd){border-right:0}}
+
 /* build.py 가 만든 노선도 규칙 */
 .routes:has(.dep:focus-visible) .rm-route{opacity:.3}
 .routes:has(.dep[data-code="SHI"]:focus-visible) .rm-to-SHI,
