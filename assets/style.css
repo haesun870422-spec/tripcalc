@@ -929,6 +929,9 @@ footer .logo{color:var(--gold-hi);font-family:var(--serif)}
 /* 일본 면세 안내 */
 .jtax{display:flex;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--gold);border-radius:14px;padding:14px 16px;margin:0 0 20px;color:var(--ink);text-decoration:none}.jtax svg{width:30px;height:30px;flex:none;fill:none;stroke:var(--gold-ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.jtax b{display:block;font-size:17px}.jtax small{display:block;color:var(--mute);font-size:14px;line-height:1.5}
 
+/* 금액 옆 예약 링크 */
+.pl{position:relative;display:block;width:max-content;max-width:100%;margin-top:4px;font-size:14px;font-weight:600;white-space:nowrap}.pl::after{content:"";position:absolute;inset:-10px -8px}
+
 /* build.py 가 만든 노선도 규칙 */
 .routes:has(.dep:focus-visible) .rm-route{opacity:.3}
 .routes:has(.dep[data-code="SHI"]:focus-visible) .rm-to-SHI,
