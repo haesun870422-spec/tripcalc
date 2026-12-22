@@ -16,7 +16,7 @@ window.SITE = {
     flight:  { label: "항공권 최저가 비교", url: "" },   // 예: 스카이스캐너·트립닷컴 제휴 링크
     hotel:   { label: "숙소 최저가 보기",   url: "" },   // 예: 아고다·트립닷컴 제휴 링크
     rentcar: { label: "렌터카 예약",        url: "" },   // 예: 마이리얼트립·클룩 제휴 링크
-    esim:    { label: "일본 eSIM·유심",     url: "" },
-    tour:    { label: "현지 투어·입장권",   url: "" }
+    esim:    { label: "일본 eSIM (클룩)",   url: "https://www.klook.com/ko/activity/109393-japan-esim-high-speed-internet-qr-code-voucher/?aid=149452" },
+    tour:    { label: "현지 투어·입장권 (클룩)", url: "https://www.klook.com/ko/?aid=149452" }
   }
 };
