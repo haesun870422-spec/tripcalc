@@ -932,6 +932,30 @@ footer .logo{color:var(--gold-hi);font-family:var(--serif)}
 /* 금액 옆 예약 링크 */
 .pl{position:relative;display:block;width:max-content;max-width:100%;margin-top:4px;font-size:14px;font-weight:600;white-space:nowrap}.pl::after{content:"";position:absolute;inset:-10px -8px}
 
+/* A. 도시 목록에 1인 경비 */
+div.dep{position:relative}.dep-go{color:inherit;text-decoration:none}.dep-go::after{content:"";position:absolute;inset:0}
+.dep .code small{display:block;font:500 13px/1.3 var(--sans);letter-spacing:0;color:var(--mute);margin-top:6px;white-space:nowrap}
+.dep .fly.won{position:relative;z-index:1;color:var(--ink);text-decoration:none;padding:10px 12px;margin:-4px -8px -4px 0;border:1px solid var(--rule-2);border-radius:12px;background:var(--paper);font:700 18px/1.2 var(--sans);letter-spacing:-.02em}
+.dep .fly.go{font:600 14px/1.2 var(--sans);color:var(--mute)}
+@media(max-width:560px){div.dep,.home-deps .deps-head{padding-inline:16px;column-gap:12px}}
+/* B. 입력하는 동안 총액 */
+.sumbar{position:fixed;left:0;right:0;bottom:0;z-index:35;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;text-decoration:none;transform:translateY(110%);visibility:hidden;transition:transform 180ms ease,visibility 180ms}
+.sumbar.on{transform:none;visibility:visible}.sumbar small{display:block;font-size:14px;opacity:.85}.sumbar b{font-size:22px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.sumbar span:last-child{font-size:14px;font-weight:700;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.sumbar{transition:none}}
+/* C. 접는 환율표 */
+.board>summary{list-style:none;cursor:pointer;align-items:center;min-height:52px}.board>summary::-webkit-details-marker{display:none}
+.board>summary i{font-style:normal;font-weight:700;color:var(--ink-2)}.board>summary i::after{content:"";display:inline-block;width:8px;height:8px;margin:0 2px 3px 8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.board[open]>summary i::after{transform:rotate(225deg);margin-bottom:-2px}details.board>summary::after{content:none!important;display:none}.board .c1{display:none}.board[open] .c1{display:inline}.board[open] .c0{display:none}
+.board:not([open]){padding-bottom:0}.board:not([open])>summary{padding-block:6px}
+@media(min-width:861px){.home-hero .board>summary{cursor:default;pointer-events:none}.board>summary i{display:none}}
+/* D. 지도 도시 이름 */
+.routemap .rm-name{font:700 21px var(--sans);fill:#fff;paint-order:stroke;stroke:#0E1B38;stroke-width:7px;stroke-linejoin:round}
+/* F. 고른 나라만 */
+.c-tabs a[aria-current=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* G. 메뉴 이름 */
+@media(min-width:561px){.links .ms{display:none}}
+@media(max-width:560px){.nav .links:lang(ko){display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 -8px}.nav .links:lang(ko) a{text-align:center;padding:10px 2px;font-size:16px}}
+
 /* build.py 가 만든 노선도 규칙 */
 .routes:has(.dep:focus-visible) .rm-route{opacity:.3}
 .routes:has(.dep[data-code="SHI"]:focus-visible) .rm-to-SHI,
