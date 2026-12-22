@@ -147,5 +147,5 @@ Claude에게 **"여행계산소 다음 글 써줘: (키워드)"** 라고 하면,
 ## 2026-12-22: 애드센스, 날씨 교체, 경비 글
 
 - 애드센스 코드는 `config.js` 의 `adsenseClient` 를 읽어 `build.py` 가 모든 페이지 머리와 `ads.txt` 에 넣어요. (검토 중)
-- 도시 경비 글: `build/pages_q.py`. 첫 글 `tokyo-cost.html`. 금액 표·합계·계산기 링크는 `TIER` 숫자에서 자동으로 계산돼요.
+- 도시 경비 글: `build/pages_q.py`. 첫 글 `tokyo-cost.html`. 오사카는 `build/pages_q2.py` → `osaka-cost.html`. 금액 표·합계·계산기 링크는 `TIER` 숫자에서 자동으로 계산돼요.
 - 제휴 칸: eSIM·투어는 클룩 링크로 채웠어요. 항공·숙소는 트립닷컴·아고다 승인 뒤에 넣어요.
