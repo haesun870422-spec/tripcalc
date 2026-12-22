@@ -1,2 +1,1 @@
-# 애드센스 승인 후 아래 줄의 pub-0000000000000000 을 내 번호로 바꾸고 맨 앞 # 를 지우세요
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-7153192834132393, DIRECT, f08c47fec0942fa0

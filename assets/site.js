@@ -103,13 +103,7 @@ function boot(){
     box.innerHTML = items.map(a => `<a href="${TC.esc(a.url)}" rel="sponsored noopener" target="_blank">${TC.esc(a.label)}</a>`).join('') +
       '<small>이 링크로 예약하면 운영자가 제휴 수수료를 받을 수 있어요. 여러분이 내는 가격은 같아요.</small>';
   });
-  /* 애드센스: 번호가 있을 때만 불러와요(자동 광고) */
-  if (/^ca-pub-\d+$/.test(S.adsenseClient || '')) {
-    const s = document.createElement('script');
-    s.async = true; s.crossOrigin = 'anonymous';
-    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + S.adsenseClient;
-    document.head.appendChild(s);
-  }
+  /* 애드센스 코드는 build.py 가 모든 페이지 머리에 직접 넣어요 */
   /* 환율 출처 */
   const credits = document.querySelectorAll('.rate-credit');
   if (credits.length) TC.rates().then(r => credits.forEach(el => el.innerHTML = TC.creditHTML(r)));
