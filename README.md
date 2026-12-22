@@ -150,3 +150,4 @@ Claude에게 **"여행계산소 다음 글 써줘: (키워드)"** 라고 하면,
 - 도시 경비 글: `build/pages_q.py`. 첫 글 `tokyo-cost.html`. 오사카는 `build/pages_q2.py`, 후쿠오카·삿포로·다낭·나트랑·방콕·타이베이는 `build/pages_q3.py`. 도시별 비교표는 `budget.html#city-cost`. 금액 표·합계·계산기 링크는 `TIER` 숫자에서 자동으로 계산돼요.
 - 제휴 칸: eSIM·투어는 클룩 링크로 채웠어요. 항공·숙소는 트립닷컴·아고다 승인 뒤에 넣어요.
 - 구글에 알리는 주소(canonical, og:url, hreflang, 사이트맵, RSS 링크)는 `.html` 없이 써요. Cloudflare Pages 가 `.html` 을 떼고 열기 때문이에요. RSS guid 는 중복 글로 보이지 않게 예전 값 그대로 둬요.
+- 한국 공관 전화: `build/missions.py` 한 곳에서 코스 17곳과 회화 10개국에 들어가요. 번호가 바뀌면 여기만 고치세요. (2026-12-22 외교부 공식 홈페이지 확인)

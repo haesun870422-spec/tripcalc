@@ -845,6 +845,7 @@ footer .logo{color:var(--gold-hi);font-family:var(--serif)}
 .aff-klook a{justify-content:flex-start;padding:16px 22px}
 .aff-klook a small{display:block;color:var(--gold-hi,#E4CB96);font-weight:500;font-size:13px;margin-top:2px}
 .aff-klook>small{color:var(--mute);font-size:12px;line-height:1.5}
+.kr-sos{margin:28px 0 6px;font-size:20px}.calls dd a.num{white-space:nowrap}@media(max-width:380px){.calls dd a{font-size:23px}}
 
 /* build.py 가 만든 노선도 규칙 */
 .routes:has(.dep:focus-visible) .rm-route{opacity:.3}
