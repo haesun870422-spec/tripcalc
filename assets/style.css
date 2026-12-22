@@ -899,6 +899,14 @@ footer .logo{color:var(--gold-hi);font-family:var(--serif)}
 .fm-x{display:flex;gap:10px;align-items:center;min-height:48px;margin-top:14px;font-weight:600;color:var(--ink)}.fm-x input{width:22px;height:22px;flex:none;accent-color:var(--night)}
 .fm-r{list-style:none;margin:0;padding:0}.fm-r li{margin:0;border-bottom:1px solid var(--rule)}.fm-r a{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:13px 0;color:var(--ink);text-decoration:none}.fm-r b{font-size:17px}.fm-w{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}.fm-r i{grid-column:1/-1;display:block;height:8px;border-radius:4px;background:var(--gold)}.fm-r li:first-child i{background:var(--night)}.fm-r small{grid-column:1/-1;color:var(--mute);font-size:14px}
 
+/* 한국 코스 지도와 구간별 구글 지도 경로 */
+.rm-legs h3{font-size:16px;margin:16px 6px 4px}.rm-legs ol{list-style:none;margin:0;padding:0 6px}.rm-legs li{margin:0;border-bottom:1px solid var(--rule)}
+.rm-legs a{display:grid;grid-template-columns:auto minmax(0,1fr) 20px;gap:2px 12px;align-items:center;min-height:52px;padding:9px 0;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.35}
+.rm-legs .nn{display:flex;align-items:center;gap:4px;color:var(--mute)}.rm-legs .nn i{font:700 13px/24px var(--sign);width:24px;height:24px;border-radius:50%;background:var(--night);color:#fff;text-align:center}
+.rm-legs small{display:block;color:var(--mute);font-size:14px}.rm-legs svg{width:20px;height:20px;fill:#D93025}.rm-legs p{font-size:14px;color:var(--mute);margin:10px 6px 4px}.rm-legs[hidden]{display:none}
+.stops .no:empty{display:none}
+@media(min-width:1000px){.k-plans .g-map{max-height:calc(100vh - 92px);overflow:auto;border-radius:22px}.k-plans .rm-box{height:300px}}
+
 /* build.py 가 만든 노선도 규칙 */
 .routes:has(.dep:focus-visible) .rm-route{opacity:.3}
 .routes:has(.dep[data-code="SHI"]:focus-visible) .rm-to-SHI,

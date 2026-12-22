@@ -174,13 +174,23 @@ TC.rmap = root => {
   const data = JSON.parse(root.querySelector('.rm-data').textContent);
   const box = root.querySelector('.rm-box'), tiles = box.querySelector('.rm-tiles'), svg = box.querySelector('.rm-svg'), marks = box.querySelector('.rm-marks'), gdir = root.querySelector('.rm-gdir');
   let cur = 1;
+  /* 한국 코스: 고른 계절의 방문지만 골라 번호를 매기고, 구간마다 구글 지도 대중교통 경로를 달아요 */
+  const L = data.L, kp = L && root.closest('[data-season]'), legs = root.querySelector('.rm-legs');
+  const pick = () => { if (!L) return; const s = kp.dataset.season;
+    data.days.forEach(d => { let n = 0; d.on = d.all.filter(p => !p.s || p.s === s).map(p => p.ll ? {...p, n: ++n} : p); d.pts = d.on.filter(p => p.ll);
+      d.pts.forEach(p => { const e = document.querySelector('#' + p.id + ' .no'); if (e) e.textContent = p.n; }); }); };
+  const esc = x => x.replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+  const drawLegs = () => { if (!L) return; const o = cur ? data.days[cur - 1].on : [];
+    const h = o.slice(1).map((b, i) => { const a = o[i], nn = p => p.n ? `<i>${p.n}</i>` : '✈'; if (a.q === b.q) return '';
+      return `<li><a href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(a.q)}&destination=${encodeURIComponent(b.q)}&travelmode=transit" target="_blank" rel="noopener"><span class="nn">${nn(a)}→${nn(b)}</span><span>${esc(a.name)} → ${esc(b.name)}${b.mv ? `<small>${esc(b.mv)}</small>` : ''}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a7 7 0 0 0-7 7c0 5.2 7 12 7 12s7-6.8 7-12a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg></a></li>`; }).join('');
+    legs.hidden = !h; legs.querySelector('ol').innerHTML = h; };
   const render = () => {
     const W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
     const groups = (cur ? [[cur, data.days[cur - 1]]] : data.days.map((d, i) => [i + 1, d])).filter(([, d]) => d && d.pts.length);
     const pts = groups.flatMap(([n, d]) => d.pts.map(p => ({...p, day: n})));
     tiles.textContent = ''; marks.textContent = ''; svg.textContent = '';
     box.classList.toggle('empty', !pts.length);
-    if (!pts.length) { gdir.hidden = true; return; }
+    if (!pts.length) { if (gdir) gdir.hidden = true; return; }
     let z = 15;
     for (; z > 3; z--) {
       const xs = pts.map(p => lon2x(p.ll[1], z)), ys = pts.map(p => lat2y(p.ll[0], z));
@@ -218,17 +228,18 @@ TC.rmap = root => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'rm-pin pk-' + p.k;
       const [px, py] = at.get(p.day + '-' + p.n); b.style.left = px + 'px'; b.style.top = py + 'px';
       if (!cur) b.style.setProperty('--dc', DAYC[(p.day - 1) % DAYC.length]);
-      b.innerHTML = `<span>${cur ? p.n : p.day + '·' + p.n}</span>`; b.title = p.name; b.setAttribute('aria-label', `${p.day}일차 ${p.n}번 ${p.name}`);
+      b.innerHTML = `<span>${cur ? p.n : p.day + '·' + p.n}</span>`; b.title = p.name; b.setAttribute('aria-label', L ? `${p.day}-${p.n} ${p.name}` : `${p.day}일차 ${p.n}번 ${p.name}`);
       b.addEventListener('click', () => { const el = document.getElementById(p.id); if (!el) return;
         el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
         el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); });
       marks.appendChild(b);
     });
+    if (!gdir) return;
     const g = cur ? data.days[cur - 1].pts : [];
     gdir.hidden = g.length < 2;
     if (g.length >= 2) gdir.href = 'https://www.google.com/maps/dir/' + g.slice(0, 10).map(p => encodeURIComponent(p.q)).join('/');
   };
-  const set = d => { cur = d; root.dataset.day = d; root.querySelectorAll('.rm-chips button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.d === d))); lw = box.clientWidth; lh = box.clientHeight; render(); };
+  const set = d => { cur = d; root.dataset.day = d; root.querySelectorAll('.rm-chips button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.d === d))); lw = box.clientWidth; lh = box.clientHeight; render(); drawLegs(); };
   root.querySelectorAll('.rm-chips button').forEach(b => b.addEventListener('click', () => set(+b.dataset.d)));
   /* 크기가 바뀌거나 숨어 있던 탭이 보이면 다시 그려요 */
   let rt, lw = 0, lh = 0;
@@ -239,10 +250,10 @@ TC.rmap = root => {
   const plan = root.closest('.g-plan');
   /* 좁은 화면: 날짜마다 '지도' 버튼을 달아, 누르면 그 날 지도로 올라가요 */
   if (plan) plan.querySelectorAll('.day[data-day]').forEach(d => {
-    const n = +d.dataset.day, dd = data.days[n - 1]; if (!dd || !dd.pts.length) return;
+    const n = +d.dataset.day, dd = data.days[n - 1]; if (!dd || !(dd.all || dd.pts).length) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'day-map';
-    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a7 7 0 0 0-7 7c0 5.2 7 12 7 12s7-6.8 7-12a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg>지도';
-    b.setAttribute('aria-label', `${n}일차 지도 보기`);
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a7 7 0 0 0-7 7c0 5.2 7 12 7 12s7-6.8 7-12a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg>' + (L ? L.map : '지도');
+    b.setAttribute('aria-label', L ? L.map + ' ' + n : `${n}일차 지도 보기`);
     b.addEventListener('click', () => { set(n); root.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); });
     const h = d.querySelector('.day-head'); if (h) h.appendChild(b);
   });
@@ -250,6 +261,8 @@ TC.rmap = root => {
     const io = new IntersectionObserver(es => { if (innerWidth < 1000) return; es.forEach(e => { if (e.isIntersecting && cur !== 0) set(+e.target.dataset.day); }); }, {rootMargin: '-40% 0px -55% 0px'});
     plan.querySelectorAll('.day[data-day]').forEach(d => io.observe(d));
   }
+  pick();
+  if (kp) new MutationObserver(() => { pick(); render(); drawLegs(); }).observe(kp, {attributes: true, attributeFilter: ['data-season']});
   set(1);
 };
 
