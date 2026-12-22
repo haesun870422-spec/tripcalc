@@ -25,15 +25,15 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "무료인가요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 가입 없이 무료예요. 결과에 있는 일부 예약 링크는 제휴 링크라서, 예약하면 여행계산소가 수수료를 받을 수 있어요. 여러분이 내는 가격은 같아요."}}, {"@type": "Question", "name": "일정도 짜 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 페이지는 고른 조건을 글로 정리해 드려요. 그 글을 ChatGPT나 제미나이, 클로드에 붙여 넣으면 일정을 짜 줘요. 바로 볼 수 있는 일정이 필요하면 도시 17곳의 추천 코스를 참고하세요. AI가 알려 준 영업시간과 요금은 예약 전에 꼭 다시 확인하세요."}}, {"@type": "Question", "name": "보조배터리는 몇 개까지 가져갈 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "2026년 4월 20일부터 한 사람이 2개까지 들고 탈 수 있어요. 부치는 짐에는 넣을 수 없고, 기내에서 쓰거나 충전할 수도 없어요."}}, {"@type": "Question", "name": "여권은 얼마나 남아 있어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "돌아오는 날부터 6개월 넘게 남아 있으면 마음이 편해요. 나라마다 기준이 다르니, 6개월이 안 남았다면 항공사나 그 나라 대사관에 확인하세요."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "무료인가요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 가입 없이 무료예요. 내 준비표에 있는 일부 예약 링크는 제휴 링크라서, 예약하면 여행계산소가 수수료를 받을 수 있어요. 여러분이 내는 가격은 같아요."}}, {"@type": "Question", "name": "일정도 짜 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 페이지는 고른 조건을 글로 정리해 드려요. 그 글을 ChatGPT나 제미나이, 클로드에 붙여 넣으면 일정을 짜 줘요. 바로 볼 수 있는 일정이 필요하면 도시 17곳의 추천 코스를 참고하세요. AI가 알려 준 영업시간과 요금은 예약 전에 꼭 다시 확인하세요."}}, {"@type": "Question", "name": "보조배터리는 몇 개까지 가져갈 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "2026년 4월 20일부터 한 사람이 2개까지 들고 탈 수 있어요. 부치는 짐에는 넣을 수 없고, 기내에서 쓰거나 충전할 수도 없어요."}}, {"@type": "Question", "name": "여권은 얼마나 남아 있어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "돌아오는 날부터 6개월 넘게 남아 있으면 마음이 편해요. 나라마다 기준이 다르니, 6개월이 안 남았다면 항공사나 그 나라 대사관에 확인하세요."}}]}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=202612230807">
-<script src="assets/config.js?v=202612230807"></script>
-<script src="assets/site.js?v=202612230807"></script>
+<link rel="stylesheet" href="assets/style.css?v=202612230814">
+<script src="assets/config.js?v=202612230814"></script>
+<script src="assets/site.js?v=202612230814"></script>
 </head>
 <body>
 <nav class="nav" aria-label="주요 메뉴"><div class="wrap">
@@ -49,18 +49,18 @@
 <dl><div><dt>날짜</dt><dd id="pd">아직</dd></div><div><dt>누구와</dt><dd id="pw">아직</dd></div><div><dt>짐</dt><dd id="pb">아직</dd></div><div><dt>집에서 출발</dt><dd id="pl_">아직</dd></div></dl></div>
 </div></header>
 <main class="wrap lift">
-<section class="card" id="pl" aria-label="여행 조건 고르기"><div id="nav" role="group" aria-label="단계"></div><div class="ex" id="ex" hidden></div><div id="form"></div><div id="res" hidden></div></section>
+<section class="card" id="pl" aria-label="여행 조건 고르기"><div id="sw" role="group" aria-label="보기"></div><div id="nav" role="group" aria-label="단계"></div><div class="ex" id="ex" hidden></div><div id="form"></div><div id="res" hidden></div></section>
 <div class="ad"></div>
 <article class="article">
 <h2>이렇게 쓰세요</h2>
 <ol><li>누구와 가는지부터 비행기 시간까지 아홉 단계를 골라요. 모르는 건 비워 둬도 돼요.</li>
-<li>결과에서 끝난 준비와 남은 준비를 봐요. 남은 건 옆에 있는 링크로 바로 예약하고, 없는 짐은 찾아서 사요.</li>
+<li>"내 준비표"에서 끝난 준비와 남은 준비를 봐요. 남은 건 옆에 있는 링크로 바로 예약하고, 없는 짐은 찾아서 사요.</li>
 <li>"일정 짜기"에서 정리된 글을 복사해 쓰던 AI에 붙여 넣으면 내 취향까지 맞춘 일정을 짜 줘요. 미리 짜 둔 도시별 코스와 지도를 참고해도 좋아요.</li></ol>
 <p>고른 내용은 이 기기 브라우저에만 저장돼요. 여행계산소 서버로 보내지 않아요. 다만 글을 복사해서 AI나 카톡에 붙여 넣으면 그 서비스로 전달되니, 건강처럼 민감한 내용은 지우고 보내세요.</p>
 <h2>시간은 이렇게 계산해요</h2>
 <p>비행기 출발 3시간 전에 공항에 도착하도록 잡고, 거기서 집에서 공항까지 걸리는 시간을 빼요. 현지 도착 시간을 비워 두면 평균 비행 시간과 시차로 어림해요. 연휴에는 공항이 붐비니 더 일찍 나가세요.</p>
 <h2>자주 묻는 질문</h2>
-<details><summary>무료인가요?</summary><p>네, 가입 없이 무료예요. 결과에 있는 일부 예약 링크는 제휴 링크라서, 예약하면 여행계산소가 수수료를 받을 수 있어요. 여러분이 내는 가격은 같아요.</p></details>
+<details><summary>무료인가요?</summary><p>네, 가입 없이 무료예요. 내 준비표에 있는 일부 예약 링크는 제휴 링크라서, 예약하면 여행계산소가 수수료를 받을 수 있어요. 여러분이 내는 가격은 같아요.</p></details>
 <details><summary>일정도 짜 주나요?</summary><p>이 페이지는 고른 조건을 글로 정리해 드려요. 그 글을 ChatGPT나 제미나이, 클로드에 붙여 넣으면 일정을 짜 줘요. 바로 볼 수 있는 일정이 필요하면 <a href="index.html#guides">도시 17곳의 추천 코스</a>를 참고하세요. AI가 알려 준 영업시간과 요금은 예약 전에 꼭 다시 확인하세요.</p></details>
 <details><summary>보조배터리는 몇 개까지 가져갈 수 있나요?</summary><p>2026년 4월 20일부터 한 사람이 2개까지 들고 탈 수 있어요. 부치는 짐에는 넣을 수 없고, 기내에서 쓰거나 충전할 수도 없어요.</p></details>
 <details><summary>여권은 얼마나 남아 있어야 하나요?</summary><p>돌아오는 날부터 6개월 넘게 남아 있으면 마음이 편해요. 나라마다 기준이 다르니, 6개월이 안 남았다면 항공사나 그 나라 대사관에 확인하세요.</p></details>
@@ -134,7 +134,7 @@ const Q=[
  {k:'item',l:'가져갈 물건',t:'many',o:['보조배터리','노트북','카메라','드론','전자담배','고데기','면도기','화장품 큰 통','우산','수영복','유모차','골프채']},
  {k:'buy',l:'현지에서 살 것',t:'many',o:['술','화장품','과자','의류','전자제품','약','거의 안 사요']},
  {k:'wash',l:'빨래',t:'one',o:['안 할래요','중간에 한 번','숙소에서 매일']}]],
-['예약과 시간','아직 못 한 건 결과에서 바로 준비할 수 있게 링크를 보여 드려요.',[
+['예약과 시간','아직 못 한 건 내 준비표에 링크와 함께 모아 드려요.',[
  {k:'tk',l:'항공권은요?',t:'one',o:['예약했어요','아직이에요']},
  {note:s=>s.tk==='아직이에요'?'타고 싶은 시간을 대충 넣어도 돼요. 나중에 표를 사면 고치세요.':'모두 그 나라 현지 시간이에요. 항공권에 적힌 그대로 넣으세요.'},
  {two:[{k:'f1',l:'가는 편, 한국 출발',t:'time'},{k:'f1a',l:'현지 도착',t:'time'}]},
@@ -151,7 +151,7 @@ const EX0={who:'parent',n:3,age:['40대','70대 이상'],parent:['오래 못 걸
 // 예시 날짜는 늘 두 달쯤 뒤로 맞춰요
 const iso=n=>{const d=new Date();d.setDate(d.getDate()+n);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const EX=()=>({...structuredClone(EX0),d1:iso(60),d2:iso(62),pass:iso(200)});
-let S={},step=0,ex=false,tick={},kind='ai',sure=false;
+let S={},step=0,last=0,ex=false,tick={},kind='ai',sure=false;
 const flat=q=>q.filter(f=>!f.note).flatMap(f=>f.two?f.two.map(x=>({...x,if:f.if})):[f]),dst=()=>DE.find(d=>d.id===S.to),cty=()=>dst()&&CO[dst().c],toN=()=>S.to==='etc'?(S.toEtc||'목적지'):(dst()?.n||'목적지');
 const has=(k,v)=>(S[k]||[]).includes(v),L=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)},DW='일월화수목금토',fd=s=>{if(!s)return'';const d=L(s);return`${d.getMonth()+1}월 ${d.getDate()}일(${DW[d.getDay()]})`};
 const nights=()=>S.d1&&S.d2?Math.round((L(S.d2)-L(S.d1))/864e5):null;
@@ -167,8 +167,8 @@ const fld=f=>{if(f.note)return`<p class="pz-lead" style="margin-top:14px">${f.no
  if(f.t==='one'||f.t==='many')return`<fieldset class="f"><legend>${f.l}</legend><div class="ch">${o.map(([a,b])=>`<button type="button" data-k="${f.k}" data-t="${f.t}" data-v="${a}" aria-pressed="${f.t==='one'?v===a:(v||[]).includes(a)}">${b}</button>`).join('')}</div>${h}</fieldset>`;
  if(f.t==='num')return`<div class="f"><label>${f.l}</label><div class="pz-st"><button type="button" data-n="${f.k}" data-d="-1" aria-label="줄이기">−</button><output>${v??f.d}</output><button type="button" data-n="${f.k}" data-d="1" aria-label="늘리기">+</button></div>${h}</div>`;
  const at=`id="q-${f.k}" data-i="${f.k}"`;return`<div class="f"><label for="q-${f.k}">${f.l}</label>${f.t==='sel'?`<select ${at}><option value="">고르세요</option>${o.map(([a,b])=>`<option value="${a}"${v===a?' selected':''}>${b}</option>`).join('')}</select>`:f.t==='area'?`<textarea ${at} placeholder="${f.p||''}">${E(v)}</textarea>`:`<input ${at} type="${f.t}" ${f.num?'inputmode="numeric"':''} placeholder="${f.p||''}" value="${E(v)}">`}${h}</div>`};
-function draw(){pass();$('ex').hidden=!(ex||(!step&&!Object.keys(S).length));$('ex').innerHTML=ex?'<span>예시로 채워 둔 값이에요.</span><button type="button" id="clear">비우고 내 여행 넣기</button>':'<span>어떻게 나오는지 먼저 볼까요?</span><button type="button" id="demo">예시로 채우기</button>';const T=[...Q.map(q=>q[0]),'결과'];$('nav').innerHTML=T.map((t,i)=>`<button type="button" data-s="${i}"${i===step?' aria-current="step"':''}>${t}</button>`).join('');const end=step===Q.length;$('res').hidden=!end;$('form').hidden=end;
- if(end)result();else{const q=Q[step];$('form').innerHTML=`<h2>${q[0]}</h2><p class="pz-lead">${q[1]}</p>`+q[2].filter(f=>!f.if||f.if(S)).map(fld).join('')+`<div class="pz-go">${step?'<button type="button" class="btn-ghost" data-s="'+(step-1)+'">이전</button>':'<span></span>'}<button type="button" class="btn" data-s="${step+1}">${step===Q.length-1?'결과 보기':'다음'}</button></div>`;est()}save()}
+function draw(){pass();$('ex').hidden=!(ex||(!step&&!Object.keys(S).length));$('ex').innerHTML=ex?'<span>예시로 채워 둔 값이에요.</span><button type="button" id="clear">비우고 내 여행 넣기</button>':'<span>어떻게 나오는지 먼저 볼까요?</span><button type="button" id="demo">예시로 채우기</button>';const end=step===Q.length;if(!end)last=step;$('sw').innerHTML=[[last,'조건 고르기',!end],[Q.length,'내 준비표',end]].map(([i,x,on])=>`<button type="button" data-s="${i}"${on?' aria-current="true"':''}>${x}</button>`).join('');$('nav').hidden=end;$('nav').innerHTML=Q.map(q=>q[0]).map((t,i)=>`<button type="button" data-s="${i}"${i===step?' aria-current="step"':''}>${t}</button>`).join('');$('res').hidden=!end;$('form').hidden=end;
+ if(end)result();else{const q=Q[step];$('form').innerHTML=`<h2>${q[0]}</h2><p class="pz-lead">${step?q[1]:'아는 것만 고르세요. 준비할 것, 짐, AI에게 줄 일정 글을 "내 준비표"에 모아 드려요.'}</p>`+q[2].filter(f=>!f.if||f.if(S)).map(fld).join('')+`<div class="pz-go">${step?'<button type="button" class="btn-ghost" data-s="'+(step-1)+'">이전</button>':'<span></span>'}<button type="button" class="btn" data-s="${step+1}">${step===Q.length-1?'내 준비표 보기':'다음'}</button></div>`;est()}save()}
 function est(){if($('est'))$('est').innerHTML=estT()}
 function alerts(){const a=[],n=nights(),add=(b,t)=>a.push([b,t]);
  if(n!==null&&n<0)add('날짜 확인','오는 날이 가는 날보다 빨라요.');
@@ -233,7 +233,7 @@ function board(){const c=cty(),n=nights(),half=S.pass&&S.d2?(()=>{const x=L(S.d2
  if(S.ins!=='안 들래요')add('ins','여행자 보험',S.ins==='들었어요','가입 완료','출발 전에 들어야 해요');
  return R}
 const LN=l=>`<a href="${E(l.u)}"${l.i?'':` target="_blank" rel="${l.a?'sponsored ':''}noopener"`}>${E(l.l)}${l.a?'<i>제휴</i>':''}</a>`;
-const boardH=()=>{const R=board(),k=R.filter(x=>x.done).length,left=R.length-k;return`<h3 class="bh">준비 ${R.length}개 중 ${k}개 끝</h3><div class="pbr" role="img" aria-label="${R.length}개 중 ${k}개 끝"><span style="width:${Math.round(k/R.length*100)}%"></span></div>
+const boardH=()=>{const R=board(),k=R.filter(x=>x.done).length,left=R.length-k;return`<h3 class="bh" id="g1">1. 여행 준비 체크<small>${R.length}개 중 ${k}개 끝</small></h3><div class="pbr" role="img" aria-label="${R.length}개 중 ${k}개 끝"><span style="width:${Math.round(k/R.length*100)}%"></span></div>
  ${R.some(x=>x.l.some(y=>y.a))?`<p class="ds"><i>제휴</i> 표시 링크로 예약하면 여행계산소가 수수료를 받아요. 여러분이 내는 가격은 같아요.</p>`:''}
  <ul class="bd">${R.map(x=>`<li class="${x.done?'ok':''}"><span class="mk" aria-hidden="true"></span><div><b>${x.n}<span class="sr"> ${x.done?'끝':'아직'}</span></b><p>${E(x.d)}</p></div><button type="button" data-b="${x.k}" data-on="${x.done?1:''}" aria-label="${x.n} ${x.done?'되돌리기':'했어요'}">${x.done?'되돌리기':'했어요'}</button>${x.l.length?`<div class="lk">${x.l.map(LN).join('')}</div>`:''}</li>`).join('')}</ul>${left?'':'<p class="nt">준비가 다 끝났어요. 잘 다녀오세요!</p>'}`};
 const courseH=()=>{const d=dst(),n=nights(),L=d?d.p:[],same=n>0&&L.includes(n+1);return`<a class="crs" href="${d?`guide/${d.id}.html`:'index.html#guides'}"><span><b>${d?`${E(d.n)} 추천 코스`:'해외 코스 모음'}</b><small>${d?`${L.map(x=>`${x-1}박 ${x}일`).join(', ')}. ${same?'내 여행과 같은 날수가 있어요.':'날마다 갈 곳과 지도가 있어요.'}`:'도시 17곳의 날짜별 코스와 지도를 볼 수 있어요.'}</small></span><i>코스와 지도 보기</i></a>`};
@@ -249,9 +249,11 @@ const packH=()=>{const cp=Object.values(PT.coupang||{}).some(hs),[n,k]=pkN();ret
 function result(){const a=alerts().filter(x=>!/^여권/.test(x[0])),c=cty(),d=dst(),n=nights(),al=(S.alg||[]).length?(ALG[d?.c]||AEN):null,miss=[!S.to&&['목적지',1],(n===null||n<0)&&['날짜',1],!(S.f1&&S.f2)&&['비행기 시간',Q.length-1]].filter(Boolean);
  $('res').innerHTML=`<h2>${E(S.to?head():'내 여행')}${S.who?', '+W[S.who]:''}</h2>
  ${miss.length?`<div class="ex"><span>아직 빈 곳: ${miss.map(x=>x[0]).join(', ')}. 넣으면 더 정확해져요.</span><button type="button" data-s="${miss[0][1]}">넣으러 가기</button></div>`:''}
+ <p class="pz-lead">고른 조건으로 만든 준비표예요. 이렇게 쓰세요.</p>
+ <ol class="how"><li><button type="button" data-j="g1"><b>여행 준비 체크</b><span>끝낸 건 "했어요"를 누르고, 남은 건 링크로 바로 예약하세요. 짐도 여기서 챙겨요.</span></button></li><li><button type="button" data-j="g2"><b>일정 짜기</b><span>정리된 글을 복사해 AI에게 맡기거나, 추천 코스를 참고하세요.</span></button></li></ol>
  <div id="bd">${boardH()}</div>
  <div id="pkb">${packH()}</div>
- <h3>일정 짜기</h3><p class="pz-lead">고른 조건을 글로 정리해 뒀어요. AI에게 맡기거나, 미리 짜 둔 코스를 참고하세요.</p>
+ <h3 id="g2">2. 일정 짜기</h3><p class="pz-lead">고른 조건을 글로 정리해 뒀어요. AI에게 맡기거나, 미리 짜 둔 코스를 참고하세요.</p>
  <section class="tx" aria-labelledby="txh"><h3 id="txh"></h3><div class="ch" id="kd"><button type="button" data-kind="ai">AI에게 줄 글</button><button type="button" data-kind="all">일행에게 보낼 글</button></div><p id="kdh"></p>
  <textarea id="out" aria-label="정리된 글" spellcheck="false"></textarea><div class="tb"><button type="button" class="btn" id="copy">글 복사하기</button>${navigator.share?'<button type="button" class="btn-ghost" id="share">카톡 등으로 보내기</button>':''}</div><p id="cm" aria-live="polite"></p>
  <p id="go">복사한 뒤 열기: <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com/app" target="_blank" rel="noopener">제미나이</a>, <a href="https://claude.ai/new" target="_blank" rel="noopener">클로드</a></p></section>
@@ -262,13 +264,14 @@ function result(){const a=alerts().filter(x=>!/^여권/.test(x[0])),c=cty(),d=ds
  ${d?`<h3>더 보기</h3><ul class="bl">${d.cost?`<li><a href="${d.id}-cost.html">${E(d.n)} 여행 경비, 1인당 얼마 들까?</a></li>`:''}<li><a href="talk/${d.c}.html">${c.n} 여행 회화와 발음</a></li><li><a href="budget.html">내 여행 경비 계산하기</a></li></ul>`:''}
  <h3>급할 때</h3><ul class="bl">${(c?c.sos:[]).map(([b,t])=>`<li>${b}: <b>${t}</b></li>`).join('')}<li>영사안전콜센터 (24시간): <b>+82-2-3210-0404</b></li></ul>
  <div class="pz-go"><button type="button" class="btn-ghost" data-s="0">조건 고치기</button><button type="button" class="btn-ghost" id="wipe">모두 지우기</button></div>`;drawText()}
-const wipe=()=>{S={};ex=false;tick={};step=0;draw();top_()},top_=()=>{$('nav').scrollIntoView({block:'start',behavior:'instant'});const c=$('nav').querySelector('[aria-current]');if(c)$('nav').scrollLeft=c.offsetLeft-$('nav').clientWidth/2+c.offsetWidth/2};
+const wipe=()=>{S={};ex=false;tick={};step=last=0;draw();top_()},top_=()=>{$('sw').scrollIntoView({block:'start',behavior:'instant'});const c=$('nav').querySelector('[aria-current]');if(c)$('nav').scrollLeft=c.offsetLeft-$('nav').clientWidth/2+c.offsetWidth/2};
 $('pl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(b.id!=='wipe')sure=false;
  if(d.s!==undefined){step=+d.s;draw();top_()}
  else if(d.b){S.b={...S.b,[d.b]:!d.on};save();$('bd').innerHTML=boardH();drawText();$('bd').querySelector(`[data-b="${d.b}"]`)?.focus({preventScroll:true})}
  else if(d.k){if(S.b)delete S.b[d.k==='pass'?'pp':d.k==='net'?'nt':d.k];if(d.t==='one')S[d.k]=S[d.k]===d.v?null:d.v;else{const a=S[d.k]||[];S[d.k]=a.includes(d.v)?a.filter(x=>x!==d.v):[...a,d.v]}draw();$('form').querySelector(`[data-k="${d.k}"][data-v="${CSS.escape(d.v)}"]`)?.focus({preventScroll:true})}
  else if(d.n){const f=flat(Q.flatMap(q=>q[2])).find(x=>x.k===d.n),s=f.step||1;S[d.n]=Math.min(f.max,Math.max(f.min,(S[d.n]??f.d)+s*d.d));draw();$('form').querySelector(`[data-n="${d.n}"][data-d="${d.d}"]`)?.focus({preventScroll:true})}
+ else if(d.j)$(d.j).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
  else if(b.id==='pkx'){$('pkd').open=false;$('pkd').scrollIntoView({block:'center',behavior:'instant'});$('pkd').firstElementChild.focus({preventScroll:true})}
  else if(b.id==='clear')wipe();
  else if(b.id==='demo'){S=EX();ex=true;draw()}
