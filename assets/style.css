@@ -909,6 +909,26 @@ footer .logo{color:var(--gold-hi);font-family:var(--serif)}
 .stops .no:empty{display:none}
 @media(min-width:1000px){.k-plans .g-map{max-height:calc(100vh - 92px);overflow:auto;border-radius:22px}.k-plans .rm-box,.rm-gm{height:320px}}
 
+/* 맨 위 환율 버튼 */
+.links{-webkit-mask:none!important;mask:none!important}
+.fxbtn{order:3;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 11px;border-radius:14px;background:var(--night);color:#fff;text-decoration:none;white-space:nowrap;flex:none}
+.fxbtn svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--gold-hi);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.fxbtn span{display:grid;line-height:1.2}.fxbtn small{font-size:12px;color:#C9D3E6}.fxbtn b{font-size:15px;font-variant-numeric:tabular-nums}
+.nav .lang{order:4}
+@media(max-width:560px){.nav .wrap{gap:4px 8px}.logo{margin-right:auto}.fxbtn,.nav .lang{order:2}.nav .links{order:5;justify-content:space-between;padding-right:0;margin:0 -8px;flex-basis:calc(100% + 16px)}.links a{padding:10px 7px}.links:has(+.fxbtn) a{font-size:16px}.fxbtn+.lang summary span{display:none}.fxbtn+.lang summary{min-height:44px;width:44px;padding:0;justify-content:center}}
+@media(max-width:374px){.links a{padding-inline:5px;font-size:15px}}
+/* 숫자판 환율 계산기 */
+.fc{display:grid;gap:10px;max-width:440px;margin-inline:auto;width:100%}
+.fc-d{background:var(--night);color:#fff;border-radius:18px;padding:12px 16px}.fc-l{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;min-height:56px}.fc-l+.fc-l{border-top:1px solid var(--night-rule)}
+.fc select{appearance:none;-webkit-appearance:none;background:#22365E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E4CB96' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E") right 9px center/16px no-repeat;color:#fff;border:0;border-radius:10px;min-height:44px;padding:0 32px 0 12px;font:inherit;font-size:16px;font-weight:700;max-width:140px}.fc select option{color:#0F1D3A;background:#fff}
+.fc output{text-align:right;font:600 34px/1.15 var(--sign);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.fc .fc-r{color:var(--gold-hi);font-size:42px}.fc output.s{font-size:26px}.fc-u{margin:6px 0 0;font-size:14px;color:#C9D3E6;text-align:right}
+.fc-c{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.fc-c::-webkit-scrollbar{display:none}.fc-c button{flex:1 0 auto;min-height:44px;padding:0 13px;border-radius:11px;border:1.5px solid var(--rule-2);background:var(--paper);color:var(--ink);font-weight:600;font-size:15px}.fc-c button[aria-pressed=true]{background:var(--gold-soft);border-color:var(--gold);color:var(--gold-ink);font-weight:700}
+.fc-k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.fc-k button{min-height:58px;border:0;border-radius:14px;background:var(--tint);color:var(--ink);font:600 25px/1 var(--sign);padding:0;touch-action:manipulation;user-select:none;-webkit-user-select:none}.fc-k button.o{background:var(--gold-soft);color:var(--gold-ink);font:700 17px/1.1 var(--sans)}.fc-k button:active{transform:scale(.96)}
+.fc-t{display:block;text-align:center;font-weight:700;min-height:44px;line-height:44px}.fc-t[hidden]{display:none}.fc .rate-c{margin:0;text-align:center;font-size:13px;color:var(--mute)}
+.fxd{border:0;padding:0;width:100%;max-width:460px;border-radius:24px;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px -20px rgba(9,20,48,.6)}.fxd::backdrop{background:rgba(9,20,48,.55)}.fxd-h{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 4px 20px}.fxd-h h2{margin:0;font-size:20px}.fxd-h button{width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:var(--tint);color:var(--ink);font-size:20px}.fxd .fc{padding:6px 16px calc(16px + env(safe-area-inset-bottom))}
+@media(max-width:560px){.fxd{max-width:none;margin:auto 0 0;border-radius:24px 24px 0 0;max-height:94dvh}}
+/* 일본 면세 안내 */
+.jtax{display:flex;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--gold);border-radius:14px;padding:14px 16px;margin:0 0 20px;color:var(--ink);text-decoration:none}.jtax svg{width:30px;height:30px;flex:none;fill:none;stroke:var(--gold-ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.jtax b{display:block;font-size:17px}.jtax small{display:block;color:var(--mute);font-size:14px;line-height:1.5}
+
 /* build.py 가 만든 노선도 규칙 */
 .routes:has(.dep:focus-visible) .rm-route{opacity:.3}
 .routes:has(.dep[data-code="SHI"]:focus-visible) .rm-to-SHI,

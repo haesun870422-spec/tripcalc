@@ -334,7 +334,61 @@ TC.appIcons = () => {
     document.head.appendChild(s); setTimeout(() => window[cb] && done(), 8000);
   });
 };
+/* ───── 숫자판 환율 계산기: 맨 위 '환율' 버튼을 누르면 어디서나 바로 떠요 ───── */
+TC.fxCalc = (root, base, opt = {}) => {
+  const Q = ['JPY', 'USD', 'VND', 'THB', 'TWD', 'CNY', 'EUR'], KEYS = ['7','8','9','⌫','4','5','6','C','1','2','3','⇄','0','00','000','.'];
+  const LBL = {'⌫': '지우기', 'C': '전체 지우기', '⇄': '통화 바꾸기'};
+  const sv = TC.store.get('tc_conv', {from: 'JPY', to: 'KRW', amt: '10000'}), st = {...sv, ...opt.start, fee: 0};
+  if (!TC.NAME[st.from]) st.from = 'JPY'; if (!TC.NAME[st.to] || st.to === st.from) st.to = st.from === 'KRW' ? 'JPY' : 'KRW';
+  let a = String(TC.num(st.amt) || 0), fresh = true, R = null;
+  const opts = v => Object.keys(TC.NAME).map(c => `<option value="${c}"${c === v ? ' selected' : ''}>${TC.NAME[c]}</option>`).join('');
+  root.classList.add('fc');
+  root.innerHTML = `<div class="fc-d"><div class="fc-l"><select class="fc-f" aria-label="바꿀 돈">${opts(st.from)}</select><output class="fc-a"></output></div><div class="fc-l"><select class="fc-to" aria-label="받을 돈">${opts(st.to)}</select><output class="fc-r" aria-live="polite">…</output></div><p class="fc-u"></p></div>`
+    + `<div class="fc-c" role="group" aria-label="자주 쓰는 돈">${Q.map(c => `<button type="button" data-q="${c}">${TC.NAME[c]}</button>`).join('')}</div>`
+    + (opt.fee ? '<div class="fc-c" role="group" aria-label="수수료"><button type="button" data-fee="0">기준 환율</button><button type="button" data-fee="1.5">카드 +1.5%</button><button type="button" data-fee="3">현금 +3%</button></div>' : '')
+    + `<div class="fc-k">${KEYS.map(k => `<button type="button" data-k="${k}"${LBL[k] ? ` class="o" aria-label="${LBL[k]}"` : ''}>${k === 'C' ? '전체<br>지움' : k}</button>`).join('')}</div>`
+    + `<a class="fc-t" href="${base}japan-tax-refund.html">일본 면세로 얼마 돌려받는지 보기</a><p class="rate-c"></p>`;
+  const $ = s => root.querySelector(s), F = $('.fc-f'), T = $('.fc-to');
+  const draw = () => {
+    $('.fc-a').textContent = TC.groupStr(a) || '0'; F.value = st.from; T.value = st.to;
+    root.querySelectorAll('[data-q]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.q === (st.from === 'KRW' ? st.to : st.from))));
+    root.querySelectorAll('[data-fee]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.fee === st.fee)));
+    $('.fc-t').hidden = st.from !== 'JPY' && st.to !== 'JPY';
+    if (!R) return;
+    const k = R.rates[st.from] / R.rates[st.to], adj = st.to === 'KRW' ? 1 + st.fee / 100 : st.from === 'KRW' ? 1 / (1 + st.fee / 100) : 1, o = $('.fc-r');
+    const v = TC.num(a) * k * adj, d = ['KRW', 'JPY', 'VND', 'IDR'].includes(st.to) ? 0 : 2;
+    o.textContent = v.toLocaleString('ko-KR', {maximumFractionDigits: d}); o.classList.toggle('s', o.textContent.length > 11); $('.fc-a').classList.toggle('s', $('.fc-a').textContent.length > 13);
+    const c = st.from === 'KRW' ? st.to : st.from, n = {JPY: 100, VND: 10000, IDR: 10000}[c] || 1;
+    $('.fc-u').textContent = `${n.toLocaleString('ko-KR')}${TC.NAME[c]} = ${(R.rates[c] * n).toLocaleString('ko-KR', {maximumFractionDigits: 1})}원${st.fee && adj !== 1 ? `, 수수료 ${st.fee}% 넣음` : ''}`;
+    TC.store.set('tc_conv', {from: st.from, to: st.to, amt: a});
+  };
+  const key = k => {
+    if (k === '⇄') { [st.from, st.to] = [st.to, st.from]; return draw(); }
+    if (k === 'C') { a = '0'; fresh = false; }
+    else if (k === '⌫') { a = a.slice(0, -1) || '0'; fresh = false; }
+    else { if (fresh) { a = '0'; fresh = false; }
+      if (k === '.') { if (!a.includes('.')) a += '.'; } else { const n = (a === '0' ? '' : a) + k; if (n.replace('.', '').length <= 12) a = n.replace(/^0+(?=\d)/, '') || '0'; } }
+    draw(); };
+  root.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const D = b.dataset;
+    if (D.k) key(D.k); else if (D.q) { if (st.from === 'KRW') st.to = D.q; else { st.from = D.q; if (st.to === D.q) st.to = 'KRW'; } draw(); } else if (D.fee) { st.fee = +D.fee; draw(); } });
+  F.addEventListener('change', () => { if (F.value === st.to) st.to = st.from; st.from = F.value; draw(); });
+  T.addEventListener('change', () => { if (T.value === st.from) st.from = st.to; st.to = T.value; draw(); });
+  (opt.keys || root).addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || e.target.tagName === 'SELECT') return;
+    if (/^[\d.]$/.test(e.key)) { key(e.key); e.preventDefault(); } else if (e.key === 'Backspace') { key('⌫'); e.preventDefault(); } });
+  draw(); TC.rates().then(r => { R = r; draw(); $('.rate-c').innerHTML = TC.creditHTML(r); });
+};
+TC.fxBtn = () => { const b = document.querySelector('.fxbtn'); if (!b) return;
+  TC.rates().then(r => { b.querySelector('b').textContent = Math.round(r.rates.JPY * 100).toLocaleString('ko-KR') + '원'; });
+  if (b.hasAttribute('aria-current') || !window.HTMLDialogElement) return;
+  let d; b.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault();
+    if (!d) { d = document.createElement('dialog'); d.className = 'fxd'; d.setAttribute('aria-labelledby', 'fxd-t');
+      d.innerHTML = '<div class="fxd-h"><h2 id="fxd-t">환율 계산기</h2><button type="button" aria-label="닫기">✕</button></div><div></div>'; document.body.append(d);
+      TC.fxCalc(d.lastElementChild, b.getAttribute('href').replace(/exchange\.html$/, ''), {keys: d});
+      d.querySelector('.fxd-h button').addEventListener('click', () => d.close()); d.addEventListener('click', ev => { if (ev.target === d) d.close(); }); }
+    d.showModal(); });
+};
 const boot3 = () => {
+  TC.fxBtn();
   document.querySelectorAll('.wx[data-c]').forEach(TC.weather);
   document.querySelectorAll('.fx[data-cur]').forEach(TC.fxLine);
   TC.appIcons();
