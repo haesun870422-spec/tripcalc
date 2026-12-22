@@ -24,6 +24,6 @@ window.SITE = {
   partners: {
     skyscanner: "", tripcomFlight: "", tripcomHotel: "", agoda: "", kkday: "", maaltalk: "",
     // 쿠팡 파트너스: 물건별 링크 (https://link.coupang.com/... )
-    coupang: { "보조배터리": "https://link.coupang.com/a/jGQ4RTIGiW", "여행용 어댑터": "https://link.coupang.com/a/jGQ8N2axrg", "멀티 충전기": "https://link.coupang.com/a/jGRenB3cLQ", "세면도구": "https://link.coupang.com/a/jGRgIygiCi", "소분 용기": "", "일회용품": "", "자외선 차단제": "", "목베개": "", "압축팩": "", "손저울": "", "보조 가방": "", "우산": "", "방수팩": "", "자물쇠": "", "슬리퍼": "", "안대와 귀마개": "", "동전 지갑": "", "모기 기피제": "", "샤워기 필터": "", "핫팩": "", "휴대용 선풍기": "", "삼각대": "", "압박 양말": "", "여행용 세제": "", "미끄럼 방지 덧신": "", "접이식 의자": "", "캐리어": "https://link.coupang.com/a/jGQA3WUwwK" }
+    coupang: { "보조배터리": "https://link.coupang.com/a/jGQ4RTIGiW", "여행용 어댑터": "https://link.coupang.com/a/jGQ8N2axrg", "멀티 충전기": "https://link.coupang.com/a/jGRenB3cLQ", "세면도구": "https://link.coupang.com/a/jGRgIygiCi", "소분 용기": "", "일회용품": "", "자외선 차단제": "", "목베개": "", "압축팩": "https://link.coupang.com/a/jGRiYn0Heu", "손저울": "", "보조 가방": "", "우산": "", "방수팩": "", "자물쇠": "", "슬리퍼": "", "안대와 귀마개": "", "동전 지갑": "", "모기 기피제": "", "샤워기 필터": "", "핫팩": "", "휴대용 선풍기": "", "삼각대": "", "압박 양말": "", "여행용 세제": "", "미끄럼 방지 덧신": "", "접이식 의자": "", "캐리어": "https://link.coupang.com/a/jGQA3WUwwK" }
   }
 };
