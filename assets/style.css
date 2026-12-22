@@ -901,11 +901,13 @@ footer .logo{color:var(--gold-hi);font-family:var(--serif)}
 
 /* 한국 코스 지도와 구간별 구글 지도 경로 */
 .rm-legs h3{font-size:16px;margin:16px 6px 4px}.rm-legs ol{list-style:none;margin:0;padding:0 6px}.rm-legs li{margin:0;border-bottom:1px solid var(--rule)}
-.rm-legs a{display:grid;grid-template-columns:auto minmax(0,1fr) 20px;gap:2px 12px;align-items:center;min-height:52px;padding:9px 0;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.35}
+.rm-legs li{display:grid;grid-template-columns:minmax(0,1fr) 48px;align-items:stretch}.rm-legs .lg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;min-height:52px;padding:9px 8px;margin:0 0 0 -8px;border:0;border-radius:12px;background:none;color:var(--ink);text-align:left;font-weight:400;font-size:15px;line-height:1.35}.rm-legs .lg[aria-pressed=true]{background:var(--gold-soft);font-weight:700}.rm-legs .lg small{font-weight:400}.rm-legs li>a{display:grid;place-items:center;min-height:48px}
+.rm-gm{display:block;width:100%;height:clamp(340px,88vw,420px);border:0;border-radius:16px;background:#E8EDF3}.rm-gm[hidden],.rm-box[hidden]{display:none}
+.rm-view{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 10px;border-radius:12px;background:var(--tint)}.rm-view[hidden]{display:none}.rm-view button{min-height:44px;border:0;border-radius:9px;background:none;color:var(--ink-2);font-size:15px;font-weight:700;padding:0 8px}.rm-view button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(9,20,48,.18)}
 .rm-legs .nn{display:flex;align-items:center;gap:4px;color:var(--mute)}.rm-legs .nn i{font:700 13px/24px var(--sign);width:24px;height:24px;border-radius:50%;background:var(--night);color:#fff;text-align:center}
 .rm-legs small{display:block;color:var(--mute);font-size:14px}.rm-legs svg{width:20px;height:20px;fill:#D93025}.rm-legs p{font-size:14px;color:var(--mute);margin:10px 6px 4px}.rm-legs[hidden]{display:none}
 .stops .no:empty{display:none}
-@media(min-width:1000px){.k-plans .g-map{max-height:calc(100vh - 92px);overflow:auto;border-radius:22px}.k-plans .rm-box{height:300px}}
+@media(min-width:1000px){.k-plans .g-map{max-height:calc(100vh - 92px);overflow:auto;border-radius:22px}.k-plans .rm-box,.rm-gm{height:320px}}
 
 /* build.py 가 만든 노선도 규칙 */
 .routes:has(.dep:focus-visible) .rm-route{opacity:.3}

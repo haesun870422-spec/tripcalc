@@ -180,10 +180,24 @@ TC.rmap = root => {
     data.days.forEach(d => { let n = 0; d.on = d.all.filter(p => !p.s || p.s === s).map(p => p.ll ? {...p, n: ++n} : p); d.pts = d.on.filter(p => p.ll);
       d.pts.forEach(p => { const e = document.querySelector('#' + p.id + ' .no'); if (e) e.textContent = p.n; }); }); };
   const esc = x => x.replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
-  const drawLegs = () => { if (!L) return; const o = cur ? data.days[cur - 1].on : [];
-    const h = o.slice(1).map((b, i) => { const a = o[i], nn = p => p.n ? `<i>${p.n}</i>` : '✈'; if (a.q === b.q) return '';
-      return `<li><a href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(a.q)}&destination=${encodeURIComponent(b.q)}&travelmode=transit" target="_blank" rel="noopener"><span class="nn">${nn(a)}→${nn(b)}</span><span>${esc(a.name)} → ${esc(b.name)}${b.mv ? `<small>${esc(b.mv)}</small>` : ''}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a7 7 0 0 0-7 7c0 5.2 7 12 7 12s7-6.8 7-12a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg></a></li>`; }).join('');
-    legs.hidden = !h; legs.querySelector('ol').innerHTML = h; };
+  /* 구글 지도 화면(gv)이 기본이고, 번호 지도로 바꿔 볼 수 있어요. 구글 지도는 구간을 고를 때마다 그 경로를 보여 줘요 */
+  const gm = root.querySelector('.rm-gm'), vw = root.querySelector('.rm-view'); let gv = true, leg = 0, ls = [];
+  const url = l => `https://maps.google.com/maps?saddr=${encodeURIComponent(l[0].q)}&daddr=${encodeURIComponent(l[1].q)}&dirflg=r&hl=${L.hl}&output=embed`;
+  const show = () => { if (!L) return; const g = gv && cur > 0 && ls.length > 0;
+    gm.hidden = !g; box.hidden = g; vw.hidden = !cur || !ls.length;
+    vw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.v === 'g') === g)));
+    legs.querySelectorAll('.lg').forEach((b, i) => b.setAttribute('aria-pressed', String(g && i === leg)));
+    if (g) { const u = url(ls[leg]); if (gm.dataset.u !== u) { gm.dataset.u = u; const w = gm.contentWindow; try { w.location.replace(u); } catch (_) { gm.src = u; } } } else render(); };
+  const drawLegs = () => { if (!L) return; const o = cur ? data.days[cur - 1].on : []; leg = 0;
+    ls = o.slice(1).map((b, i) => [o[i], b]).filter(([a, b]) => a.q !== b.q);
+    const nn = p => p.n ? `<i>${p.n}</i>` : '✈';
+    legs.querySelector('ol').innerHTML = ls.map(([a, b]) => `<li><button type="button" class="lg"><span class="nn">${nn(a)}→${nn(b)}</span><span>${esc(a.name)} → ${esc(b.name)}${b.mv ? `<small>${esc(b.mv)}</small>` : ''}</span></button><a href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(a.q)}&destination=${encodeURIComponent(b.q)}&travelmode=transit" target="_blank" rel="noopener" aria-label="${esc(L.open)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a7 7 0 0 0-7 7c0 5.2 7 12 7 12s7-6.8 7-12a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg></a></li>`).join('');
+    legs.hidden = !ls.length; show(); };
+  if (L) {
+    vw.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { gv = b.dataset.v === 'g'; show(); } });
+    legs.addEventListener('click', e => { const b = e.target.closest('.lg'); if (!b) return; leg = [...legs.querySelectorAll('.lg')].indexOf(b); gv = true; show();
+      if (innerWidth < 1000) root.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); });
+  }
   const render = () => {
     const W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
     const groups = (cur ? [[cur, data.days[cur - 1]]] : data.days.map((d, i) => [i + 1, d])).filter(([, d]) => d && d.pts.length);
