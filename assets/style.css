@@ -460,7 +460,7 @@ html:lang(en) h1,html:lang(id) h1,html:lang(ms) h1,html:lang(fil) h1,html:lang(v
 /* 상단 메뉴: 반투명 흰 띠, 지금 있는 곳엔 금색 줄 */
 .nav{background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid rgba(15,29,58,.07)}
 .logo{font-family:var(--serif);font-weight:700;letter-spacing:-.03em;gap:9px}
-.logo .mark{width:28px;height:28px;flex:none}
+.logo .mark{width:32px;height:32px;flex:none}
 .links{order:2}
 .links a[aria-current=page]::after{background:var(--gold);height:2px;left:12px;right:12px}
 .links a[aria-current=page]{color:var(--ink)}
