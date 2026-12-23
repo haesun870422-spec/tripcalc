@@ -110,7 +110,7 @@ function boot(){
     const items = box.dataset.aff.split(',').map(k => S.affiliate?.[k.trim()]).filter(a => a && /^https:\/\//.test(a.url));
     if (!items.length) { box.hidden = true; return; }
     box.innerHTML = items.map(a => `<a href="${TC.esc(a.url)}" rel="sponsored noopener" target="_blank">${TC.esc(a.label)}</a>`).join('') +
-      '<small>이 링크로 예약하면 운영자가 제휴 수수료를 받을 수 있어요. 여러분이 내는 가격은 같아요.</small>';
+      '<small>이 링크로 예약하면 운영자가 제휴 수수료를 받아요. 여러분이 내는 가격은 같아요.</small>';
   });
   /* 애드센스 코드는 build.py 가 모든 페이지 머리에 직접 넣어요 */
   /* 환율 출처 */
