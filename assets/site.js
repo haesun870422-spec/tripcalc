@@ -412,6 +412,7 @@ const SR_CITY = [
   ['홍콩', 'hongkong', 0, '홍콩', '피크트램'], ['상하이', 'shanghai', 0, '중국', '상해 와이탄 디즈니'], ['칭다오', 'qingdao', 0, '중국', '청도 맥주'],
   ['세부', 'cebu', 0, '필리핀', '호핑 막탄'], ['보홀', 'bohol', 0, '필리핀', '팡라오 초콜릿힐'], ['쿠알라룸푸르', 'kualalumpur', 0, '말레이시아', '코타 말라카'], ['발리', 'bali', 0, '인도네시아', '우붓']];
 const SR_TALK = {일본: ['japan', '일본어'], 중국: ['china', '중국어'], 대만: ['taiwan', '중국어'], 홍콩: ['hongkong', '광둥어'], 태국: ['thailand', '태국어'], 베트남: ['vietnam', '베트남어'], 말레이시아: ['malaysia', '말레이어'], 싱가포르: ['singapore', '영어'], 필리핀: ['philippines', '영어'], 인도네시아: ['indonesia', '인도네시아어']};
+TC.CITY = SR_CITY; TC.TALK = SR_TALK;
 const SR = () => {
   const o = [], add = (t, d, u, k) => o.push({t, d, u, k: (t + ' ' + k).toLowerCase().replace(/\s+/g, '')});
   const of = c => SR_CITY.filter(x => x[3] === c).map(x => x[0] + x[4]).join(' ');
@@ -500,6 +501,35 @@ TC.share = () => {
   });
 };
 
+/* ───── 전체 메뉴: 여행 순서대로 묶어서 ───── */
+const MENU = [['가기 전', [['budget', '경비 계산기'], ['./#guides', '도시별 코스'], ['family', '가족 여행 경비'], ['plan', '준비물과 일정 짜기'], ['flight', '비행기 타는 순서']]],
+  ['여행 중', [['exchange', '환전계산기'], ['talk/japan', '여행 회화'], ['apps', '나라별 필수 앱'], ['japan-tax-refund', '일본 면세 환급']]],
+  ['다녀와서', [['settle', 'N빵 정산']]], ['그 밖에', [['korea', '한국 여행 코스'], ['culture', '한국 문화와 예절'], ['luck', '오늘의 여행운'], ['contact', '문의하기']]]];
+TC.menu = () => {
+  const b = document.querySelector('.mnbtn'); if (!b || !window.HTMLDialogElement) return; let d;
+  b.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault();
+    if (!d) { d = document.createElement('dialog'); d.className = 'fxd mnd'; d.setAttribute('aria-labelledby', 'mn-t');
+      const langs = [...document.querySelectorAll('.lang li a')].map(a => `<a href="${TC.esc(a.href)}" lang="${a.lang}">${TC.esc(a.textContent)}</a>`).join('');
+      d.innerHTML = `<div class="fxd-h"><h2 id="mn-t">전체 메뉴</h2><button type="button" aria-label="닫기">✕</button></div><div class="mn-b">${MENU.map(([h, l]) => `<h3>${h}</h3><div>${l.map(([u, n]) => `<a href="${new URL(u, BASE).href}">${n}</a>`).join('')}</div>`).join('')}<h3>Language</h3><div class="mn-l">${langs}</div></div>`;
+      document.body.append(d); d.addEventListener('click', ev => { if (ev.target === d || ev.target.closest('.fxd-h button,a')) d.close(); }); }
+    d.showModal(); d.scrollTop = 0; });
+};
+
+/* ───── 다음 순서: 경비 → 코스 → 준비물 → 비행기 ───── */
+TC.next = () => {
+  if (TC.lang !== 'ko') return;
+  const p = location.pathname.replace(/\.html$/, ''), m = p.match(/\/([a-z]+)-cost$/) || p.match(/\/guide\/([a-z]+)$/), x = m && SR_CITY.find(c => c[1] === m[1]), foot = document.querySelector('footer');
+  if (!foot) return;
+  const st = TC.store.get('tc_trip', {}); let n;
+  if (x) { TC.store.set('tc_trip', {...st, c: x[1], s: st.c === x[1] ? st.s || 0 : 0});
+    n = /-cost$/.test(p) && x[2] === 1 ? [`${x[0]}에서 어디를 갈까?`, '날짜별 일정과 지도', 'guide/' + x[1]] : [`${x[0]} 갈 때 뭘 챙길까?`, '짐과 예약할 것을 하나씩 체크해요', `plan?to=${x[1]}&go=pack`]; }
+  else if (/\/flight$/.test(p)) { const c = SR_CITY.find(c => c[1] === st.c), k = c && SR_TALK[c[3]]; n = k ? [`${c[3]}에서 뭐라고 말하지?`, `${k[1]} 발음 듣기`, 'talk/' + k[0]] : ['이거 몇 원이지?', '환전계산기로 바로 계산해요', 'exchange']; }
+  if (!n) return;
+  const d = document.createElement('div'); d.className = 'wrap nx';
+  d.innerHTML = `<a href="${BASE}${n[2]}"><span><small>다음 순서</small><b>${TC.esc(n[0])}</b><small>${TC.esc(n[1])}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></a><p><a href="${BASE}">${x || st.c ? '내 여행 순서로 돌아가기' : '처음부터 순서대로 보기'}</a></p>`;
+  foot.before(d);
+};
+
 /* ───── 통화 페이지(엔화, 동, 바트, 대만 달러): 표의 원화를 오늘 환율로 ───── */
 TC.curPage = () => {
   const root = document.querySelector('[data-curpage]'); if (!root) return;
@@ -513,7 +543,7 @@ TC.curPage = () => {
   });
 };
 const boot3 = () => {
-  TC.fxBtn(); TC.search(); TC.share(); TC.curPage();
+  TC.fxBtn(); TC.search(); TC.menu(); TC.share(); TC.next(); TC.curPage();
   document.querySelectorAll('.wx[data-c]').forEach(TC.weather);
   document.querySelectorAll('.fx[data-cur]').forEach(TC.fxLine);
   TC.appIcons();
