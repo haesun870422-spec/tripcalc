@@ -153,7 +153,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const okDays = d => Array.isArray(d) && d.length > 0 && d.length <= 7 && d.every(Array.isArray) ? d.map(x => x.map(String).filter(by)) : null;
   const n0 = Math.max(1, Math.min(5, base[0] ? base[0].D.filter(d => d.pts.length).length : 3));
   let M = {n: n0, sel: [], days: null, ...TC.store.get(KEY, {})}, view = 'pick', f = '', shared = false; M.sel = M.sel.filter(by); M.days = okDays(M.days);
-  const save = () => { if (!shared) TC.store.set(KEY, M); };
+  const save = () => { if (shared) return; M.nm = Object.fromEntries([...new Set([...M.sel, ...(M.days || []).flat()])].map(q => [q, [by(q).name, by(q).d]])); TC.store.set(KEY, M); };
+  if (M.days && !M.nm) save();
 
   const seg = document.createElement('div'); seg.className = 'seg cm-seg'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', '코스 보는 방법');
   seg.innerHTML = '<button type="button" data-m="0">추천 코스</button><button type="button" data-m="1">내가 고르기</button>';
@@ -173,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const mapV = () => `<div class="rmap" data-day="0"><div class="rm-chips" role="group" aria-label="날짜 고르기"><button type="button" data-d="0">전체</button>${M.days.map((_, i) => `<button type="button" data-d="${i + 1}">${i + 1}일차</button>`).join('')}</div><div class="rm-box" role="img" aria-label="내 코스 지도"><div class="rm-tiles"></div><svg class="rm-svg" aria-hidden="true"></svg><div class="rm-marks"></div><a class="rm-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div><script type="application/json" class="rm-data">${JSON.stringify({days: M.days.map((d, i) => ({label: i + 1 + '일차', pts: d.map((q, j) => { const p = by(q); return {n: j + 1, name: p.name, ll: p.ll, k: p.k, q: p.q, id: `my-${i + 1}-${j + 1}`}; })}))}).replace(/</g, '\\u003c')}</script></div>`;
   const planV = () => `${shared ? '<p class="cm-n"><b>친구가 보낸 코스예요.</b> 고치면 내 코스로 저장돼요.</p>' : ''}<h2>${shared ? '친구가 짠' : '내'} ${E(C[0])} 코스</h2><p class="note">↑ ↓ 를 누르면 순서와 날짜가 바뀌고, ✕ 를 누르면 빠져요.</p>${mapV()}
 ${M.days.map(dayV).join('')}
-<div class="cm-a"><button type="button" class="btn" data-back>장소 더 고르기</button><button type="button" class="btn-ghost" data-send>친구에게 보내기</button><button type="button" class="btn-ghost" data-re>가까운 순으로 다시 짜기</button></div><p class="note" role="status" id="cm-s"></p><p class="note">지도 위치는 어림값이에요. 문 여는 시간은 떠나기 전에 구글 지도에서 확인하세요.</p>`;
+<div class="cm-a">${shared ? '' : '<a class="btn" href="../trip">내 계획표에서 보기</a>'}<button type="button" class="btn-ghost" data-back>장소 더 고르기</button><button type="button" class="btn-ghost" data-send>친구에게 보내기</button><button type="button" class="btn-ghost" data-re>가까운 순으로 다시 짜기</button></div><p class="note" role="status" id="cm-s"></p><p class="note">지도 위치는 어림값이에요. 문 여는 시간은 떠나기 전에 구글 지도에서 확인하세요.</p>`;
   const draw = day => { box.innerHTML = view === 'plan' && M.days ? planV() : pickV(); const r = box.querySelector('.rmap'); if (r) { TC.rmap(r); r.querySelector(`[data-d="${day || 0}"]`).click(); } };
   /* 친구 코스를 고치기 시작하면 내 코스가 돼요. 이미 짠 게 있으면 먼저 물어봐요 */
   const had = () => { const o = TC.store.get(KEY, {}); return okDays(o.days) && o.days.flat().length > 0; };

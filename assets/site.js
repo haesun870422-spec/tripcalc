@@ -482,6 +482,7 @@ const SR = () => {
   add('대만 달러 계산기', '금액표, 암산법, 환전 팁', 'twd', of('대만') + ' 대만 twd 환전 환율');
   add('오늘의 환율', '14개 나라 돈과 6개월 그래프', 'exchange', '환율 환전계산기 달러 유로 위안 페소 링깃 루피아 파운드 환전 미국 유럽');
   add('경비 직접 계산', '넣으면 총액과 1인당 예산', 'budget', '예산 비용 도시별 비교');
+  add('내 여행 계획표', '일정, 경비, 준비물을 표 하나로. 엑셀 저장', 'trip', '엑셀 표 일정표 계획 엑셀로 내보내기 xlsx 스케줄');
   add('N빵 정산', '누가 누구에게 얼마 보낼지', 'settle', '엔빵 더치페이 나누기 송금 친구 계산');
   add('일본 면세 환급', '얼마 돌려받는지', 'japan-tax-refund', of('일본') + ' 택스리펀드 돈키호테 쇼핑 세금 소비세');
   add('도시별 경비 비교', '몇 명이든 11개 도시를 싼 순서로', 'family', '가족 여행 혼자 둘이 부모님 아이 아기 효도 4인 설 연휴');
@@ -556,7 +557,7 @@ TC.share = () => {
 };
 
 /* ───── 전체 메뉴: 위쪽 5칸과 같은 이름, 같은 순서 ───── */
-const MENU = [['경비', [['family', '도시별 비교'], ['budget', '직접 계산']]], ['코스', [['courses', '도시별 코스']]],
+const MENU = [['내 여행', [['trip', '내 여행 계획표 (엑셀)']]], ['경비', [['family', '도시별 비교'], ['budget', '직접 계산']]], ['코스', [['courses', '도시별 코스']]],
   ['준비물', [['plan', '여행 준비물'], ['flight', '비행기 타는 순서'], ['talk/japan', '여행 회화'], ['apps', '나라별 필수 앱']]],
   ['환율', [['exchange', '오늘의 환율'], ['japan-tax-refund', '일본 면세 환급']]], ['N빵 정산', [['settle', '같이 쓴 돈 나누기']]],
   ['외국인 친구와', [['korea', '한국 여행 코스'], ['culture', '한국 문화와 예절'], ['apps#korea', '한국에서 쓰는 앱']]], ['그 밖에', [['luck', '오늘의 여행운'], ['contact', '문의하기']]]];
@@ -568,6 +569,26 @@ TC.menu = () => {
       document.body.append(d); d.addEventListener('click', ev => { if (ev.target === d || ev.target.closest('.fxd-h button,a')) d.close(); }); }
     TC.show(d); });
 };
+
+/* ───── 지금 짜는 여행: 첫 화면, 준비물, 계획표가 같은 도시·날짜·인원을 써요 ───── */
+/* RED = 밤 비행기로 하루가 더 붙는 도시(3박 5일), COST = 도시별 보통 경비(원): 항공, 1박 방값, 식비/일, 교통/일, 관광, 쇼핑, eSIM·보험, 예비비 */
+TC.RED = {danang: 1, nhatrang: 1, cebu: 1, bohol: 1, phuket: 1, bali: 1};
+TC.COST = {"tokyo":[350000,149220,49740,16580,49740,165800,20000,50000],"osaka":[300000,124350,41450,12435,99480,165800,20000,50000],"fukuoka":[300000,124350,41450,8290,16580,165800,20000,50000],"sapporo":[550000,149220,49740,16580,49740,165800,20000,50000],"danang":[350000,76800,25600,12800,81920,51200,20000,50000],"nhatrang":[350000,76800,25600,10240,76800,51200,20000,50000],"bangkok":[450000,97500,31200,11700,78000,117000,20000,50000],"taipei":[350000,120900,48360,12090,80600,120900,20000,50000],"miyakojima":[450000,174090,49740,41450,107770,82900,20000,50000],"okinawa":[400000,132640,45595,37305,37305,165800,20000,50000],"singapore":[600000,205600,61680,15420,143920,102800,20000,50000]};
+TC.WHO = [[1, '1명'], [2, '2명'], [3, '3명'], [4, '4명'], [5, '5명'], [6, '6명'], [7, '7명'], [8, '8명'], ['kid', '어른 2명, 아이 1명']];
+TC.iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+TC.addDay = (s, n) => { const [y, m, d] = s.split('-').map(Number); return TC.iso(new Date(y, m - 1, d + n)); };
+TC.costOf = (c, n, p) => { const u = TC.COST[c], kid = p === 'kid', A = kid ? 2 : +p, K = kid ? 1 : 0, P = A + K, d = +n + 1, rooms = Math.ceil(P / 2), v = u || [0, 0, 0, 0, 0, 0, 0, 0];
+  return [['항공권', '왕복', v[0] * P], ['숙소', `${n}박, 방 ${rooms}개`, v[1] * n * rooms], ['식비', `${d}일`, v[2] * d * (A + .7 * K)], ['교통', `${d}일`, v[3] * d * P], ['관광·입장료', '', v[4] * (A + .5 * K)], ['쇼핑', '', v[5] * A], ['eSIM·보험', '', v[6] * P], ['예비비', '', v[7] * P]]; };
+const pwho = S => S.who === 'solo' ? 1 : S.who === 'kid' && (S.n ?? 3) === 3 ? 'kid' : Math.min(8, S.n || 2);
+TC.trip = () => { const t = {c: '', n: 3, p: 2, ...TC.store.get('tc_trip', {})}, P = TC.store.get('tc_plan', null), S = P && !P.ex && P.S && P.S.to === t.c ? P.S : null, red = TC.RED[t.c] || 0; let d1 = t.d || '', n = +t.n;
+  if (S) { if (S.d1) d1 = S.d1; if (S.d1 && S.d2) { const k = Math.round((new Date(S.d2) - new Date(S.d1)) / 864e5) - red; if (k > 0) n = k; } }
+  return {c: t.c, n, red, days: n + 1 + red, p: S && S.who ? pwho(S) : t.p === 'kid' ? 'kid' : +t.p, d1, d2: d1 ? TC.addDay(d1, n + red) : '', plan: S ? P : null}; };
+/* 고친 값은 준비물 화면에도 같이 넣어요 (같은 도시를 짜고 있을 때만) */
+TC.setTrip = x => { const o = TC.store.get('tc_trip', {}), now = {...TC.trip(), ...x}, red = TC.RED[now.c] || 0; TC.store.set('tc_trip', {...o, c: now.c, n: now.n, p: now.p, d: now.d1});
+  const P = TC.store.get('tc_plan', null); if (!P || P.ex || !P.S || P.S.to !== now.c) return; const S = P.S;
+  if (now.d1) { S.d1 = now.d1; S.d2 = TC.addDay(now.d1, now.n + red); } else { delete S.d1; delete S.d2; } S.len = `${now.n}박 ${now.n + 1 + red}일`;
+  if ('p' in x) { if (x.p === 'kid') { S.who = 'kid'; S.n = 3; } else if (+x.p === 1) S.who = 'solo'; else { S.n = +x.p; if (S.who === 'solo' || S.who === 'kid') delete S.who; } }
+  TC.store.set('tc_plan', P); };
 
 /* ───── 다음 순서: 경비 → 코스 → 준비물 → 비행기 ───── */
 TC.next = () => {

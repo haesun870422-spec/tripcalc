@@ -28,9 +28,9 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=202612241700">
-<script src="assets/config.js?v=202612241700"></script>
-<script src="assets/site.js?v=202612241700"></script>
+<link rel="stylesheet" href="assets/style.css?v=202612241945">
+<script src="assets/config.js?v=202612241945"></script>
+<script src="assets/site.js?v=202612241945"></script>
 </head>
 <body>
 <nav class="nav n2" aria-label="주요 메뉴"><div class="topbar"><div class="wrap">
@@ -111,7 +111,7 @@ $('items').innerHTML=DEF.map((d,i)=>`<label for="a_${d.k}">${d.name} <span class
 let R={rates:{...TC.FALLBACK}},last='';
 function calc(){
   const n=Math.max(1,TC.num($('n').value)),ni=Math.max(0,TC.num($('nights').value)),days=ni+1;
-  st={n,nights:ni,items:DEF.map(d=>({k:d.k,amt:TC.num($('a_'+d.k).value),cur:$('c_'+d.k).value}))};TC.store.set('tc_budget',st);
+  st={n,nights:ni,items:DEF.map(d=>({k:d.k,amt:TC.num($('a_'+d.k).value),cur:$('c_'+d.k).value}))};if(own)st.c=own;TC.store.set('tc_budget',st);
   const rows=DEF.map((d,i)=>{const it=st.items[i];const m=d.mode==='person'?n:d.mode==='night'?ni:d.mode==='personday'?n*days:1;return [d.name,it.amt*(R.rates[it.cur]||1)*m];});
   const tot=rows.reduce((s,r)=>s+r[1],0),max=Math.max(1,...rows.map(r=>r[1]));
   $('sum').textContent=TC.won(tot);$('h-out').textContent=`${n}명 총 경비`;
@@ -120,7 +120,7 @@ function calc(){
   $('bars').innerHTML=rows.map(([k,v])=>`<div><span>${k}</span><span class="bar"><i style="width:${v/max*100}%"></i></span><span class="v">${TC.won(v)}</span></div>`).join('');
   last=`[여행 예산] ${n}명 ${ni}박 ${days}일\n총 ${TC.won(tot)} (1인 ${TC.won(tot/n)})\n`+rows.map(([k,v])=>`- ${k}: ${TC.won(v)}`).join('\n');
 }
-document.querySelector('main').addEventListener('input',calc);
+let own=st.c||'';document.querySelector('main').addEventListener('input',()=>{own=TC.store.get('tc_trip',{}).c||'';calc()});
 calc();TC.rates().then(r=>{R=r;calc();});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('copy').textContent='복사했어요';}catch(e){$('copy').textContent='복사가 막혔어요';}setTimeout(()=>$('copy').textContent='예산 복사하기',2000);});
 
