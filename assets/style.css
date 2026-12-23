@@ -980,6 +980,16 @@ div.dep{position:relative;cursor:pointer}.dep-go{color:inherit;text-decoration:n
 @media(min-width:561px){.links .ms{display:none}}
 @media(max-width:560px){.nav .links:lang(ko){display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 -8px}.nav .links:lang(ko) a{text-align:center;padding:10px 2px;font-size:16px}}
 
+/* 환율 전날 대비와 6개월 그래프 */
+.rb li em{display:block;min-height:18px;font:500 12.5px/18px var(--sans);font-variant-numeric:tabular-nums;color:var(--mute);letter-spacing:-.02em;white-space:nowrap}.up{color:#C22F2F!important}.dn{color:#1F56B5!important}
+.rb .rb-n{margin:0;padding:9px 18px 0;font-size:13px;line-height:1.5;color:var(--ink-2);border-top:1px solid var(--rule)}.rb .rb-n[hidden]{display:none}.rb .rb-n+.rate-credit{border-top:0;padding-top:2px}
+.ft{padding:0 20px calc(20px + env(safe-area-inset-bottom))}.ft p{margin:0}.ft-v{font:600 40px/1.15 var(--sign);font-variant-numeric:tabular-nums}.ft-v small{font-size:20px}.ft-d{font-size:15px;font-weight:600}.ft-d span{color:var(--mute);font-weight:400}
+.ft-g{position:relative;margin:14px 0 0}.ft-g svg{display:block;width:100%;touch-action:pan-y;outline-offset:2px}.ft-g .gl{stroke:var(--rule);stroke-width:1}.ft-g .ln{fill:none;stroke:#1F56B5;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.ft-g text{font:500 12px var(--sans);fill:var(--mute)}.ft-g .pk{font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}.ft-g svg:focus:not(:focus-visible){outline:none}.ft-g .ft-h{position:absolute;top:4px;left:0;font-size:13px;color:var(--mute);pointer-events:none}.ft-h b{color:var(--ink);margin-right:4px}.ft-h[hidden]{display:none}.ft-g circle{fill:#1F56B5;stroke:var(--paper);stroke-width:2}.ft-g .cx{stroke:var(--ink-2);stroke-width:1}
+.ft-tip{position:absolute;top:0;pointer-events:none;background:var(--night);color:#fff;border-radius:10px;padding:5px 10px;font-size:13px;line-height:1.35;white-space:nowrap;text-align:center}.ft-tip b{display:block;font-size:15px;font-variant-numeric:tabular-nums}.ft-tip[hidden]{display:none}
+.ft-s{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0 0;border:1px solid var(--rule);border-radius:14px;text-align:center}.ft-s div{padding:9px 4px}.ft-s div+div{border-left:1px solid var(--rule)}.ft-s dt{font-size:13px;color:var(--mute)}.ft-s dd{margin:0;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}.ft-s small{display:block;font-size:12px;font-weight:400;color:var(--mute)}
+.ft details{margin:12px 0 0;padding:0;border:1px solid var(--rule);border-radius:14px}.ft summary{min-height:46px;padding:0 16px;margin:0;justify-content:space-between;display:flex;align-items:center;font-weight:600;cursor:pointer}.ft-l{max-height:230px;overflow:auto;padding:0 16px 8px}.ft-l table{width:100%;margin:0;font-size:15px;font-variant-numeric:tabular-nums}.ft-l td,.ft-l th{padding:8px 0;text-align:right;border-bottom:1px solid var(--rule)}.ft-l :is(td,th):first-child{text-align:left}
+.ft .btn{display:flex;justify-content:center;align-items:center;margin:14px 0 0;min-height:48px}.ft .rate-c{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:var(--mute);text-align:center}
+
 /* build.py 가 만든 노선도 규칙 */
 .routes:has(.dep:focus-visible) .rm-route{opacity:.3}
 .routes:has(.dep[data-code="SHI"]:focus-visible) .rm-to-SHI,

@@ -46,12 +46,21 @@ TC.fmtAll = root => (root.querySelectorAll ? root.querySelectorAll(NUMSEL) : [])
 /* 입력할 때마다(페이지 계산보다 먼저) 쉼표를 다시 찍어요 */
 document.addEventListener('input', e => { const t = e.target; if (t && t.matches && t.matches(NUMSEL)) TC.fmtField(t); }, true);
 
-/* 환율: ExchangeRate-API 무료 엔드포인트(하루 1회 갱신, 출처 표시 필수) */
+/* 환율: 우리 서버의 /api/fx(Frankfurter 자료, 최근 6개월 포함). 안 되면 ExchangeRate-API 무료 엔드포인트로 넘어가요(출처 표시 필수) */
+let fxP = null;
+TC.fx = () => fxP || (fxP = (async () => {
+  const c = TC.store.get('tc_fx1', null); if (c && c.h && Date.now() - c.at < 3600e3) return c;
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 7000);
+  try { const r = await fetch('/api/fx', {signal: ctl.signal}); if (!r.ok) throw 0; const j = await r.json(); if (!j.h || !(j.rates.JPY > 0)) throw 0; j.at = Date.now(); TC.store.set('tc_fx1', j); return j; }
+  catch (e) { return c && c.h && Date.now() - c.at < 3 * 864e5 ? c : null; }
+  finally { clearTimeout(tm); }
+})());
 let ratesP = null;
 /* 저장해 둔 환율에 새로 추가한 통화(예: 루피아)가 없으면 다시 받아요. 그래도 없는 통화는 대략값으로 채워요 */
 const fill = rates => { const out = {...rates}; for (const c of Object.keys(TC.FALLBACK)) if (!(out[c] > 0)) out[c] = TC.FALLBACK[c]; return out; };
 const complete = c => !!(c && c.rates && Object.keys(TC.FALLBACK).every(k => c.rates[k] > 0));
 TC.rates = () => ratesP || (ratesP = (async () => {
+  const f = await TC.fx(); if (f) return {rates: fill({KRW: 1, ...f.rates}), date: f.date.replace(/-/g, '.'), live: true, at: f.at, src: 'f'};
   const cached = TC.store.get('tc_rates', null);
   if (complete(cached) && Date.now() - cached.at < 6 * 3600e3) return cached;
   try {
@@ -84,7 +93,7 @@ const CREDIT = {
 };
 TC.creditHTML = r => {
   const c = CREDIT[TC.lang] || CREDIT.ko;
-  return (r.live ? c[0](TC.esc(r.date)) : c[1]) + ' <a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a>';
+  return (r.live ? c[0](TC.esc(r.date)) : c[1]) + (r.src === 'f' ? ' <a href="https://frankfurter.dev" rel="noopener">Frankfurter</a>' : ' <a href="https://www.exchangerate-api.com" rel="noopener">Rates By Exchange Rate API</a>');
 };
 TC.currencyOptions = (sel) => Object.keys(TC.FALLBACK).map(c => `<option value="${c}"${c===sel?' selected':''}>${c} ${TC.NAME[c]}</option>`).join('');
 

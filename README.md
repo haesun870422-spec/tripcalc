@@ -67,7 +67,7 @@ Claude에게 **"여행계산소 다음 글 써줘: (키워드)"** 라고 하면,
 - 현실적인 목표: 첫 3개월 첫 수익 → 6개월 월 10~50만 원 → 1년 이상 꾸준히 글을 쌓으면 그다음 단계.
 
 ## 기술 메모
-- 환율: ExchangeRate-API 무료 공개 데이터(하루 1회 갱신). 출처 링크를 지우면 안 돼요(이용 조건).
+- 환율: Frankfurter(functions/api/fx.js, 최근 6개월 포함). 안 되면 ExchangeRate-API로 넘어가요. 출처 링크를 지우면 안 돼요.
 - 계산기 입력값은 방문자 브라우저에만 저장되고 서버로 안 가요.
 - 서버 비용 0원 (Cloudflare Pages 무료).
 - 방문자 수: Cloudflare → Workers & Pages → tripcalc → 메트릭에서 Web Analytics를 켜면 날마다 방문자 수를 볼 수 있어요(무료, 쿠키 없음).
