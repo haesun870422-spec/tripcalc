@@ -79,7 +79,8 @@
 const s=document.getElementById('bk-c'),m=document.getElementById('bk-m');s.append(...TC.CITY.filter(x=>D[x[1]]).map(x=>new Option(x[0],x[1])));const L=[...document.querySelectorAll('.bk a[data-k]')];L.forEach(a=>a.dataset.o=a.getAttribute('href'));
 const url=(k,c)=>{const d=D[c],K='https://www.klook.com/ko/destination/'+d.k+'/';return k==='sky'?'https://www.skyscanner.co.kr/transport/flights/icn/'+d.a+'/':k==='trip'?!d.t?'':'https://kr.trip.com/hotels/'+d.t+'/'+TA:k==='kbed'?!d.k?'':(c==='miyakojima'?'https://www.klook.com/ko/destination/p60271206-miyakojima-island/':K)+'3-hotel/?aid=149452':k==='kfun'?!(d.k||d.f)?'https://www.klook.com/ko/search/result/?query='+encodeURIComponent(N[c])+'&aid=149452':'https://www.klook.com/ko/destination/'+(d.k||d.f)+'/'+'1-things-to-do/?aid=149452':d.j?EJ:''};
 const go=()=>{const c=s.value;L.forEach(a=>{const u=c&&url(a.dataset.k,c);a.href=u||a.dataset.o;a.classList.toggle('on',!!u)});m.textContent=c?N[c]+' 페이지로 바로 가는 곳은 이름 옆에 도시가 보여요.':'도시를 고르면 그 도시 페이지가 바로 열려요.';document.querySelectorAll('.bk').forEach(x=>x.dataset.c=c?N[c]:'');L.forEach(a=>a.dataset.c=c?N[c]:'');};
-s.addEventListener('change',()=>{go();if(s.value){const t=TC.store.get('tc_trip',{});TC.store.set('tc_trip',{...t,c:s.value,s:t.c===s.value?t.s||0:0});}const n=document.querySelector('.nx');if(n)n.remove();TC.next();});const q=new URLSearchParams(location.search).get('c')||TC.store.get('tc_trip',{}).c;if(D[q])s.value=q;go()})();
+const keep=()=>{if(s.value){const t=TC.store.get('tc_trip',{});TC.store.set('tc_trip',{...t,c:s.value,s:t.c===s.value?t.s||0:0});}};
+s.addEventListener('change',()=>{go();keep();const n=document.querySelector('.nx');if(n)n.remove();TC.next();});const q=new URLSearchParams(location.search).get('c')||TC.store.get('tc_trip',{}).c;if(D[q]){s.value=q;keep();}go()})();
 }
 </script>
 </body>
