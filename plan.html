@@ -31,9 +31,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=202612231434">
-<script src="assets/config.js?v=202612231434"></script>
-<script src="assets/site.js?v=202612231434"></script>
+<link rel="stylesheet" href="assets/style.css?v=202612231453">
+<script src="assets/config.js?v=202612231453"></script>
+<script src="assets/site.js?v=202612231453"></script>
 </head>
 <body>
 <nav class="nav" aria-label="주요 메뉴"><div class="wrap">
@@ -164,11 +164,11 @@ const estT=()=>{const x=[];if(S.f1&&!S.f1a&&a1())x.push(`현지 도착은 ${a1()
 // 고른 내용은 그대로 저장하고, 취향·음식은 따로 기억했다가 다음 여행의 기본값으로 넣어요. 예시 값은 기억하지 않아요
 const TS=['취향','음식'],TK=Q.filter(q=>TS.includes(q[0])).flatMap(q=>flat(q[2])).map(f=>f.k).filter(k=>!['bud','must'].includes(k)),on=v=>Array.isArray(v)?v.length>0:v!=null&&v!=='',
  taste=()=>Object.fromEntries(TK.filter(k=>on(S[k])).map(k=>[k,S[k]])),begun=()=>Object.keys(S).some(k=>k!=='b'&&on(S[k])&&(!TK.includes(k)||!Object.keys(pre).length));
-const save=()=>{TC.store.set('tc_plan',{S,ex,tick,pre,at:step});if(!ex&&TK.some(k=>k in S))TC.store.set('tc_taste',taste());ok=TC.store.get('tc_plan',null)?.at===step;$('sv').hidden=!ok||ex||!begun()};
+const save=()=>{TC.store.set('tc_plan',{S,ex,tick,pre,at:step,bk:rs===2?bk:null});if(!ex&&TK.some(k=>k in S))TC.store.set('tc_taste',taste());ok=TC.store.get('tc_plan',null)?.at===step;$('sv').hidden=!ok||ex||!begun()};
 const fresh=()=>{S=TC.store.get('tc_taste',null)||{};S={...S};pre={};TS.forEach(n=>{if(flat(Q.find(q=>q[0]===n)[2]).some(f=>TK.includes(f.k)&&on(S[f.k])))pre[n]=1});ex=false;tick={};step=last=0};
 const far=()=>Q.reduce((m,q,i)=>flat(q[2]).some(f=>on(S[f.k]))?i:m,0);
 // 지난번 여행 이어서 하기(1), 새로 시작한 뒤 되돌리기(2)
-const rsH=()=>{const h=$('rs');h.hidden=!rs;h.innerHTML=rs===1?`<b>지난번에 고르던 여행이 있어요</b><p>${[S.who&&W[S.who],S.to&&S.to!=='etc'&&toN()].filter(Boolean).map(E).join(', ')}${S.who||(S.to&&S.to!=='etc')?', ':''}${Q[far()][0]}까지 골랐어요.</p><div><button type="button" id="rgo">이어서 하기</button><button type="button" id="rnew">새로 시작</button></div>`:rs===2?`<b>새 여행을 시작했어요</b><p>${Object.keys(pre).length?'지난번에 고른 취향은 넣어 뒀어요.':'처음부터 골라 주세요.'}</p><div><button type="button" id="rback">지난 여행으로 되돌리기</button></div>`:''};
+const rsH=()=>{const h=$('rs');h.hidden=!rs;h.innerHTML=rs===1?`<b>지난번에 고르던 여행이 있어요</b><p>${[S.who&&W[S.who],S.to&&S.to!=='etc'&&toN()].filter(Boolean).map(E).join(', ')}${far()?(S.who||(S.to&&S.to!=='etc')?', ':'')+Q[far()][0]+'까지 골랐어요.':' 가는 여행이에요.'}</p><div><button type="button" id="rgo">이어서 하기</button><button type="button" id="rnew">새로 시작</button></div>`:rs===2?`<b>새 여행을 시작했어요</b><p>${Object.keys(pre).length?'지난번에 고른 취향은 넣어 뒀어요.':'처음부터 골라 주세요.'}</p><div><button type="button" id="rback">지난 여행으로 되돌리기</button></div>`:''};
 // 취향 카드: 지난번 값을 그대로 쓸지 고르기
 const preH=q=>{const o=flat(q[2]).filter(f=>TK.includes(f.k)&&on(S[f.k]));return`<p class="pz-lead">지난번에 고른 ${q[0]}을 넣어 뒀어요.</p><div class="tst"><b>내 ${q[0]}</b>${o.map(f=>`<p>${f.l}</p><ul>${[].concat(S[f.k]).map(v=>`<li>${E((f.o||[]).map(x=>[].concat(x)).find(x=>x[0]===v)?.at(-1)??v)}</li>`).join('')}</ul>`).join('')}<div><button type="button" class="btn" id="tk1">그대로 쓰기</button><button type="button" class="btn-ghost" id="tk2">바꾸기</button></div></div>`+q[2].filter(f=>f.k&&!TK.includes(f.k)&&(!f.if||f.if(S))).map(fld).join('')};
 // 폰의 뒤로 가기를 누르면 사이트를 나가지 않고 이전 단계로
@@ -299,9 +299,13 @@ $('pl').addEventListener('toggle',e=>{if(e.target.id==='pkd')pkOpen=e.target.ope
 $('pl').addEventListener('input',e=>{const t=e.target;if(t.dataset.i){S[t.dataset.i]=t.value;pass();est();save()}if(t.dataset.c!==undefined){tick[t.dataset.c]=t.checked;save();$('pkc').textContent=cnt();pack().forEach(([,x],i)=>{$('pg'+i).textContent=gc(x)});{const[n,k]=pkN();$('pkd').classList.toggle('ok',n===k)}$('out').value=txt()}});
 $('pl').addEventListener('change',e=>{if(e.target.dataset.i==='to')draw()});
 const old=TC.store.get('tc_plan',null);if(old&&old.S){S=old.S;ex=!!old.ex;tick=old.tick||{};pre=old.pre||{}}
-const want=new URLSearchParams(location.search).get('to');if(want&&DE.some(d=>d.id===want)&&(ex||S.to!==want||!old?.at)){if(ex)fresh();S.to=want}
+const qs=new URLSearchParams(location.search),want=qs.get('to'),wh=qs.get('who');let jump=false;
+if(want&&DE.some(d=>d.id===want)&&(ex||S.to!==want||!old?.at)){if(ex)fresh();S.to=want}
 else if(old&&!ex&&begun()){step=Math.min(Q.length,Math.max(0,old.at??far()));last=Math.min(step,Q.length-1);rs=1}
-history.scrollRestoration='manual';history.replaceState({s:step},'');draw();if(rs)requestAnimationFrame(()=>$('pl').scrollIntoView({block:'start',behavior:'instant'}));
+if(old?.bk?.S){bk=old.bk;rs=2}
+// 첫 화면에서 누구와 가는지 고르고 왔을 때. 다른 사람과 짜던 여행이 있으면 새 여행으로 열고, 되돌릴 수 있게 둬요
+if(W[wh]&&!want&&(ex||S.who!==wh)){if(!ex&&begun()&&S.who){bk={S,tick,pre,step};fresh();rs=2}else{if(ex||!begun())fresh();rs=0;step=0}S.who=wh;jump=true}
+history.scrollRestoration='manual';history.replaceState({s:step},'',location.pathname);draw();if(rs||jump)requestAnimationFrame(()=>$('pl').scrollIntoView({block:'start',behavior:'instant'}));
 addEventListener('popstate',e=>{if(e.state?.s===undefined)return;step=e.state.s;rs=0;draw();top_()});
 }
 </script>
