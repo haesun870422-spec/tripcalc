@@ -39,7 +39,9 @@ export async function onRequestGet({request, env, waitUntil}) {
   if (!Object.hasOwn(CITY, c)) return reply({error: 'unknown city'}, 404);
   if (raw.length < 2 || raw.length > 40) return reply({error: 'bad query'}, 400);
   const cache = caches.default, key = new Request(`https://tripcalc.kr/__place/v1/${c}/${encodeURIComponent(q)}`), hit = await cache.match(key);
-  if (hit) return reply(named(await hit.json(), ko), 200, 86400);
+  /* 못 찾은 답은 손님 폰에 오래 남기지 않아요. 나중에 찾아지게 고쳐도 계속 못 찾은 걸로 보이거든요 */
+  const send = o => reply(named(o, ko), 200, o.r.length ? 86400 : 0);
+  if (hit) return send(await hit.json());
   /* 1초에 한 번. 줄이 길면 기다리게 하지 않고 다시 눌러 달라고 해요 */
   const now = Date.now(), at = Math.max(now, next); if (at - now > 4000) return reply({error: 'busy'}, 429);
   next = at + 1100; if (at > now) await new Promise(r => setTimeout(r, at - now));
@@ -48,7 +50,7 @@ export async function onRequestGet({request, env, waitUntil}) {
     const r = await fetch('https://nominatim.openstreetmap.org/search?' + new URLSearchParams({q, format: 'jsonv2', limit: '10', addressdetails: '1', 'accept-language': 'ko,en', viewbox: [lo - R, la + R, lo + R, la - R].map(v => v.toFixed(2)).join(), bounded: '1'}), {headers: {'User-Agent': UA, Referer: 'https://tripcalc.kr/', Accept: 'application/json'}});
     if (!r.ok) return reply({error: 'unavailable', s: r.status}, 502);
     const o = {r: slim(await r.json())};
-    waitUntil(cache.put(key, new Response(JSON.stringify(o), {headers: {'cache-control': 'public, max-age=2592000'}})));
-    return reply(named(o, ko), 200, 86400);
+    waitUntil(cache.put(key, new Response(JSON.stringify(o), {headers: {'cache-control': `public, max-age=${o.r.length ? 2592000 : 86400}`}})));
+    return send(o);
   } catch (e) { return reply({error: 'unavailable'}, 502); }
 }
