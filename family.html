@@ -28,9 +28,9 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "4인 가족이 300만 원으로 갈 수 있는 곳은요?", "acceptedAnswer": {"@type": "Answer", "text": "위에서 \"알뜰\"을 고르고 쇼핑비를 꺼 보세요. 300만 원 안쪽인 도시는 금액 옆에 바로 보여요. 연휴에는 항공권을 1.5배로도 눌러 보고 결정하세요."}}, {"@type": "Question", "name": "부모님을 모시고 가면 더 드나요?", "acceptedAnswer": {"@type": "Answer", "text": "방이 하나 더 필요하고 택시를 더 타게 돼요. 어른 4명, 방 2개로 놓고 \"여유\"를 고르면 넉넉한 예산이 나와요."}}, {"@type": "Question", "name": "여러 집이 같이 가면 어떻게 나눠요?", "acceptedAnswer": {"@type": "Answer", "text": "숙소와 차는 집 수로, 식비는 사람 수로 나누면 다툼이 적어요. 다녀와서 N빵 정산에 넣으면 누가 누구에게 보낼지 나와요."}}]}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=202612250045">
-<script src="assets/config.js?v=202612250045"></script>
-<script src="assets/site.js?v=202612250045"></script>
+<link rel="stylesheet" href="assets/style.css?v=202612250120">
+<script src="assets/config.js?v=202612250120"></script>
+<script src="assets/site.js?v=202612250120"></script>
 </head>
 <body>
 <nav class="nav n2" aria-label="주요 메뉴"><div class="topbar"><div class="wrap">
@@ -43,7 +43,7 @@
 <div class="links l4"><div class="wrap"><a href="family" aria-current="page">경비</a><a href="courses">코스</a><a href="book">예약</a><a href="plan">준비물</a><a href="exchange">환율</a><a href="settle">N빵 정산</a></div></div></nav>
 <header class="hero"><div class="wrap">
 <h1>도시별 경비 비교</h1>
-<p>몇 명이 며칠 가는지 고르면 11개 도시를 싼 순서로 보여 드려요.</p>
+<p>인원, 날짜, 한 끼 값을 고르면 11개 도시를 싼 순서로 보여 드려요.</p>
 </div></header>
 <main class="wrap lift">
 <nav class="seg" aria-label="경비"><a href="family" aria-current="page">도시별 비교</a><a href="budget">직접 계산</a></nav>
@@ -51,10 +51,13 @@
 <fieldset class="fm-c fm-p"><legend>몇 명이 가나요?</legend><div><button type="button" data-p="1,0,0">혼자</button><button type="button" data-p="2,0,0">둘이</button><button type="button" data-p="3,0,0">셋이</button><button type="button" data-p="4,0,0">넷이</button><button type="button" data-p="2,1,0">부부+아이 1</button><button type="button" data-p="2,2,0">부부+아이 2</button><button type="button" data-p="4,2,0">3대 여섯 명</button></div></fieldset>
 <fieldset class="fm-c"><legend>며칠 가나요?</legend><div><button type="button" data-c="n" data-v="2" aria-pressed="false">2박 3일</button><button type="button" data-c="n" data-v="3" aria-pressed="true">3박 4일</button><button type="button" data-c="n" data-v="4" aria-pressed="false">4박 5일</button></div></fieldset>
 <fieldset class="fm-c"><legend>어떻게 쓰나요?</legend><div><button type="button" data-c="t" data-v="알뜰" aria-pressed="false">알뜰</button><button type="button" data-c="t" data-v="보통" aria-pressed="true">보통</button><button type="button" data-c="t" data-v="여유" aria-pressed="false">여유</button></div></fieldset>
+<fieldset class="fm-c"><legend>한 끼에 얼마쯤 쓰나요? <small>하루 세 끼, 어른 1명</small></legend><div><button type="button" data-c="m" data-v="0" aria-pressed="true">도시 물가대로</button><button type="button" data-c="m" data-v="5000" aria-pressed="false">5천 원</button><button type="button" data-c="m" data-v="10000" aria-pressed="false">1만 원</button><button type="button" data-c="m" data-v="15000" aria-pressed="false">1만 5천 원</button><button type="button" data-c="m" data-v="20000" aria-pressed="false">2만 원</button><button type="button" data-c="m" data-v="25000" aria-pressed="false">2만 5천 원</button><button type="button" data-c="m" data-v="30000" aria-pressed="false">3만 원</button></div></fieldset>
+<fieldset class="fm-c"><legend>무엇을 타고 다니나요?</legend><div><button type="button" data-c="v" data-v="" aria-pressed="true">도시에 맞게</button><button type="button" data-c="v" data-v="bus" aria-pressed="false">지하철·버스</button><button type="button" data-c="v" data-v="taxi" aria-pressed="false">택시·그랩</button><button type="button" data-c="v" data-v="car" aria-pressed="false">렌터카</button></div></fieldset>
 <details class="fold fm-more"><summary>인원, 방 수, 항공권 더 맞추기</summary><div><div class="fm-f"><span id="fl-a">어른<small>만 12세 이상</small></span><div class="fm-s" role="group" aria-labelledby="fl-a"><button type="button" data-k="a" data-d="-1" aria-label="어른 줄이기">−</button><output id="f-a">2</output><button type="button" data-k="a" data-d="1" aria-label="어른 늘리기">+</button></div></div><div class="fm-f"><span id="fl-k">아이<small>만 2~11세</small></span><div class="fm-s" role="group" aria-labelledby="fl-k"><button type="button" data-k="k" data-d="-1" aria-label="아이 줄이기">−</button><output id="f-k">0</output><button type="button" data-k="k" data-d="1" aria-label="아이 늘리기">+</button></div></div><div class="fm-f"><span id="fl-b">아기<small>만 2세 미만</small></span><div class="fm-s" role="group" aria-labelledby="fl-b"><button type="button" data-k="b" data-d="-1" aria-label="아기 줄이기">−</button><output id="f-b">0</output><button type="button" data-k="b" data-d="1" aria-label="아기 늘리기">+</button></div></div><div class="fm-f"><span id="fl-r">방 수<small>방 하나에 둘 기준</small></span><div class="fm-s" role="group" aria-labelledby="fl-r"><button type="button" data-k="r" data-d="-1" aria-label="방 수 줄이기">−</button><output id="f-r">1</output><button type="button" data-k="r" data-d="1" aria-label="방 수 늘리기">+</button></div></div><fieldset class="fm-c"><legend>항공권이 평소보다 비싸다면?</legend><div><button type="button" data-c="u" data-v="1" aria-pressed="true">평소 가격</button><button type="button" data-c="u" data-v="1.5" aria-pressed="false">1.5배</button><button type="button" data-c="u" data-v="2" aria-pressed="false">2배</button></div></fieldset><label class="fm-x"><input type="checkbox" id="f-shop" checked> 어른 쇼핑비 넣기</label></div></details>
 <h2 id="fm-h" aria-live="polite">2명, 3박 4일 총액</h2>
+<div class="fm-i" id="fm-i"></div>
 <ol class="fm-r" id="fm-r"><li><a href="nhatrang-cost"><b>나트랑</b><span class="fm-w">161만 원</span><i style="width:52.6%"></i><small>1인당 약 81만 원</small></a></li><li><a href="danang-cost"><b>다낭</b><span class="fm-w">164만 원</span><i style="width:53.6%"></i><small>1인당 약 82만 원</small></a></li><li><a href="fukuoka-cost"><b>후쿠오카</b><span class="fm-w">188만 원</span><i style="width:61.2%"></i><small>1인당 약 94만 원</small></a></li><li><a href="bangkok-cost"><b>방콕</b><span class="fm-w">207만 원</span><i style="width:67.4%"></i><small>1인당 약 103만 원</small></a></li><li><a href="osaka-cost"><b>오사카</b><span class="fm-w">207만 원</span><i style="width:67.6%"></i><small>1인당 약 104만 원</small></a></li><li><a href="taipei-cost"><b>타이베이</b><span class="fm-w">209만 원</span><i style="width:68.1%"></i><small>1인당 약 104만 원</small></a></li><li><a href="tokyo-cost"><b>도쿄</b><span class="fm-w">225만 원</span><i style="width:73.3%"></i><small>1인당 약 112만 원</small></a></li><li><a href="okinawa-cost"><b>오키나와</b><span class="fm-w">241만 원</span><i style="width:78.5%"></i><small>1인당 약 120만 원</small></a></li><li><a href="sapporo-cost"><b>삿포로</b><span class="fm-w">265만 원</span><i style="width:86.4%"></i><small>1인당 약 132만 원</small></a></li><li><a href="miyakojima-cost"><b>미야코지마</b><span class="fm-w">267만 원</span><i style="width:87.2%"></i><small>1인당 약 134만 원</small></a></li><li><a href="singapore-cost"><b>싱가포르</b><span class="fm-w">307만 원</span><i style="width:100.0%"></i><small>1인당 약 153만 원</small></a></li></ol>
-<p class="note">항공권, 숙소, 식비, 교통, 입장료, 쇼핑, 예비비까지 다 넣은 금액이에요. 도시를 누르면 항목별로 볼 수 있어요.</p>
+<p class="note">도시를 누르면 기본 금액으로 쓴 경비 글이 열려요. 위에서 고른 값은 이 화면에만 들어가요.</p>
 <div class="cta-row"><button type="button" class="btn" id="fm-cp">단톡방에 보낼 글 복사</button><a class="btn-ghost" href="plan">준비물과 일정 정리하기</a></div>
 <p class="note" id="fm-m" role="status"></p>
 </section>
@@ -69,7 +72,10 @@
 <li><b>아이 항공권:</b> 국제선 소아 요금은 노선마다 달라요. 여기서는 모자라지 않게 어른과 같은 값으로 넣었어요.</li>
 <li><b>방:</b> 2인실 두 개보다 가족실 하나가 쌀 때가 있어요. 방 수를 1로 바꾸면 2인실 한 개 값이 나오니, 가족실을 찾았다면 그 차이만큼 더해 보세요.</li>
 <li><b>공항 가는 길:</b> 넷이 넘으면 짐까지 한 차에 안 실릴 수 있어요. 큰 차를 미리 예약하거나 택시 두 대 값을 생각하세요.</li></ul></div></details>
-<details class="fold"><summary>이렇게 계산해요</summary><div><p>도시별 경비 글에 있는 1인 금액을 인원에 맞게 다시 더해요. 방값은 방 수만큼, 식비와 교통비는 하루 단위로 곱해요. 아이는 식비를 어른의 70%, 관광비를 50%로 잡고 쇼핑비는 뺐어요. 이 비율은 여행계산소가 예산용으로 정한 값이에요. 유니버설 스튜디오 재팬처럼 아이 표도 비싼 곳은 더 넉넉히 잡으세요.</p>
+<details class="fold"><summary>이렇게 계산해요</summary><div><p>도시별 경비 글에 있는 1인 금액을 인원에 맞게 다시 더해요. 방값은 방 수만큼, 식비와 교통비는 하루 단위로 곱해요. 한 끼 값을 고르면 하루 세 끼로 계산해요. 아이는 식비를 어른의 70%, 관광비를 50%로 잡고 쇼핑비는 뺐어요. 이 비율은 여행계산소가 예산용으로 정한 값이에요. 유니버설 스튜디오 재팬처럼 아이 표도 비싼 곳은 더 넉넉히 잡으세요.</p>
+<ul><li><b>도시에 맞게:</b> 오키나와와 미야코지마는 렌터카, 다낭과 나트랑은 그랩, 나머지는 지하철과 버스예요. 오키나와 알뜰은 모노레일과 버스예요.</li>
+<li><b>택시:</b> 4명까지 한 대로, 5km쯤 되는 거리를 하루 네 번 타고 공항은 전철이나 버스로 오가는 값이에요. 2026년 12월 기본요금으로 계산했고 삿포로는 겨울 할증 20%를 넣었어요. 길이 막히면 더 나와요(<a href="https://wwwtb.mlit.go.jp/kanto/content/000369955.pdf" rel="noopener">도쿄</a>, <a href="https://wwwtb.mlit.go.jp/kinki/content/000359487.pdf" rel="noopener">오사카</a>, <a href="https://wwwtb.mlit.go.jp/kyushu/content/000374925.pdf" rel="noopener">후쿠오카</a>, <a href="https://www.pricey.jp/web/articles/5082" rel="noopener">삿포로</a>, <a href="https://www.trvlogue.com/ja/okinawa-taxi-fares-2026" rel="noopener">오키나와</a>, <a href="https://www.taiwannews.com.tw/en/news/6486083" rel="noopener">타이베이</a>, <a href="https://www.thailandstarterkit.com/transportation/grab-bolt-taxis-bangkok/" rel="noopener">방콕</a>, <a href="https://www.cdgtaxi.com.sg/fares/" rel="noopener">싱가포르</a> 요금표).</li>
+<li><b>렌터카:</b> 4명까지 한 대로, 기름값과 통행료를 더한 하루 값이에요. 오키나와 9,000엔, 미야코지마와 후쿠오카 10,000엔, 삿포로 12,000엔으로 잡았어요. 후쿠오카와 삿포로는 예약 사이트에 나온 소형차 요금을 보고 여행계산소가 어림한 값이에요. 다른 도시는 렌터카로 다니기 어려워 빼고 계산해요.</li></ul>
 <p>인천에서 출발하는 기준이고, 환율은 2026년 12월 21~22일 값이에요. 삿포로 보통은 겨울 항공권 가격이에요.</p></div></details>
 <details><summary>4인 가족이 300만 원으로 갈 수 있는 곳은요?</summary><p>위에서 "알뜰"을 고르고 쇼핑비를 꺼 보세요. 300만 원 안쪽인 도시는 금액 옆에 바로 보여요. 연휴에는 항공권을 1.5배로도 눌러 보고 결정하세요.</p></details><details><summary>부모님을 모시고 가면 더 드나요?</summary><p>방이 하나 더 필요하고 택시를 더 타게 돼요. 어른 4명, 방 2개로 놓고 "여유"를 고르면 넉넉한 예산이 나와요.</p></details><details><summary>여러 집이 같이 가면 어떻게 나눠요?</summary><p>숙소와 차는 집 수로, 식비는 사람 수로 나누면 다툼이 적어요. 다녀와서 <a href="settle">N빵 정산</a>에 넣으면 누가 누구에게 보낼지 나와요.</p></details>
 <p class="note">2026년 12월 22일에 확인한 정보예요.</p>
@@ -83,21 +89,45 @@
 <script>
 {
 const C=[["도쿄","tokyo",{"알뜰":[250000,91190,33160,12435,22383,41450,20000,25000],"보통":[350000,149220,49740,16580,49740,165800,20000,50000],"여유":[450000,265280,82900,20725,74610,331600,30000,75000]}],["오사카","osaka",{"알뜰":[200000,82900,33160,9948,22383,41450,20000,25000],"보통":[300000,124350,41450,12435,99480,165800,20000,50000],"여유":[390000,248700,74610,16580,165800,331600,30000,75000]}],["후쿠오카","fukuoka",{"알뜰":[200000,74610,33160,6632,6632,41450,20000,25000],"보통":[300000,124350,41450,8290,16580,165800,20000,50000],"여유":[380000,232120,74610,24870,24870,331600,30000,75000]}],["삿포로","sapporo",{"알뜰":[310000,82900,33160,12435,17409,41450,20000,25000],"보통":[550000,149220,49740,16580,49740,165800,20000,50000],"여유":[650000,290150,82900,24870,99480,331600,30000,75000]}],["다낭","danang",{"알뜰":[270000,35840,15360,7680,26624,15360,20000,25000],"보통":[350000,76800,25600,12800,81920,51200,20000,50000],"여유":[400000,179200,46080,17920,153600,102400,30000,75000]}],["나트랑","nhatrang",{"알뜰":[270000,30720,15360,6144,22016,15360,20000,25000],"보통":[350000,76800,25600,10240,76800,51200,20000,50000],"여유":[410000,204800,51200,15360,128000,102400,30000,75000]}],["방콕","bangkok",{"알뜰":[270000,46800,19500,5850,39000,39000,20000,25000],"보통":[450000,97500,31200,11700,78000,117000,20000,50000],"여유":[560000,234000,70200,19500,175500,234000,30000,75000]}],["타이베이","taipei",{"알뜰":[250000,72540,28210,8060,14105,40300,20000,25000],"보통":[350000,120900,48360,12090,80600,120900,20000,50000],"여유":[430000,261950,88660,24180,141050,241800,30000,75000]}],["미야코지마","miyakojima",{"알뜰":[300000,82900,33160,24870,16580,41450,20000,25000],"보통":[450000,174090,49740,41450,107770,82900,20000,50000],"여유":[650000,397920,82900,53885,165800,248700,30000,75000]}],["오키나와","okinawa",{"알뜰":[300000,74610,33160,14922,18238,41450,20000,25000],"보통":[400000,132640,45595,37305,37305,165800,20000,50000],"여유":[480000,265280,74610,53885,99480,331600,30000,75000]}],["싱가포르","singapore",{"알뜰":[380000,123360,30840,8224,47288,30840,20000,25000],"보통":[600000,205600,61680,15420,143920,102800,20000,50000],"여유":[850000,462600,133640,35980,246720,257000,30000,75000]}]];
-(()=>{const $=i=>document.getElementById(i),S={a:2,k:0,b:0,r:1,n:3,t:'보통',u:1},L={a:[1,9],k:[0,6],b:[0,3],r:[1,6]},w=x=>Math.round(x/1e4).toLocaleString()+'만 원';let R=[];
+/* 택시: [시내 5km 네 번 값(차 한 대), 공항 왕복 전철·버스(1인), 공항을 택시로 오갈 때(차 한 대)], 렌터카: 하루 값(차 한 대). 원화 */
+const TX={tokyo:[85200,41450,0],osaka:[76300,16080,0],fukuoka:[66300,6630,0],sapporo:[83600,20390,0],okinawa:[54700,0,27400],taipei:[32200,12900,0],bangkok:[15600,3510,0],singapore:[32900,5550,0]},CR={okinawa:74610,miyakojima:82900,fukuoka:82900,sapporo:99480},GR={danang:1,nhatrang:1};
+const VN={bus:'지하철·버스',taxi:'택시',car:'렌터카',grab:'그랩'};
+(()=>{const $=i=>document.getElementById(i),S={a:2,k:0,b:0,r:1,n:3,t:'보통',u:1,m:0,v:''},L={a:[1,9],k:[0,6],b:[0,3],r:[1,6]},w=x=>Math.round(x/1e4).toLocaleString()+'만 원';let R=[];
 const who=()=>(S.k||S.b?['어른 '+S.a+'명',S.k&&'아이 '+S.k+'명',S.b&&'아기 '+S.b+'명'].filter(Boolean).join(', '):S.a+'명')+', '+S.n+'박 '+(S.n+1)+'일';
+/* 교통: 차는 4명까지 한 대라 사람 수가 아니라 차 수로 곱해요. 도시에 없는 방법을 고르면 그 도시 기본으로 */
+const move=(s,U,p,d)=>{const u=U[S.t][3],cars=Math.ceil(p/4),own=GR[s]?'grab':s==='miyakojima'||s==='okinawa'&&S.t!=='알뜰'?'car':'bus';
+if(S.v==='taxi'&&TX[s])return['taxi',TX[s][0]*cars*d+TX[s][1]*p+TX[s][2]*cars];
+if(S.v==='car'&&CR[s])return['car',CR[s]*cars*d];
+if(S.v==='bus'&&s==='okinawa')return['bus',U['알뜰'][3]*d*p];
+if(S.v==='bus'&&own==='bus')return['bus',(S.t==='여유'?U['보통'][3]:u)*d*p];
+return[own,own==='bus'?u*d*p:u*2*cars*d]};
+const man=x=>{const v=x/1e4;return(v<10?Math.round(v*10)/10:Math.round(v)).toLocaleString()},rg=f=>{const L=C.map(([n,s,U])=>f(U[S.t],s)),a=man(Math.min(...L)),b=man(Math.max(...L));return'<i>'+(a===b?a+'만 원':a+'만~'+b+'만 원')+'</i>'};
+/* 이 금액에 무엇이 들어갔는지: 고른 것과 안 골라서 기본으로 넣은 것 */
+const info=()=>{const d=S.n+1,sh=$('f-shop').checked,T=(on,k,v,m)=>`<tr><th scope="row">${k}</th><td>${v}${m?`<small>${m}</small>`:''}</td><td><em${on?' class="on"':''}>${on?'고름':'기본'}</em></td></tr>`;
+const op=$('fm-i').querySelector('details')?.open;
+const on=[who(),S.t,S.m&&'<i>한 끼 '+man(S.m)+'만 원</i>',S.v&&VN[S.v],S.u>1&&'항공권 '+S.u+'배',!sh&&'쇼핑 빼기'].filter(Boolean),df=[S.u>1||'평소 가격 항공권','방 '+S.r+'개',S.m||'도시 물가 식비',!!S.v||'도시에 맞는 교통','입장료',!sh||'쇼핑','eSIM·보험','예비비'].filter(x=>typeof x==='string');
+$('fm-i').innerHTML=`<p><b>고른 것</b> ${on.join(', ')}</p><p><b>기본으로 넣은 것</b> ${df.join(', ')}</p><details${op?' open':''}><summary>무엇이 얼마로 들어갔나요?</summary><table>`
++T(S.u>1,'항공권',`1인 왕복 ${rg(u=>u[0]*S.u)}`,S.u>1?`평소 가격의 ${S.u}배`:`평소 가격, ${S.t} 기준`)
++T(0,'숙소',`방 ${S.r}개, ${S.n}박`,`방 하나 1박 ${rg(u=>u[1])}`)
++T(!!S.m,'식비',S.m?`한 끼 ${man(S.m)}만 원`:`한 끼 ${rg(u=>u[2]/3)}`,`하루 세 끼, ${d}일${S.m?'':', 도시 물가대로'}${S.k?'. 아이는 70%':''}`)
++T(!!S.v,'교통',S.v?VN[S.v]:'도시에 맞게',S.v==='taxi'?'5km씩 하루 네 번, 공항은 전철·버스':S.v==='car'?'기름값, 통행료 포함':S.v==='bus'?'공항 오가는 값 포함':'지하철·버스, 그랩이나 렌터카. 공항 오가는 값 포함')
++T(0,'입장료',`어른 1인 ${rg(u=>u[4])}`,`그 도시 대표 볼거리${S.k?'. 아이는 50%':''}`)
++T(!sh,'쇼핑',sh?`어른 1인 ${rg(u=>u[5])}`:'뺐어요',sh?'위 “더 맞추기”에서 뺄 수 있어요':'')
++T(0,'eSIM·보험',`1인 ${rg(u=>u[6])}`)+T(0,'예비비',`1인 ${rg(u=>u[7])}`,'갑자기 쓸 돈')
++`</table><p class="note">안 들어간 돈: 집에서 인천공항까지 오가는 값, 여권 만드는 값, 면세점 쇼핑.</p></details>`};
 const draw=()=>{const p=S.a+S.k,d=S.n+1;
-R=C.map(([n,s,U])=>{const u=U[S.t],air=u[0]*S.u*(p+.1*S.b),h=u[1]*S.r*S.n,e=u[2]*d*(S.a+.7*S.k)+u[3]*d*p+u[4]*(S.a+.5*S.k)+($('f-shop').checked?u[5]*S.a:0)+(u[6]+u[7])*p;return{n,s,air,h,e,t:air+h+e}}).sort((x,y)=>x.t-y.t);
-const m=R[R.length-1].t;$('fm-r').innerHTML=R.map(x=>`<li><a href="${x.s}-cost"><b>${x.n}</b><span class="fm-w">${w(x.t)}</span><i style="width:${(x.t/m*100).toFixed(1)}%"></i><small>${S.a>1&&!S.k&&!S.b?'1인당 약 '+w(x.t/S.a):'항공 '+w(x.air)+', 숙소 '+w(x.h)}</small></a></li>`).join('');
-$('fm-h').textContent=who()+' 총액';for(const k in L)$('f-'+k).textContent=S[k];$('fm-m').textContent='';
+R=C.map(([n,s,U])=>{const u=U[S.t],air=u[0]*S.u*(p+.1*S.b),h=u[1]*S.r*S.n,f=(S.m?S.m*3:u[2])*d*(S.a+.7*S.k),[vk,v]=move(s,U,p,d),e=u[4]*(S.a+.5*S.k)+($('f-shop').checked?u[5]*S.a:0)+(u[6]+u[7])*p;return{n,s,air,h,f,v,vk,e,t:air+h+f+v+e}}).sort((x,y)=>x.t-y.t);
+const m=R[R.length-1].t;$('fm-r').innerHTML=R.map(x=>`<li><a href="${x.s}-cost"><b>${x.n}</b><span class="fm-w">${w(x.t)}</span><i style="width:${(x.t/m*100).toFixed(1)}%"></i><small>${S.a>1&&!S.k&&!S.b?'<b>1인당 약 '+w(x.t/S.a)+'</b> ':''}<span>${[['항공',x.air],['숙소',x.h],['식비',x.f],[VN[x.vk],x.v],['그 외',x.e]].map(([k,v])=>`<u>${k} ${Math.round(v/1e4)}만</u>`).join(', ')}</span>${S.v&&S.v!==x.vk&&!(S.v==='taxi'&&x.vk==='grab')?`<em>${VN[S.v]}로 다니기 어려워 ${VN[x.vk]}${x.vk==='grab'?'으':''}로 계산했어요</em>`:''}</small></a></li>`).join('');
+$('fm-h').textContent=who()+' 총액';info();for(const k in L)$('f-'+k).textContent=S[k];$('fm-m').textContent='';
 document.querySelectorAll('#fm [data-c]').forEach(b=>b.setAttribute('aria-pressed',String(S[b.dataset.c])===b.dataset.v));
 document.querySelectorAll('#fm [data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===[S.a,S.k,S.b].join()));
 document.querySelectorAll('#fm [data-d]').forEach(b=>b.disabled=S[b.dataset.k]===L[b.dataset.k][b.dataset.d>0?1:0])};
 $('fm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
 if(D.k){const l=L[D.k];S[D.k]=Math.min(l[1],Math.max(l[0],S[D.k]+ +D.d));if(D.k==='a'||D.k==='k')S.r=Math.min(6,Math.ceil((S.a+S.k)/2))}
 else if(D.p){[S.a,S.k,S.b]=D.p.split(',').map(Number);S.r=Math.ceil((S.a+S.k)/2)}
-else if(D.c)S[D.c]=D.c==='t'?D.v:+D.v;else if(b.id==='fm-cp')return copy();else return;draw()});
+else if(D.c)S[D.c]=D.c==='t'||D.c==='v'?D.v:+D.v;else if(b.id==='fm-cp')return copy();else return;draw()});
 $('f-shop').addEventListener('change',draw);
-const copy=async()=>{const t='[해외여행 경비 비교]\n'+who()+' ('+S.t+(S.u>1?', 항공권 '+S.u+'배':'')+')\n'+R.map((x,i)=>(i+1)+'. '+x.n+' '+w(x.t)).join('\n')+'\n인원 바꿔 보기: https://tripcalc.kr/family';
+const copy=async()=>{const t='[해외여행 경비 비교]\n'+who()+' ('+S.t+(S.m?', 한 끼 '+man(S.m)+'만 원':'')+(S.v?', '+VN[S.v]:'')+(S.u>1?', 항공권 '+S.u+'배':'')+')\n'+R.map((x,i)=>(i+1)+'. '+x.n+' '+w(x.t)).join('\n')+'\n인원 바꿔 보기: https://tripcalc.kr/family';
 let ok=0;try{await navigator.clipboard.writeText(t);ok=1}catch(_){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
 $('fm-m').textContent=ok?'복사했어요. 단톡방에 붙여 넣으세요.':'복사가 안 됐어요. 화면을 캡처해서 보내 주세요.'};draw()})();
 }
