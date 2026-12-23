@@ -10,6 +10,10 @@ document.addEventListener('DOMContentLoaded', () => {
       guide[c] = [...h.querySelectorAll('.plan')].map(p => [...p.querySelectorAll('.day[data-day]')].map(d => { d.querySelectorAll('.sr,.no').forEach(x => x.remove()); let mv = '';
         return {h: d.querySelector('h3').textContent.trim(), L: [...d.querySelectorAll('.stops>li')].map(l => { if (l.classList.contains('mv')) { mv = l.textContent.trim(); return null; } const g = s => (l.querySelector(s)?.textContent || '').trim(), o = {t: g('.t'), x: g('.s>b'), m: g('.s>p'), h: g('.hrs'), mv, air: !!l.querySelector('.pk-airport')}; mv = ''; return o; }).filter(Boolean)}; }));
     } catch (_) { guide[c] = []; } };
+  /* 이름 없이 저장된 예전 코스: 코스 페이지와 장소 목록에서 한국어 이름을 찾아 채워요 */
+  const names = async c => { const k = 'tc_my_' + c, M = TC.store.get(k, {}); if (!Array.isArray(M.days) || M.nm && M.days.flat().every(q => M.nm[q])) return;
+    try { const [h, j] = await Promise.all(['guide/' + c, 'assets/course.js'].map(u => fetch(u).then(r => r.text()))), N = {}; j.split('\n').forEach(l => { const p = l.replace(/`,?\s*$/, '').replace(/^\w+: `/, '').split('|'); if (p.length === 6) N[p[4]] = [p[0], p[5] + '.']; });
+      new DOMParser().parseFromString(h, 'text/html').querySelectorAll('.rm-data').forEach(x => JSON.parse(x.textContent).days.forEach(d => d.pts.forEach(p => { N[p.q] = [p.name, '']; }))); M.nm = {...N, ...M.nm}; M.nm = Object.fromEntries(M.days.flat().filter(q => M.nm[q]).map(q => [q, M.nm[q]])); TC.store.set(k, M); } catch (_) {} };
   const src = () => ed.src === 'rec' || !mineS() ? 'rec' : 'my';
   const mins = t => { const m = /^(\d{1,2}):(\d\d)/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : null; };
   const days = () => { const n = T.days, R = Array.from({length: n}, () => ({h: '', L: []})); let note = '';
@@ -60,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
   try { $('#sh').hidden = !(navigator.canShare && navigator.canShare({files: [new File(['x'], 'a.xlsx', {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})]})); } catch (_) { $('#sh').hidden = true; }
   $('#sh').addEventListener('click', async () => { const [b, n] = book(true); try { await navigator.share({files: [new File([b], n, {type: b.type})]}); } catch (e) { if (e.name !== 'AbortError') say('이 앱에서는 보내기가 막혀 있어요. 엑셀로 저장한 뒤 보내 주세요.'); } });
 
-  const start = async () => { T = TC.trip(); if (!TC.CITY.some(c => c[1] === T.c)) T.c = ''; if (T.c) { ed = TC.store.get(key(), {}); D = TC.planData(T); draw(); const c = T.c; if (!guide[c]) { await load(c); if (T.c === c) draw(); } } else draw(); };
+  const start = async () => { T = TC.trip(); if (!TC.CITY.some(c => c[1] === T.c)) T.c = ''; if (T.c) { ed = TC.store.get(key(), {}); D = TC.planData(T); draw(); const c = T.c; if (!guide[c]) { await Promise.all([load(c), names(c)]); if (T.c === c) draw(); } } else draw(); };
   $('#q').addEventListener('change', e => { const k = e.target.dataset.q, v = e.target.value; edit = ''; TC.setTrip({[k]: k === 'n' || (k === 'p' && v !== 'kid') ? +v : v}); start(); $(`[data-q="${k}"]`).focus({preventScroll: true}); });
   const put = (k, x) => { if (k[0] === '+') { const a = ed.add.find(a => '+' + a.id === k); if (a) Object.assign(a, x); } else { ed.it = ed.it || {}; ed.it[k] = {...ed.it[k], ...x}; } save(); };
   box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset, y = scrollY;
