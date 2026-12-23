@@ -421,7 +421,7 @@ const SR = () => {
     if (h) add(`${n} 경비`, '1인당 얼마 드는지', s + '-cost', `${c} ${k} 비용 예산 가격 물가`);
     if (h < 2) add(`${n} 코스`, '날짜별 일정과 지도', 'guide/' + s, `${c} ${k} 일정 여행 지도 날씨 관광`);
   });
-  add('맞춤 여행 짜기', '준비 상태와 짐을 한눈에', 'plan', '일정 준비물 짐 체크리스트 캐리어 여권 항공권 숙소 호텔 esim 이심 유심 보험 로밍 ai');
+  add('여행 준비물', '짐과 예약할 것을 한눈에', 'plan', '일정 준비물 짐 체크리스트 캐리어 여권 항공권 숙소 호텔 esim 이심 유심 보험 로밍 ai');
   add('엔화 계산기', '금액표, 암산법, 환전 팁', 'yen', of('일본') + ' 일본 엔 100엔 환전 환율 트래블카드');
   add('베트남 동 계산기', '0 하나 빼고 반으로', 'dong', of('베트남') + ' vnd 환전 환율');
   add('바트 계산기', '금액표, 암산법, 환전 팁', 'baht', of('태국') + ' 태국 환전 환율 atm');
@@ -430,7 +430,7 @@ const SR = () => {
   add('여행 경비 계산기', '넣으면 총액과 1인당 예산', 'budget', '예산 비용 도시별 비교');
   add('여행 N빵 정산', '누가 누구에게 얼마 보낼지', 'settle', '엔빵 더치페이 나누기 송금 친구 계산');
   add('일본 면세 환급 계산기', '얼마 돌려받는지', 'japan-tax-refund', of('일본') + ' 택스리펀드 돈키호테 쇼핑 세금 소비세');
-  add('가족 여행 경비 계산기', '11개 도시를 한 번에 비교', 'family', '부모님 아이 아기 효도 4인 설 연휴');
+  add('도시별 경비 비교', '몇 명이든 11개 도시를 싼 순서로', 'family', '가족 여행 혼자 둘이 부모님 아이 아기 효도 4인 설 연휴');
   Object.entries(SR_TALK).forEach(([c, [s, l]]) => add(`${c} 여행 회화`, `${l} 발음 듣기와 주의할 점`, 'talk/' + s, `${l} ${of(c)} 말 인사 번역 예절 팁`));
   add('비행기 타는 순서', '공항 도착부터 입국심사까지', 'flight', '공항 처음 수하물 기내 액체 보조배터리 보안검색 입국심사 체크인');
   add('나라별 필수 앱', '예약, 택시, 지도, 결제', 'apps', '그랩 택시 어플 우버 지도 입국신고 예약');
@@ -502,15 +502,14 @@ TC.share = () => {
 };
 
 /* ───── 전체 메뉴: 여행 순서대로 묶어서 ───── */
-const MENU = [['가기 전', [['budget', '경비 계산기'], ['./#guides', '도시별 코스'], ['family', '가족 여행 경비'], ['plan', '준비물과 일정 짜기'], ['flight', '비행기 타는 순서']]],
+const MENU = [['가기 전', [['family', '도시별 경비 비교'], ['budget', '경비 직접 계산'], ['courses', '해외 코스'], ['plan', '여행 준비물'], ['flight', '비행기 타는 순서']]],
   ['여행 중', [['exchange', '환전계산기'], ['talk/japan', '여행 회화'], ['apps', '나라별 필수 앱'], ['japan-tax-refund', '일본 면세 환급']]],
   ['다녀와서', [['settle', 'N빵 정산']]], ['그 밖에', [['korea', '한국 여행 코스'], ['culture', '한국 문화와 예절'], ['luck', '오늘의 여행운'], ['contact', '문의하기']]]];
 TC.menu = () => {
   const b = document.querySelector('.mnbtn'); if (!b || !window.HTMLDialogElement) return; let d;
   b.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault();
     if (!d) { d = document.createElement('dialog'); d.className = 'fxd mnd'; d.setAttribute('aria-labelledby', 'mn-t');
-      const langs = [...document.querySelectorAll('.lang li a')].map(a => `<a href="${TC.esc(a.href)}" lang="${a.lang}">${TC.esc(a.textContent)}</a>`).join('');
-      d.innerHTML = `<div class="fxd-h"><h2 id="mn-t">전체 메뉴</h2><button type="button" aria-label="닫기">✕</button></div><div class="mn-b">${MENU.map(([h, l]) => `<h3>${h}</h3><div>${l.map(([u, n]) => `<a href="${new URL(u, BASE).href}">${n}</a>`).join('')}</div>`).join('')}<h3>Language</h3><div class="mn-l">${langs}</div></div>`;
+      d.innerHTML = `<div class="fxd-h"><h2 id="mn-t">전체 메뉴</h2><button type="button" aria-label="닫기">✕</button></div><div class="mn-b">${MENU.map(([h, l]) => `<h3>${h}</h3><div>${l.map(([u, n]) => `<a href="${new URL(u, BASE).href}">${n}</a>`).join('')}</div>`).join('')}</div>`;
       document.body.append(d); d.addEventListener('click', ev => { if (ev.target === d || ev.target.closest('.fxd-h button,a')) d.close(); }); }
     d.showModal(); d.scrollTop = 0; });
 };
