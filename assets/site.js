@@ -460,9 +460,9 @@ TC.days = () => document.querySelectorAll('.g-days').forEach(g => { const L = [.
 const BASE = new URL('..', document.currentScript ? document.currentScript.src : location.href).href;
 const SR_CITY = [
   ['오사카', 'osaka', 1, '일본', '교토 유니버설 usj 도톤보리'], ['도쿄', 'tokyo', 1, '일본', '동경 시부야 하라주쿠 디즈니'], ['후쿠오카', 'fukuoka', 1, '일본', '하카타 다자이후'],
-  ['삿포로', 'sapporo', 1, '일본', '홋카이도 북해도 오타루 눈축제'], ['미야코지마', 'miyakojima', 1, '일본', '미야코'], ['오키나와', 'okinawa', 2, '일본', '나하 츄라우미'],
+  ['삿포로', 'sapporo', 1, '일본', '홋카이도 북해도 오타루 눈축제'], ['미야코지마', 'miyakojima', 1, '일본', '미야코'], ['오키나와', 'okinawa', 1, '일본', '나하 츄라우미'],
   ['타이베이', 'taipei', 1, '대만', '타이페이 지우펀 야시장'], ['방콕', 'bangkok', 1, '태국', '왕궁 수상시장'], ['푸껫', 'phuket', 0, '태국', '푸켓 피피섬'],
-  ['다낭', 'danang', 2, '베트남', '호이안 바나힐'], ['나트랑', 'nhatrang', 1, '베트남', '냐짱 빈원더스'], ['싱가포르', 'singapore', 1, '싱가포르', '싱가폴 센토사'],
+  ['다낭', 'danang', 1, '베트남', '호이안 바나힐'], ['나트랑', 'nhatrang', 1, '베트남', '냐짱 빈원더스'], ['싱가포르', 'singapore', 1, '싱가포르', '싱가폴 센토사'],
   ['홍콩', 'hongkong', 0, '홍콩', '피크트램'], ['상하이', 'shanghai', 0, '중국', '상해 와이탄 디즈니'], ['칭다오', 'qingdao', 0, '중국', '청도 맥주'],
   ['세부', 'cebu', 0, '필리핀', '호핑 막탄'], ['보홀', 'bohol', 0, '필리핀', '팡라오 초콜릿힐'], ['쿠알라룸푸르', 'kualalumpur', 0, '말레이시아', '코타 말라카'], ['발리', 'bali', 0, '인도네시아', '우붓']];
 const SR_TALK = {일본: ['japan', '일본어'], 중국: ['china', '중국어'], 대만: ['taiwan', '중국어'], 홍콩: ['hongkong', '광둥어'], 태국: ['thailand', '태국어'], 베트남: ['vietnam', '베트남어'], 말레이시아: ['malaysia', '말레이어'], 싱가포르: ['singapore', '영어'], 필리핀: ['philippines', '영어'], 인도네시아: ['indonesia', '인도네시아어']};
@@ -556,10 +556,10 @@ TC.share = () => {
 };
 
 /* ───── 전체 메뉴: 위쪽 5칸과 같은 이름, 같은 순서 ───── */
-const MENU = [['경비', [['family', '도시별 비교'], ['budget', '직접 계산']]], ['코스', [['courses', '해외 코스'], ['korea', '한국 코스']]],
+const MENU = [['경비', [['family', '도시별 비교'], ['budget', '직접 계산']]], ['코스', [['courses', '도시별 코스']]],
   ['준비물', [['plan', '여행 준비물'], ['flight', '비행기 타는 순서'], ['talk/japan', '여행 회화'], ['apps', '나라별 필수 앱']]],
-  ['환율', [['exchange', '오늘의 환율'], ['japan-tax-refund', '일본 면세 환급']]], ['정산', [['settle', 'N빵 정산']]],
-  ['그 밖에', [['luck', '오늘의 여행운'], ['culture', '한국 문화와 예절'], ['contact', '문의하기']]]];
+  ['환율', [['exchange', '오늘의 환율'], ['japan-tax-refund', '일본 면세 환급']]], ['N빵 정산', [['settle', '같이 쓴 돈 나누기']]],
+  ['외국인 친구와', [['korea', '한국 여행 코스'], ['culture', '한국 문화와 예절'], ['apps#korea', '한국에서 쓰는 앱']]], ['그 밖에', [['luck', '오늘의 여행운'], ['contact', '문의하기']]]];
 TC.menu = () => {
   const b = document.querySelector('.mnbtn'); if (!b || !window.HTMLDialogElement) return; let d;
   b.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault();
@@ -576,7 +576,7 @@ TC.next = () => {
   if (!foot) return;
   const st = TC.store.get('tc_trip', {}); let n;
   if (x) { TC.store.set('tc_trip', {...st, c: x[1], s: st.c === x[1] ? st.s || 0 : 0});
-    n = /-cost$/.test(p) && x[2] === 1 ? [`${x[0]} 코스`, '날짜별 일정과 지도', 'guide/' + x[1]] : [`${x[0]} 준비물`, '짐과 예약할 것을 하나씩 체크해요', `plan?to=${x[1]}&go=pack`]; }
+    n = /-cost$/.test(p) && x[2] === 1 ? [`${x[0]} 코스`, '추천 일정을 보거나, 직접 골라 짜요', 'guide/' + x[1]] : [`${x[0]} 준비물`, '짐과 예약할 것을 하나씩 체크해요', `plan?to=${x[1]}&go=pack`]; }
   else if (/\/flight$/.test(p)) { const c = SR_CITY.find(c => c[1] === st.c), k = c && SR_TALK[c[3]]; n = k ? [`${k[1]} 회화`, '발음 듣기와 크게 보여 주기', 'talk/' + k[0]] : ['오늘의 환율', '자주 가는 나라 돈을 한눈에', 'exchange']; }
   if (!n) return;
   const d = document.createElement('div'); d.className = 'wrap nx';
