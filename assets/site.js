@@ -241,10 +241,10 @@ TC.rmap = root => {
     [...pts].sort((a, b) => ord(a) - ord(b)).forEach(p => {
       if (p.b && at.has(p.b)) return;
       const ox = lon2x(p.ll[1], z) - x0, oy = lat2y(p.ll[0], z) - y0; let x = ox, y = oy, k = 0;
-      if (p.b === 'a') { const cx = W / 2, cy = H / 2, dx = ox - cx, dy = oy - cy, t = Math.min(1, (cx - 74) / Math.abs(dx || 1), (cy - 24) / Math.abs(dy || 1)); x = cx + dx * t; y = cy + dy * t;
+      if (p.b === 'a') { const cx = W / 2, cy = H / 2, dx = ox - cx, dy = oy - cy, t = Math.min(1, (cx - (cur ? 74 : 56)) / Math.abs(dx || 1), (cy - 24) / Math.abs(dy || 1)); x = cx + dx * t; y = cy + dy * t;
         if (t < 1) far = Math.round(Math.hypot(dx, dy) * 40075 * Math.cos(p.ll[0] * Math.PI / 180) / (T256 * 2 ** z));
         /* 장소 핀을 가리지 않는 높이로 */
-        const free = v => v > 20 && v < H - 20 && !(v > H - 46 && x > W - 200) && !placed.some(o => Math.abs(o[0] - x) < 84 && Math.abs(o[1] - v) < 32), s = [0, 34, -34, 68, -68, 102, -102, 136, -136].find(o => free(y + o)); y += s || 0; at.set('a', [x, y]); return; }
+        const free = v => v > 20 && v < H - 20 && !(v > H - 46 && x > W - 200) && !placed.some(o => Math.abs(o[0] - x) < (cur ? 84 : 66) && Math.abs(o[1] - v) < 32), s = [0, 34, -34, 68, -68, 102, -102, 136, -136].find(o => free(y + o)); y += s || 0; at.set('a', [x, y]); return; }
       while (k < 18 && placed.some(o => Math.hypot(o[0] - x, o[1] - y) < 26)) { k++; const a = k * 2.4, r = 18 + 5 * Math.floor(k / 4); x = ox + Math.cos(a) * r; y = oy + Math.sin(a) * r; }
       placed.push([x, y]); at.set(pk(p), [x, y]);
     });
@@ -257,7 +257,7 @@ TC.rmap = root => {
     });
     const once = new Set();
     pts.forEach(p => {
-      if (p.b) { if (once.has(p.b)) return; once.add(p.b); const e = document.createElement('span'), [x, y] = at.get(p.b); e.className = 'rm-base'; e.style.left = x + 'px'; e.style.top = y + 'px'; e.innerHTML = `<svg aria-hidden="true"><use href="#pk-${p.k}"/></svg>${p.b === 'a' ? esc(p.name) + (far ? ` ${far}km` : '') : '<b class="sr">' + esc(p.name) + '</b>'}`; e.title = p.name; marks.appendChild(e); return; }
+      if (p.b) { if (once.has(p.b)) return; once.add(p.b); const e = document.createElement('span'), [x, y] = at.get(p.b); e.className = 'rm-base'; e.style.left = x + 'px'; e.style.top = y + 'px'; e.innerHTML = `<svg aria-hidden="true"><use href="#pk-${p.k}"/></svg>${p.b === 'a' ? esc(p.name) + (far && cur ? ` ${far}km` : '') : '<b class="sr">' + esc(p.name) + '</b>'}`; e.title = p.name; marks.appendChild(e); return; }
       const b = document.createElement('button'); b.type = 'button'; b.className = 'rm-pin pk-' + p.k;
       const [px, py] = at.get(p.day + '-' + p.n); b.style.left = px + 'px'; b.style.top = py + 'px';
       if (!cur) b.style.setProperty('--dc', DAYC[(p.day - 1) % DAYC.length]);

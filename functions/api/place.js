@@ -35,6 +35,7 @@ const named = (o, ko) => ko ? {...o, r: o.r.map(x => /[가-힣]/.test(x.n) ? x :
 /* 호텔 주소: 그대로 → 우편번호·번지 빼기 → 동네까지만. 뒤로 갈수록 '근처' */
 export const steps = q => { const a = q.replace(/〒/g, '').replace(/\b\d{3}-\d{4}\b|\b\d{5,6}\b/g, ' ').replace(/\b(japan|taiwan|thailand|singapore|vietnam|viet nam|philippines|malaysia|indonesia|china)\b|日本|일본/gi, ' ').replace(/([a-z])[ -](city|ku|ward)\b/gi, '$1').replace(/\s+/g, ' ').replace(/(\s*,\s*)+/g, ', ').replace(/^[,\s]+|[,\s]+$/g, '');
   const jp = /[都道府県市区町村]/.test(a) && a.match(/^(.*?[^\d\s])\s*(\d+)/), b = jp ? [`${jp[1]}${jp[2]}丁目`, jp[1]] : [a.replace(/(^|,\s*)[\d][\d-]*[a-z]?\s+/gi, '$1'), a.split(', ').slice(1).join(', ').replace(/(^|,\s*)[\d][\d-]*[a-z]?\s+/gi, '$1')];
+  if (/[가-힣]역$/.test(a)) b.unshift(a.slice(0, -1));
   return [...new Set([q, a, ...b].map(x => x.trim()))].filter(x => x.length > 2).slice(0, 4); };
 let next = 0;
 export async function onRequestGet({request, env, waitUntil}) {
