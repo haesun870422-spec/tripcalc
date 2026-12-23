@@ -927,7 +927,8 @@ footer .logo{color:var(--gold-hi);font-family:var(--serif)}
 .fxbtn svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--gold-ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.fxbtn b{font-size:15px;font-weight:600}
 .nav .lang{order:4}
 @media(max-width:560px){.nav .wrap{gap:4px 8px}.logo{margin-right:auto}.fxbtn,.nav .lang{order:2}.nav .links{order:5;justify-content:space-between;padding-right:0;margin:0 -8px;flex-basis:calc(100% + 16px)}.links a{padding:10px 7px}.links:has(+.fxbtn) a{font-size:16px}.fxbtn+.lang summary span{display:none}.fxbtn+.lang summary{min-height:44px;width:44px;padding:0;justify-content:center}}
-@media(max-width:374px){.fxbtn{padding:0 11px}.fxbtn svg{display:none}.nav .wrap{column-gap:6px}.links a{padding-inline:5px;font-size:15px}}
+@media(min-width:861px) and (max-width:1100px){.nav .wrap{column-gap:12px}.logo .mark{width:28px;height:28px}}
+@media(max-width:374px){.logo .mark{width:24px;height:24px}.logo{gap:6px;font-size:17px}.fxbtn{padding:0 11px}.fxbtn svg{display:none}.nav .wrap{column-gap:6px}.links a{padding-inline:5px;font-size:15px}}
 /* 숫자판 환율 계산기 */
 .fc{display:grid;gap:9px;max-width:440px;margin-inline:auto;width:100%}
 .fc-h{margin:0;font-weight:700;font-size:16px}
@@ -968,11 +969,9 @@ div.dep{position:relative;cursor:pointer}.dep-go{color:inherit;text-decoration:n
 .sumbar.on{transform:none;visibility:visible}.sumbar small{display:block;font-size:14px;opacity:.85}.sumbar b{font-size:22px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.sumbar span:last-child{font-size:14px;font-weight:700;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.sumbar{transition:none}}
 /* C. 접는 환율표 */
-.board>summary{list-style:none;cursor:pointer;align-items:center;min-height:52px}.board>summary::-webkit-details-marker{display:none}
-.board>summary i{font-style:normal;font-weight:700;color:var(--ink-2)}.board>summary i::after{content:"";display:inline-block;width:8px;height:8px;margin:0 2px 3px 8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
-.board[open]>summary i::after{transform:rotate(225deg);margin-bottom:-2px}details.board>summary::after{content:none!important;display:none}.board .c1{display:none}.board[open] .c1{display:inline}.board[open] .c0{display:none}
-.board:not([open]){padding-bottom:0}.board:not([open])>summary{padding-block:6px}
-@media(min-width:861px){.home-hero .board>summary{cursor:default;pointer-events:none}.board>summary i{display:none}}
+.rb{padding:0}.rb .board-head{align-items:center;padding:6px 18px 4px}.rb .board-head a{display:flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;color:var(--link);text-underline-offset:4px}
+.rb ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule)}.rb li{margin:0;border-right:1px solid var(--rule)}.rb li:nth-child(3n){border-right:0}.rb li:nth-child(n+4){border-top:1px solid var(--rule)}
+.rb li a{display:block;padding:10px 4px 11px;text-align:center;color:var(--ink);text-decoration:none}.rb li span{display:block;font-size:14px;color:var(--mute);white-space:nowrap;letter-spacing:-.02em}.rb li span b{font-weight:600}.rb li strong{display:block;font:600 23px/1.25 var(--sign);font-variant-numeric:tabular-nums}.rb .rate-credit{padding:8px 18px 10px}
 /* D. 지도 도시 이름 */
 .routemap .rm-name{font:700 21px var(--sans);fill:#fff;paint-order:stroke;stroke:#0E1B38;stroke-width:7px;stroke-linejoin:round}
 /* F. 고른 나라만 */
