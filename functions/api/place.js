@@ -30,15 +30,19 @@ const BRAND = [['이치란', 'ichiran'], ['잇푸도', '一風堂'], ['블루보
   ['유니클로', 'uniqlo'], ['무인양품', 'muji'], ['다이소', 'daiso'], ['빅카메라', 'ビックカメラ'], ['요도바시', 'ヨドバシカメラ'], ['도큐핸즈', 'ハンズ'], ['돈키호테', 'ドン・キホーテ'], ['마츠야', '松屋'], ['요시노야', '吉野家'], ['스키야', 'すき家'], ['사이제리야', 'サイゼリヤ'], ['코메다', 'コメダ珈琲店'],
   ['포켓몬센터', 'ポケモンセンター'], ['콩카페', 'cộng cà phê'], ['피자포피스', "pizza 4p's"], ['하이디라오', 'haidilao'], ['딘타이펑', 'din tai fung'], ['팀호완', 'tim ho wan'], ['졸리비', 'jollibee'], ['맥도날드', "mcdonald's"], ['쉐이크쉑', 'shake shack']];
 export const brand = q => { const b = BRAND.find(([k]) => q.replace(/\s/g, '').includes(k.replace(/\s/g, ''))); if (!b) return [q, '']; const rx = new RegExp([...b[0].replace(/\s/g, '')].join('\\s*')); return [q.replace(rx, b[1]).trim().toLowerCase(), b[0]]; };
-const named = (o, ko) => ko ? {r: o.r.map(x => /[가-힣]/.test(x.n) ? x : {...x, n: `${ko} (${x.n})`.slice(0, 40)})} : o;
+const named = (o, ko) => ko ? {...o, r: o.r.map(x => /[가-힣]/.test(x.n) ? x : {...x, n: `${ko} (${x.n})`.slice(0, 40)})} : o;
 
+/* 호텔 주소: 그대로 → 우편번호·번지 빼기 → 동네까지만. 뒤로 갈수록 '근처' */
+export const steps = q => { const a = q.replace(/〒/g, '').replace(/\b\d{3}-\d{4}\b|\b\d{5,6}\b/g, ' ').replace(/\b(japan|taiwan|thailand|singapore|vietnam|viet nam|philippines|malaysia|indonesia|china)\b|日本|일본/gi, ' ').replace(/([a-z])[ -](city|ku|ward)\b/gi, '$1').replace(/\s+/g, ' ').replace(/(\s*,\s*)+/g, ', ').replace(/^[,\s]+|[,\s]+$/g, '');
+  const jp = /[都道府県市区町村]/.test(a) && a.match(/^(.*?[^\d\s])\s*(\d+)/), b = jp ? [`${jp[1]}${jp[2]}丁目`, jp[1]] : [a.replace(/(^|,\s*)[\d][\d-]*[a-z]?\s+/gi, '$1'), a.split(', ').slice(1).join(', ').replace(/(^|,\s*)[\d][\d-]*[a-z]?\s+/gi, '$1')];
+  return [...new Set([q, a, ...b].map(x => x.trim()))].filter(x => x.length > 2).slice(0, 4); };
 let next = 0;
 export async function onRequestGet({request, env, waitUntil}) {
   const u = new URL(request.url).searchParams, c = u.get('c') || '', raw = (u.get('q') || '').normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase(), [q, ko] = brand(raw);
   if (env?.PLACE_OFF) return reply({error: 'off'}, 503);
   if (!Object.hasOwn(CITY, c)) return reply({error: 'unknown city'}, 404);
-  if (raw.length < 2 || raw.length > 40) return reply({error: 'bad query'}, 400);
-  const cache = caches.default, key = new Request(`https://tripcalc.kr/__place/v1/${c}/${encodeURIComponent(q)}`), hit = await cache.match(key);
+  if (raw.length < 2 || raw.length > (u.get('h') ? 120 : 40)) return reply({error: 'bad query'}, 400);
+  const cache = caches.default, key = new Request(`https://tripcalc.kr/__place/v1/${u.get('h') ? 'h/' : ''}${c}/${encodeURIComponent(q)}`), hit = await cache.match(key);
   /* 못 찾은 답은 손님 폰에 오래 남기지 않아요. 나중에 찾아지게 고쳐도 계속 못 찾은 걸로 보이거든요 */
   const send = o => reply(named(o, ko), 200, o.r.length ? 86400 : 0);
   if (hit) return send(await hit.json());
@@ -46,10 +50,14 @@ export async function onRequestGet({request, env, waitUntil}) {
   const now = Date.now(), at = Math.max(now, next); if (at - now > 4000) return reply({error: 'busy'}, 429);
   next = at + 1100; if (at > now) await new Promise(r => setTimeout(r, at - now));
   const [la, lo] = CITY[c];
+  const ask = q => fetch('https://nominatim.openstreetmap.org/search?' + new URLSearchParams({q, format: 'jsonv2', limit: '10', addressdetails: '1', 'accept-language': 'ko,en', viewbox: [lo - R, la + R, lo + R, la - R].map(v => v.toFixed(2)).join(), bounded: '1'}), {headers: {'User-Agent': UA, Referer: 'https://tripcalc.kr/', Accept: 'application/json'}});
   try {
-    const r = await fetch('https://nominatim.openstreetmap.org/search?' + new URLSearchParams({q, format: 'jsonv2', limit: '10', addressdetails: '1', 'accept-language': 'ko,en', viewbox: [lo - R, la + R, lo + R, la - R].map(v => v.toFixed(2)).join(), bounded: '1'}), {headers: {'User-Agent': UA, Referer: 'https://tripcalc.kr/', Accept: 'application/json'}});
-    if (!r.ok) return reply({error: 'unavailable', s: r.status}, 502);
-    const o = {r: slim(await r.json())};
+    let o = {r: []};
+    for (const [i, x] of (u.get('h') ? steps(q) : [q]).entries()) {
+      if (i) { const t = Math.max(Date.now(), next); next = t + 1100; await new Promise(r => setTimeout(r, t - Date.now())); }
+      const r = await ask(x); if (!r.ok) return reply({error: 'unavailable', s: r.status}, 502);
+      o = {r: slim(await r.json()), ...(i > 1 ? {near: 1} : {})}; if (o.r.length) break;
+    }
     waitUntil(cache.put(key, new Response(JSON.stringify(o), {headers: {'cache-control': `public, max-age=${o.r.length ? 2592000 : 86400}`}})));
     return send(o);
   } catch (e) { return reply({error: 'unavailable'}, 502); }
