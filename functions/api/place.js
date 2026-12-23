@@ -44,7 +44,7 @@ export const blockOf = q => { const m = q.replace(/\d{3}-\d{4}/g, ' ').replace(/
 export const around = (hs, ps, [la, lo], q) => { const m1 = (a, b) => Math.round(Math.hypot((a[0] - la) * 111320, (a[1] - lo) * 111320 * Math.cos(la * Math.PI / 180))), bl = blockOf(q), seen = new Set();
   return [...hs, ...ps].filter(x => x && x.name).map(x => { const a = x.address || {}, h = String(a.house_number || '').replace(/[−‐–]/g, '-'), rd = (a.road || '').toLowerCase(), o = {n: x.name.trim().slice(0, 60), ll: [+(+x.lat).toFixed(5), +(+x.lon).toFixed(5)], k: kindOf(x.category, x.type)};
     o.d = m1(o.ll); if (h && (bl ? h === bl || /-/.test(h) && bl.endsWith('-' + h) : rd && q.includes(rd) && new RegExp('(^|\\D)' + h.replace(/[^\w-]/g, '') + '(\\D|$)').test(q))) o.m = 1; return o; })
-    .filter(o => o.d <= 450 && !seen.has(o.n) && seen.add(o.n)).sort((a, b) => (b.m || 0) - (a.m || 0) || (b.k === 'hotel') - (a.k === 'hotel') || a.d - b.d).slice(0, 8); };
+    .filter(o => o.d <= 450 && !seen.has(o.n) && seen.add(o.n)).sort((a, b) => (b.m || 0) - (a.m || 0) || (b.k === 'hotel') - (a.k === 'hotel') || a.d - b.d).slice(0, 6); };
 let next = 0;
 const turn = async () => { const t = Math.max(Date.now(), next); if (t - Date.now() > 4000) return false; next = t + 1100; if (t > Date.now()) await new Promise(r => setTimeout(r, t - Date.now())); return true; };
 const HD = {headers: {'User-Agent': UA, Referer: 'https://tripcalc.kr/', Accept: 'application/json'}}, OSM = 'https://nominatim.openstreetmap.org/';
