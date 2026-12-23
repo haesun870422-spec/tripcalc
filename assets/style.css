@@ -1231,3 +1231,4 @@ html:has(.n2){scroll-padding-top:70px}@media(min-width:861px){.g-map{top:70px!im
 @media(max-width:374px){.nav.n2 .links .wrap a{font-size:15px;letter-spacing:-.05em}}
 .nav.n2 .links .wrap a{white-space:nowrap}
 .g-hero .shr-p{margin:18px 0 0!important}
+.fr-l a[aria-current]{background:var(--night);border-color:var(--night);color:#fff}

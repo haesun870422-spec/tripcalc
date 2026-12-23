@@ -613,3 +613,13 @@ const boot3 = () => {
 const boot2 = () => { boot(); langbar(); boot3(); const h = document.querySelector('.hero[data-flight]'); if (h) requestAnimationFrame(() => TC.flight(h)); };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot2); else boot2();
 }
+
+/* ───── 언어 줄: 눌러도 보던 자리에 그대로 있고, 뒤로 가기에 언어가 쌓이지 않아요 ───── */
+document.addEventListener('DOMContentLoaded', () => {
+  const L = document.querySelector('.fr-l'), K = 'tc_lang_y'; if (!L) return;
+  const at = () => L.getBoundingClientRect().top;
+  try { const y = sessionStorage.getItem(K); sessionStorage.removeItem(K);
+    if (y !== null) { const fix = () => scrollBy({top: at() - y, behavior: 'instant'}); fix(); requestAnimationFrame(fix); } } catch (_) {}
+  L.addEventListener('click', e => { const a = e.target.closest('a'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); if (a.hasAttribute('aria-current')) return;
+    try { sessionStorage.setItem(K, at()); } catch (_) {} location.replace(a.href); });
+});
