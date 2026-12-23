@@ -1016,7 +1016,9 @@ div.dep{position:relative;cursor:pointer}.dep-go{color:inherit;text-decoration:n
 .c-tabs a[aria-current=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 /* G. 메뉴 이름 */
 @media(min-width:561px){.links .ms{display:none}}
-@media(max-width:560px){.nav .links:lang(ko){display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 -8px}.nav .links:lang(ko) a{text-align:center;padding:10px 2px;font-size:16px}}
+@media(min-width:561px){.nav:lang(ko) .wrap{flex-wrap:wrap}.nav:lang(ko) .logo{margin-right:auto}.nav .links:lang(ko){order:5;flex-basis:100%}}
+@media(max-width:560px){.nav .links:lang(ko){display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:0;margin:0 -8px}.nav .links:lang(ko) a{text-align:center;padding:10px 4px;font-size:16px;letter-spacing:-.03em}}
+@media(max-width:374px){.nav .links:lang(ko) a{font-size:15px;padding-inline:1px;letter-spacing:-.05em}}
 
 /* 환율 전날 대비와 6개월 그래프 */
 .rb li em{display:block;min-height:18px;font:500 12.5px/18px var(--sans);font-variant-numeric:tabular-nums;color:var(--mute);letter-spacing:-.02em;white-space:nowrap}.up{color:#C22F2F!important}.dn{color:#1F56B5!important}
