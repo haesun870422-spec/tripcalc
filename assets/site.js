@@ -358,7 +358,7 @@ TC.fxCalc = (root, base, opt = {}) => {
     + `<div class="fc-d"><div class="fc-l fc-in"><p><small>넣을 금액</small><b class="fc-f"></b></p><p class="fc-v"><output class="fc-a"></output><i></i></p></div>`
     + `<div class="fc-g"><p class="fc-u"></p><button type="button" class="fc-s" data-k="⇄"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M4.5 15.5 8 19l3.5-3.5M16 20V5M12.5 8.5 16 5l3.5 3.5"/></svg><span></span></button></div>`
     + `<div class="fc-l fc-out"><p><small>바꾼 금액</small><b class="fc-to"></b></p><p class="fc-v"><output class="fc-r" aria-live="polite">…</output><i></i></p></div></div>`
-    + `<a class="fc-t" href="${base}japan-tax-refund.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"/><path d="M9.5 14.5l5-5"/></svg><b>일본 면세, 얼마 돌려받을까?</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></a>`
+    + `<a class="fc-t" href="${base}japan-tax-refund"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"/><path d="M9.5 14.5l5-5"/></svg><b>일본 면세, 얼마 돌려받을까?</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></a>`
     + (opt.fee ? '<div class="fc-c" role="group" aria-label="수수료"><button type="button" data-fee="0">기준 환율</button><button type="button" data-fee="1.5">카드 +1.5%</button><button type="button" data-fee="3">현금 +3%</button></div>' : '')
     + `<div class="fc-k">${KEYS.map(k => `<button type="button" data-k="${k}"${LBL[k] ? ` class="o" aria-label="${LBL[k]}"` : ''}>${k === 'C' ? '전체<br>지움' : k}</button>`).join('')}</div>`
     + `<p class="rate-c"></p>`;
@@ -397,12 +397,123 @@ TC.fxBtn = () => { const b = document.querySelector('.fxbtn'); if (!b) return;
   let d; b.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault();
     if (!d) { d = document.createElement('dialog'); d.className = 'fxd'; d.setAttribute('aria-labelledby', 'fxd-t');
       d.innerHTML = '<div class="fxd-h"><h2 id="fxd-t">환전계산기</h2><button type="button" aria-label="닫기">✕</button></div><div></div>'; document.body.append(d);
-      TC.fxCalc(d.lastElementChild, b.getAttribute('href').replace(/exchange\.html$/, ''), {keys: d});
+      TC.fxCalc(d.lastElementChild, b.getAttribute('href').replace(/exchange(\.html)?$/, ''), {keys: d});
       d.querySelector('.fxd-h button').addEventListener('click', () => d.close()); d.addEventListener('click', ev => { if (ev.target === d) d.close(); }); }
     d.showModal(); });
 };
+
+/* ───── 찾기: 도시, 준비물, 계산기, 그리고 '3만 엔' 같은 금액을 바로 계산 ───── */
+const BASE = new URL('..', document.currentScript ? document.currentScript.src : location.href).href;
+const SR_CITY = [
+  ['오사카', 'osaka', 1, '일본', '교토 유니버설 usj 도톤보리'], ['도쿄', 'tokyo', 1, '일본', '동경 시부야 하라주쿠 디즈니'], ['후쿠오카', 'fukuoka', 1, '일본', '하카타 다자이후'],
+  ['삿포로', 'sapporo', 1, '일본', '홋카이도 북해도 오타루 눈축제'], ['미야코지마', 'miyakojima', 1, '일본', '미야코'], ['오키나와', 'okinawa', 2, '일본', '나하 츄라우미'],
+  ['타이베이', 'taipei', 1, '대만', '타이페이 지우펀 야시장'], ['방콕', 'bangkok', 1, '태국', '왕궁 수상시장'], ['푸껫', 'phuket', 0, '태국', '푸켓 피피섬'],
+  ['다낭', 'danang', 2, '베트남', '호이안 바나힐'], ['나트랑', 'nhatrang', 1, '베트남', '냐짱 빈원더스'], ['싱가포르', 'singapore', 1, '싱가포르', '싱가폴 센토사'],
+  ['홍콩', 'hongkong', 0, '홍콩', '피크트램'], ['상하이', 'shanghai', 0, '중국', '상해 와이탄 디즈니'], ['칭다오', 'qingdao', 0, '중국', '청도 맥주'],
+  ['세부', 'cebu', 0, '필리핀', '호핑 막탄'], ['보홀', 'bohol', 0, '필리핀', '팡라오 초콜릿힐'], ['쿠알라룸푸르', 'kualalumpur', 0, '말레이시아', '코타 말라카'], ['발리', 'bali', 0, '인도네시아', '우붓']];
+const SR_TALK = {일본: ['japan', '일본어'], 중국: ['china', '중국어'], 대만: ['taiwan', '중국어'], 홍콩: ['hongkong', '광둥어'], 태국: ['thailand', '태국어'], 베트남: ['vietnam', '베트남어'], 말레이시아: ['malaysia', '말레이어'], 싱가포르: ['singapore', '영어'], 필리핀: ['philippines', '영어'], 인도네시아: ['indonesia', '인도네시아어']};
+const SR = () => {
+  const o = [], add = (t, d, u, k) => o.push({t, d, u, k: (t + ' ' + k).toLowerCase().replace(/\s+/g, '')});
+  const of = c => SR_CITY.filter(x => x[3] === c).map(x => x[0] + x[4]).join(' ');
+  /* 0: 코스만, 1: 경비와 코스, 2: 경비만 */
+  SR_CITY.forEach(([n, s, h, c, k]) => {
+    if (h) add(`${n} 경비`, '1인당 얼마 드는지', s + '-cost', `${c} ${k} 비용 예산 가격 물가`);
+    if (h < 2) add(`${n} 코스`, '날짜별 일정과 지도', 'guide/' + s, `${c} ${k} 일정 여행 지도 날씨 관광`);
+  });
+  add('맞춤 여행 짜기', '준비 상태와 짐을 한눈에', 'plan', '일정 준비물 짐 체크리스트 캐리어 여권 항공권 숙소 호텔 esim 이심 유심 보험 로밍 ai');
+  add('엔화 계산기', '금액표, 암산법, 환전 팁', 'yen', of('일본') + ' 일본 엔 100엔 환전 환율 트래블카드');
+  add('베트남 동 계산기', '0 하나 빼고 반으로', 'dong', of('베트남') + ' vnd 환전 환율');
+  add('바트 계산기', '금액표, 암산법, 환전 팁', 'baht', of('태국') + ' 태국 환전 환율 atm');
+  add('대만 달러 계산기', '금액표, 암산법, 환전 팁', 'twd', of('대만') + ' 대만 twd 환전 환율');
+  add('환전계산기', '14개 통화를 원화로', 'exchange', '환율 달러 유로 위안 페소 링깃 루피아 파운드 환전 미국 유럽');
+  add('여행 경비 계산기', '넣으면 총액과 1인당 예산', 'budget', '예산 비용 도시별 비교');
+  add('여행 N빵 정산', '누가 누구에게 얼마 보낼지', 'settle', '엔빵 더치페이 나누기 송금 친구 계산');
+  add('일본 면세 환급 계산기', '얼마 돌려받는지', 'japan-tax-refund', of('일본') + ' 택스리펀드 돈키호테 쇼핑 세금 소비세');
+  add('가족 여행 경비 계산기', '11개 도시를 한 번에 비교', 'family', '부모님 아이 아기 효도 4인 설 연휴');
+  Object.entries(SR_TALK).forEach(([c, [s, l]]) => add(`${c} 여행 회화`, `${l} 발음 듣기와 주의할 점`, 'talk/' + s, `${l} ${of(c)} 말 인사 번역 예절 팁`));
+  add('비행기 타는 순서', '공항 도착부터 입국심사까지', 'flight', '공항 처음 수하물 기내 액체 보조배터리 보안검색 입국심사 체크인');
+  add('나라별 필수 앱', '예약, 택시, 지도, 결제', 'apps', '그랩 택시 어플 우버 지도 입국신고 예약');
+  add('한국 여행 코스', '1박 2일부터 6박 7일까지', 'korea', '서울 부산 경주 국내');
+  add('한국 문화와 예절', '외국인 친구에게 알려 주기', 'culture', '외국인');
+  add('오늘의 여행운', '띠별 행운의 여행지', 'luck', '운세 띠 재미');
+  add('문의와 제안', '틀린 정보나 바라는 점', 'contact', '문의 연락 제보');
+  return o;
+};
+const SR_CUR = [['홍콩달러', 'HKD'], ['대만달러', 'TWD'], ['싱가포르달러', 'SGD'], ['호주달러', 'AUD'], ['달러', 'USD'], ['불', 'USD'], ['엔화', 'JPY'], ['엔', 'JPY'], ['유로', 'EUR'], ['바트', 'THB'], ['동', 'VND'], ['위안', 'CNY'], ['루피아', 'IDR'], ['페소', 'PHP'], ['파운드', 'GBP'], ['링깃', 'MYR'], ['원', 'KRW']];
+TC.money = q => {
+  const m = q.replace(/[\s,]/g, '').match(/^(\d+(?:\.\d+)?)(억|천만|백만|십만|만|천|백)?(?:(\d+)(천|백)?)?([가-힣]+?)(?:은|는|이|얼마|몇원|환율|계산)*$/);
+  if (!m) return null;
+  const U = {억: 1e8, 천만: 1e7, 백만: 1e6, 십만: 1e5, 만: 1e4, 천: 1e3, 백: 100}, c = SR_CUR.find(x => x[0] === m[5]);
+  if (!c) return null;
+  const n = Number(m[1]) * (U[m[2]] || 1) + (m[3] ? Number(m[3]) * (U[m[4]] || 1) : 0);
+  return n > 0 && n < 1e13 ? {n, c: c[1]} : null;
+};
+TC.find = (q, list) => {
+  const ws = q.toLowerCase().trim().split(/\s+/).filter(Boolean); if (!ws.length) return [];
+  const one = ws.join('');
+  return list.map((x, i) => { const t = x.t.toLowerCase().replace(/\s+/g, '');
+    const hit = x.k.includes(one) || ws.every(w => x.k.includes(w)); if (!hit) return null;
+    return {x, i, s: (t.startsWith(one) ? 0 : t.includes(one) ? 1 : ws.some(w => t.includes(w)) ? 2 : 3)}; }).filter(Boolean).sort((a, b) => a.s - b.s || a.i - b.i).map(r => r.x).slice(0, 8);
+};
+TC.search = () => {
+  const opens = document.querySelectorAll('.srbtn,[data-search]'); if (!opens.length || !window.HTMLDialogElement) return;
+  let d, list, inp, out, R = null;
+  const row = x => `<li><a href="${BASE}${x.u}"><b>${TC.esc(x.t)}</b><small>${TC.esc(x.d)}</small></a></li>`;
+  const draw = () => {
+    const q = inp.value, m = TC.money(q); let h = '';
+    if (m && R) { const page = {JPY: 'yen', VND: 'dong', THB: 'baht', TWD: 'twd'}[m.c];
+      if (m.c === 'KRW') h = `<div class="sr-m"><p>${TC.grp(m.n)}원이면</p>${['JPY', 'USD', 'VND', 'THB', 'TWD'].map(c => `<p><b>${TC.grp((m.n / R.rates[c]).toFixed(c === 'JPY' || c === 'VND' ? 0 : 1))}</b> ${TC.NAME[c]}</p>`).join('')}</div>`;
+      else h = `<a class="sr-m" href="${BASE}${page ? `${page}?amt=${m.n}` : `exchange?from=${m.c}&amt=${m.n}`}"><p>${TC.grp(m.n)}${TC.NAME[m.c]}</p><p class="v">${Math.round(m.n * R.rates[m.c]).toLocaleString('ko-KR')}원</p></a>`;
+      h += `<p class="rate-c">${TC.creditHTML(R)}</p>`; }
+    const r = m ? [] : TC.find(q, list);
+    if (r.length) h += `<ul class="sr-l">${r.map(row).join('')}</ul>`;
+    else if (!m && q.trim()) h += `<p class="sr-n">'${TC.esc(q.trim())}'에 맞는 페이지가 아직 없어요. <a href="${BASE}contact">추가해 달라고 하기</a></p>`;
+    else if (!m) h += `<p class="sr-h">많이 찾는 것</p><div class="sr-c">${['오사카', '도쿄', '다낭', '3만 엔', '10만 동', '짐', '면세', '회화'].map(w => `<button type="button">${w}</button>`).join('')}</div>`;
+    out.innerHTML = h;
+  };
+  const open = () => {
+    if (!d) { list = SR(); d = document.createElement('dialog'); d.className = 'fxd srd'; d.setAttribute('aria-label', '사이트에서 찾기');
+      d.innerHTML = '<form class="sr-f" role="search"><input type="search" enterkeyhint="search" autocomplete="off" placeholder="도시, 준비물, 3만 엔" aria-label="찾을 말"><button type="button" aria-label="닫기">✕</button></form><div class="sr-o" aria-live="polite"></div>';
+      document.body.append(d); inp = d.querySelector('input'); out = d.querySelector('.sr-o');
+      inp.addEventListener('input', draw);
+      d.querySelector('form').addEventListener('submit', e => { e.preventDefault(); const a = out.querySelector('.sr-l a,a.sr-m'); if (a) location.href = a.href; });
+      d.addEventListener('click', e => { if (e.target === d || e.target.closest('.sr-f button')) return d.close(); const b = e.target.closest('.sr-c button'); if (b) { inp.value = b.textContent; draw(); } });
+      TC.rates().then(r => { R = r; draw(); }); }
+    inp.value = ''; draw(); d.showModal(); inp.focus();
+  };
+  opens.forEach(b => b.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); open(); }));
+};
+
+/* ───── 경비 글과 코스에 '친구에게 보내기' ───── */
+TC.share = () => {
+  if (TC.lang !== 'ko') return;
+  const p = location.pathname.replace(/\.html$/, ''), cost = /-cost$/.test(p), guide = /\/guide\/[a-z]+$/.test(p);
+  if (!cost && !guide) return;
+  const at = document.querySelector(cost ? '.article .btn' : '.g-hero .facts'); if (!at) return;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'btn-ghost shr'; b.textContent = '친구에게 보내기';
+  if (cost) at.after(' ', b); else { const w = document.createElement('p'); w.className = 'shr-p'; w.append(b); at.after(w); }
+  b.addEventListener('click', async () => {
+    const c = document.querySelector('link[rel=canonical]'), url = c ? c.href : location.href, title = document.title.split(' | ')[0];
+    if (navigator.share) { try { await navigator.share({title, url}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(title + '\n' + url); b.textContent = '링크를 복사했어요'; } catch (e) { b.textContent = '복사가 막혔어요'; }
+    setTimeout(() => b.textContent = '친구에게 보내기', 2200);
+  });
+};
+
+/* ───── 통화 페이지(엔화, 동, 바트, 대만 달러): 표의 원화를 오늘 환율로 ───── */
+TC.curPage = () => {
+  const root = document.querySelector('[data-curpage]'); if (!root) return;
+  const c = root.dataset.curpage, qa = TC.num(new URLSearchParams(location.search).get('amt'));
+  TC.fxCalc(document.getElementById('fc'), '', {fee: 1, start: {from: c, to: 'KRW', amt: qa > 0 ? String(qa) : root.dataset.amt}});
+  TC.rates().then(r => { const k = r.rates[c]; if (!r.live) return;
+    document.querySelectorAll('[data-w]').forEach(e => { const [a, b] = e.dataset.w.split('-').map(Number), f = v => { const w = v * k; return (w >= 1e4 ? Math.round(w / 100) * 100 : Math.round(w / 10) * 10).toLocaleString('ko-KR'); }; e.textContent = (b ? f(a) + '~\u200b' + f(b) : f(a)) + '원'; });
+    document.querySelectorAll('[data-f]').forEach(e => { const v = e.dataset.f / k, u = c === 'VND' ? 1000 : c === 'JPY' ? 10 : 1; e.textContent = (Math.round(v / u) * u).toLocaleString('ko-KR') + TC.NAME[c]; });
+    const g = document.getElementById('gap'); if (g) { const p = (k / g.dataset.k - 1) * 100; g.textContent = Math.abs(p) < .5 ? '오늘은 암산과 실제 환율이 거의 같아요.' : `오늘은 실제가 암산보다 ${Math.abs(p).toFixed(1)}% ${p > 0 ? '비싸요' : '싸요'}.`; }
+    const s = document.getElementById('asof'); if (s) s.innerHTML = TC.creditHTML(r);
+  });
+};
 const boot3 = () => {
-  TC.fxBtn();
+  TC.fxBtn(); TC.search(); TC.share(); TC.curPage();
   document.querySelectorAll('.wx[data-c]').forEach(TC.weather);
   document.querySelectorAll('.fx[data-cur]').forEach(TC.fxLine);
   TC.appIcons();
