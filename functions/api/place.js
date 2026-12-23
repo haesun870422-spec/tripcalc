@@ -25,14 +25,21 @@ export const slim = j => { const seen = new Set(); return j.map(x => {
   return {n, ll: [+(+x.lat).toFixed(5), +(+x.lon).toFixed(5)], k: kindOf(x.category, x.type), a: [a.suburb || a.quarter || a.neighbourhood || a.town || a.village, a.city || a.county || a.state].filter((v, i, L) => v && L.indexOf(v) === i).join(', ').slice(0, 60)};
 }).filter(x => { const k = x.n + x.ll.map(v => v.toFixed(3)); return x.n && !seen.has(k) && seen.add(k); }).slice(0, 6); };
 
+/* 한글로는 지도에 잘 없는 유명 가게. 현지 이름으로 바꿔 물어보고, 결과에는 한글 이름을 같이 보여 줘요 */
+const BRAND = [['이치란', 'ichiran'], ['잇푸도', '一風堂'], ['블루보틀', 'blue bottle coffee'], ['스타벅스', 'starbucks'], ['쿠라스시', 'くら寿司'], ['구라스시', 'くら寿司'], ['스시로', 'スシロー'], ['규카츠 모토무라', '牛かつもと村'], ['모토무라', '牛かつもと村'],
+  ['유니클로', 'uniqlo'], ['무인양품', 'muji'], ['다이소', 'daiso'], ['빅카메라', 'ビックカメラ'], ['요도바시', 'ヨドバシカメラ'], ['도큐핸즈', 'ハンズ'], ['돈키호테', 'ドン・キホーテ'], ['마츠야', '松屋'], ['요시노야', '吉野家'], ['스키야', 'すき家'], ['사이제리야', 'サイゼリヤ'], ['코메다', 'コメダ珈琲店'],
+  ['포켓몬센터', 'ポケモンセンター'], ['콩카페', 'cộng cà phê'], ['피자포피스', "pizza 4p's"], ['하이디라오', 'haidilao'], ['딘타이펑', 'din tai fung'], ['팀호완', 'tim ho wan'], ['졸리비', 'jollibee'], ['맥도날드', "mcdonald's"], ['쉐이크쉑', 'shake shack']];
+export const brand = q => { const b = BRAND.find(([k]) => q.replace(/\s/g, '').includes(k.replace(/\s/g, ''))); if (!b) return [q, '']; const rx = new RegExp([...b[0].replace(/\s/g, '')].join('\\s*')); return [q.replace(rx, b[1]).trim().toLowerCase(), b[0]]; };
+const named = (o, ko) => ko ? {r: o.r.map(x => /[가-힣]/.test(x.n) ? x : {...x, n: `${ko} (${x.n})`.slice(0, 40)})} : o;
+
 let next = 0;
 export async function onRequestGet({request, env, waitUntil}) {
-  const u = new URL(request.url).searchParams, c = u.get('c') || '', q = (u.get('q') || '').normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase();
+  const u = new URL(request.url).searchParams, c = u.get('c') || '', raw = (u.get('q') || '').normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase(), [q, ko] = brand(raw);
   if (env?.PLACE_OFF) return reply({error: 'off'}, 503);
   if (!Object.hasOwn(CITY, c)) return reply({error: 'unknown city'}, 404);
-  if (q.length < 2 || q.length > 40) return reply({error: 'bad query'}, 400);
+  if (raw.length < 2 || raw.length > 40) return reply({error: 'bad query'}, 400);
   const cache = caches.default, key = new Request(`https://tripcalc.kr/__place/v1/${c}/${encodeURIComponent(q)}`), hit = await cache.match(key);
-  if (hit) return reply(await hit.json(), 200, 86400);
+  if (hit) return reply(named(await hit.json(), ko), 200, 86400);
   /* 1초에 한 번. 줄이 길면 기다리게 하지 않고 다시 눌러 달라고 해요 */
   const now = Date.now(), at = Math.max(now, next); if (at - now > 4000) return reply({error: 'busy'}, 429);
   next = at + 1100; if (at > now) await new Promise(r => setTimeout(r, at - now));
@@ -42,6 +49,6 @@ export async function onRequestGet({request, env, waitUntil}) {
     if (!r.ok) return reply({error: 'unavailable', s: r.status}, 502);
     const o = {r: slim(await r.json())};
     waitUntil(cache.put(key, new Response(JSON.stringify(o), {headers: {'cache-control': 'public, max-age=2592000'}})));
-    return reply(o, 200, 86400);
+    return reply(named(o, ko), 200, 86400);
   } catch (e) { return reply({error: 'unavailable'}, 502); }
 }
