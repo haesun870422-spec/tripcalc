@@ -1232,3 +1232,5 @@ html:has(.n2){scroll-padding-top:70px}@media(min-width:861px){.g-map{top:70px!im
 .nav.n2 .links .wrap a{white-space:nowrap}
 .g-hero .shr-p{margin:18px 0 0!important}
 .fr-l a[aria-current]{background:var(--night);border-color:var(--night);color:#fff}
+.seg[hidden],.c-tabs[hidden],.c-tabs a[hidden]{display:none!important}
+.fr-s a{text-align:center;white-space:normal;line-height:1.2;padding:4px}
