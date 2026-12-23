@@ -36,12 +36,34 @@ const named = (o, ko) => ko ? {...o, r: o.r.map(x => /[가-힣]/.test(x.n) ? x :
 export const steps = q => { const a = q.replace(/〒/g, '').replace(/\b\d{3}-\d{4}\b|\b\d{5,6}\b/g, ' ').replace(/\b(japan|taiwan|thailand|singapore|vietnam|viet nam|philippines|malaysia|indonesia|china)\b|日本|일본/gi, ' ').replace(/([a-z])[ -](city|ku|ward)\b/gi, '$1').replace(/\s+/g, ' ').replace(/(\s*,\s*)+/g, ', ').replace(/^[,\s]+|[,\s]+$/g, '');
   const jp = /[都道府県市区町村]/.test(a) && a.match(/^(.*?[^\d\s])\s*(\d+)/), b = jp ? [`${jp[1]}${jp[2]}丁目`, jp[1]] : [a.replace(/(^|,\s*)[\d][\d-]*[a-z]?\s+/gi, '$1'), a.split(', ').slice(1).join(', ').replace(/(^|,\s*)[\d][\d-]*[a-z]?\s+/gi, '$1')];
   if (/[가-힣]역$/.test(a)) b.unshift(a.slice(0, -1));
+  /* 주소에 호텔 이름이 섞여 있으면 이름부터 */
+  const hn = a.match(/(?:^|[,\d\s])([^,\d]*(?:hotel|hostel|\binn\b|호텔|ホテル|旅館|酒店)[^,\d]*)/i); if (hn && hn[1].trim() !== a) b.unshift(hn[1].trim());
   return [...new Set([q, a, ...b].map(x => x.trim()))].filter(x => x.length > 2).slice(0, 4); };
+/* 핀 근처 이름 찾기: 호텔 먼저, 바로 옆에 호텔이 없으면 그 자리 상호. 주소의 번지가 같으면 맨 앞에(m) */
+export const blockOf = q => { const m = q.replace(/\d{3}-\d{4}/g, ' ').replace(/(\d)\s*(?:丁目|番地?|号|の|−|‐|–|ー|-|chome|[-−]chome)\s*[-−]?\s*(?=\d)/gi, '$1-').match(/\d+(?:-\d+)+/); return m ? m[0] : ''; };
+export const around = (hs, ps, [la, lo], q) => { const m1 = (a, b) => Math.round(Math.hypot((a[0] - la) * 111320, (a[1] - lo) * 111320 * Math.cos(la * Math.PI / 180))), bl = blockOf(q), seen = new Set();
+  return [...hs, ...ps].filter(x => x && x.name).map(x => { const a = x.address || {}, h = String(a.house_number || '').replace(/[−‐–]/g, '-'), rd = (a.road || '').toLowerCase(), o = {n: x.name.trim().slice(0, 60), ll: [+(+x.lat).toFixed(5), +(+x.lon).toFixed(5)], k: kindOf(x.category, x.type)};
+    o.d = m1(o.ll); if (h && (bl ? h === bl || /-/.test(h) && bl.endsWith('-' + h) : rd && q.includes(rd) && new RegExp('(^|\\D)' + h.replace(/[^\w-]/g, '') + '(\\D|$)').test(q))) o.m = 1; return o; })
+    .filter(o => o.d <= 450 && !seen.has(o.n) && seen.add(o.n)).sort((a, b) => (b.m || 0) - (a.m || 0) || (b.k === 'hotel') - (a.k === 'hotel') || a.d - b.d).slice(0, 8); };
 let next = 0;
+const turn = async () => { const t = Math.max(Date.now(), next); if (t - Date.now() > 4000) return false; next = t + 1100; if (t > Date.now()) await new Promise(r => setTimeout(r, t - Date.now())); return true; };
+const HD = {headers: {'User-Agent': UA, Referer: 'https://tripcalc.kr/', Accept: 'application/json'}}, OSM = 'https://nominatim.openstreetmap.org/';
+async function nearby(c, at, q, waitUntil) {
+  const ll = at.split(',').map(Number), [la, lo] = CITY[c]; if (ll.length !== 2 || !ll.every(Number.isFinite) || Math.abs(ll[0] - la) > 2 || Math.abs(ll[1] - lo) > 2) return reply({error: 'bad place'}, 400);
+  const [y, x] = ll.map(v => +v.toFixed(4)), cache = caches.default, key = new Request(`https://tripcalc.kr/__near/v1/${y},${x}`), hit = await cache.match(key); let o = hit && await hit.json();
+  if (!o) { try {
+    const g = async (p, v) => { if (!await turn()) throw 'busy'; const r = await fetch(OSM + p + '?' + new URLSearchParams({format: 'jsonv2', addressdetails: '1', 'accept-language': 'ko,en', ...v}), HD); if (!r.ok) throw r.status; return r.json(); };
+    const hs = await g('search', {q: '[tourism=hotel]', limit: '40', bounded: '1', viewbox: [x - .0045, y + .0038, x + .0045, y - .0038].map(v => v.toFixed(4)).join()});
+    const cl = around(hs, [], [y, x], '').some(h => h.d < 50), p = cl ? null : await g('reverse', {lat: y, lon: x, zoom: '18', layer: 'poi'});
+    o = {hs, ps: p && p.name ? [p] : []}; waitUntil(cache.put(key, new Response(JSON.stringify(o), {headers: {'cache-control': `public, max-age=${hs.length ? 2592000 : 86400}`}})));
+  } catch (e) { return e === 'busy' ? reply({error: 'busy'}, 429) : reply({error: 'unavailable', s: +e || 0}, 502); } }
+  return reply({r: around(o.hs, o.ps, ll, q)}, 200, 0);
+}
 export async function onRequestGet({request, env, waitUntil}) {
   const u = new URL(request.url).searchParams, c = u.get('c') || '', raw = (u.get('q') || '').normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase(), [q, ko] = brand(raw);
   if (env?.PLACE_OFF) return reply({error: 'off'}, 503);
   if (!Object.hasOwn(CITY, c)) return reply({error: 'unknown city'}, 404);
+  if (u.get('near')) return nearby(c, u.get('near'), raw.slice(0, 200), waitUntil);
   if (raw.length < 2 || raw.length > (u.get('h') ? 120 : 40)) return reply({error: 'bad query'}, 400);
   const cache = caches.default, key = new Request(`https://tripcalc.kr/__place/v2/${u.get('h') ? 'h/' : ''}${c}/${encodeURIComponent(q)}`), hit = await cache.match(key);
   /* 못 찾은 답은 손님 폰에 오래 남기지 않아요. 나중에 찾아지게 고쳐도 계속 못 찾은 걸로 보이거든요 */

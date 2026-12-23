@@ -247,18 +247,24 @@ ${M.days.map(dayV).join('')}
 
   /* 호텔 위치: 지도를 움직여 핀을 맞추고 정해요. 이름·주소로 찾거나 구글 지도 공유 링크를 붙여 넣으면 지도가 그 자리로 가요 */
   const hotel = () => { const d = document.createElement('dialog'), cn = air() || {ll: [AP[city][0][2], AP[city][0][3]]}, near = l => gap({ll: l}, cn) <= 200, S = M.sel.map(by).filter(p => p && p.ll && near(p.ll));
-    let res = [], msg = '', name = M.ht ? M.ht.name : '', spot = M.ht ? M.ht.ll : null, busy = 0;
+    let res = [], msg = '', asked = null, name = M.ht ? M.ht.name : '', spot = M.ht ? M.ht.ll : null, busy = 0;
     d.className = 'fxd cm-sh cm-hs'; d.setAttribute('aria-labelledby', 'ch-t');
     d.innerHTML = `<div class="cs-h"><h2 id="ch-t">호텔 위치</h2><button type="button" class="btn-ghost" data-x>닫기</button></div><form class="cs-f"><input type="search" enterkeyhint="search" autocomplete="off" maxlength="1500" placeholder="호텔 이름, 주소, 구글 링크" aria-label="호텔 이름, 주소, 구글 지도 링크"><button type="submit" class="btn">찾기</button></form>
 <div class="cs-b"><div class="hs-r"></div><details class="hs-g"><summary>구글 지도에서 골라 오기</summary><ol><li><a class="btn-ghost" data-gm target="_blank" rel="noopener">구글 지도 열기</a><span>호텔을 찾아서 누르세요.</span></li><li><span>호텔 화면에서 <b>공유</b>를 누르고 <b>링크 복사</b>를 누르세요.</span></li><li><button type="button" class="btn-ghost" data-paste>복사한 링크 넣기</button><span>여기로 돌아와서 누르세요.</span></li></ol></details>
-<p class="hs-m">지도를 움직여 <b>핀을 호텔에</b> 맞추세요</p><div class="pm" role="application" aria-label="호텔 위치를 고르는 지도. 화살표 키로 움직이고 더하기, 빼기 키로 크기를 바꿔요"></div><p class="note">호텔 위치는 이 기기에만 저장되고, 친구에게 보내는 코스에는 안 들어가요.</p></div>
+<p class="hs-m">지도를 움직여 <b>핀을 호텔에</b> 맞추세요</p><div class="pm" role="application" aria-label="호텔 위치를 고르는 지도. 화살표 키로 움직이고 더하기, 빼기 키로 크기를 바꿔요"></div><button type="button" class="btn-ghost hs-n" data-near>핀 근처 호텔 이름 보기</button><p class="note">호텔 위치는 이 기기에만 저장되고, 친구에게 보내는 코스에는 안 들어가요.</p></div>
 <div class="hs-b">${M.ht ? '<button type="button" class="btn-ghost" data-del>호텔 빼기</button>' : ''}<button type="button" class="btn" data-ok>이 위치로 정하기</button></div>`; document.body.append(d);
     const $ = q => d.querySelector(q), inp = $('input'), out = $('.hs-r'), mean = k => S.reduce((a, p) => a + p.ll[k], 0) / S.length, gm = () => { $('[data-gm]').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(inp.value.trim() && !/^https?:/.test(inp.value.trim()) ? inp.value.trim() : (TC.CITY.find(c => c[1] === city) || ['', ''])[0] + ' 호텔'); };
-    const list = () => { out.innerHTML = (msg ? `<p class="cs-l" role="status">${msg}</p>` : '') + (res.length ? `<div class="cm-p">${res.map((r, j) => `<button type="button" data-r="${j}" aria-pressed="${!!spot && r.ll.join() === spot.join()}">${ico(r.k === 'hotel' ? 'hotel' : 'train')}<span><b>${E(r.n)}</b><small>${E(r.a || '')}</small></span><i aria-hidden="true"></i></button>`).join('')}</div>` : ''); gm(); };
+    const list = () => { out.innerHTML = (msg ? `<p class="cs-l" role="status">${msg}</p>` : '') + (res.length ? `<div class="cm-p">${res.map((r, j) => `<button type="button" data-r="${j}" aria-pressed="${!!spot && r.ll.join() === spot.join()}">${ico(r.k || 'walk')}<span><b>${E(r.n)}</b><small>${E(r.a || '')}</small></span><i aria-hidden="true"></i></button>`).join('')}</div>` : ''); gm(); };
     const put = h => { M.ht = okHt(h); save(); d.close(); const y = scrollY; draw(); scrollTo(0, y); box.querySelector('[data-ht]')?.focus({preventScroll: true}); if (M.ht && M.days.some(x => x.length > 1)) { const was = JSON.stringify(M.days), nx = M.days.map(tour); if (JSON.stringify(nx) !== was) { M.days = nx; save(); draw(); scrollTo(0, y); const now = JSON.stringify(M.days); toast('호텔에서 덜 돌아가게 순서를 바꿨어요', () => { if (JSON.stringify(M.days) !== now) return; const y2 = scrollY; M.days = JSON.parse(was); save(); if (view === 'plan') { draw(1); scrollTo(0, y2); } }); } } };
     TC.show(d);
     const map = TC.pinmap($('.pm'), spot || (S.length ? [mean(0), mean(1)] : cn.ll), spot ? 16 : 12, S, () => {}), show = (l, n, zz) => { spot = l; name = n; map.go(l, zz); $('.hs-g').open = false; requestAnimationFrame(() => $('.pm').scrollIntoView({block: 'nearest'})); };
-    const pickR = r => { show(r.ll, r.k === 'hotel' ? r.n : r.n + ' 근처', 16); msg = r.k === 'hotel' ? '맞으면 아래 “이 위치로 정하기”를 누르세요' : '이 근처예요. 핀을 호텔에 맞춰 주세요'; list(); };
+    const good = '맞으면 아래 “이 위치로 정하기”를 누르세요', pickR = r => { if (r.k === 'hotel' || r.e) { show(r.ll, r.n, 17); msg = `<b>${E(r.n)}</b> ${good}`; return list(); } show(r.ll, r.n + ' 근처', 16); around(r.ll, inp.value.trim()); };
+    /* 핀 근처에서 호텔 이름을 먼저, 없으면 상호를 찾아 줘요 */
+    const far = m => m < 1000 ? m + 'm' : (m / 1000).toFixed(1) + 'km', around = async (l, q, ok) => { const me = ++busy; res = []; msg = '근처 호텔 이름을 찾고 있어요'; list(); let r; try { r = await (await fetch(`../api/place?v=2&c=${city}&near=${l.join()}&q=${encodeURIComponent(q.slice(0, 200))}`)).json(); } catch (_) { r = {}; } if (me !== busy || !d.open) return; asked = l;
+      res = Array.isArray(r.r) ? r.r.filter(x => x && typeof x.n === 'string' && Array.isArray(x.ll)).map(x => ({...x, e: 1, a: (x.m ? '주소가 같아요, ' : '') + '핀에서 ' + far(x.d) + (x.k === 'hotel' ? '' : ', 호텔이 아닌 곳')})) : [];
+      if (res[0] && res[0].m && !(res[1] && res[1].m)) { show(res[0].ll, res[0].n, 17); msg = `주소가 같은 곳이에요: <b>${E(res[0].n)}</b> ${good}`; return list(); }
+      if (!res.length && ok) return ok();
+      msg = !Array.isArray(r.r) ? '지금은 이름을 찾을 수 없어요. 핀만 맞추고 정해도 돼요.' : !res.length ? '근처에 이름이 나온 곳이 없어요. 핀을 맞추고 정하세요.' : res.some(x => x.k === 'hotel') ? '묵는 호텔을 누르세요. 없으면 핀만 맞추고 정해도 돼요' : '근처에 호텔은 안 보여요. 맞는 이름이 있으면 누르세요'; list(); $('.cs-b').scrollTop = 0; };
     const short = t => { const m = t.match(/([^,\d−-]*(?:hotel|inn|hostel|호텔|ホテル|旅館|酒店)[^,]*)$/i); return (m ? m[1] : t.length <= 40 && !/\d{3}/.test(t) ? t : '').trim().slice(0, 60); };
     const find = async q => { const me = ++busy; res = []; msg = '지도에서 찾고 있어요'; list(); let r; try { const x = await fetch(`../api/place?v=2&h=1&c=${city}&q=${encodeURIComponent(q.slice(0, 120))}`); r = await x.json(); if (x.status === 429) r = {busy: 1}; } catch (_) { r = {}; } if (me !== busy || !d.open) return;
       res = Array.isArray(r.r) ? r.r.filter(x => x && typeof x.n === 'string' && Array.isArray(x.ll)).sort((a, b) => (b.k === 'hotel') - (a.k === 'hotel')) : [];
@@ -266,14 +272,17 @@ ${M.days.map(dayV).join('')}
       msg = !Array.isArray(r.r) ? r.busy ? '지금 찾는 사람이 많아요. 잠시 뒤에 다시 누르거나, 아래 지도에서 고르세요.' : '지금은 이름으로 찾을 수 없어요. 아래 지도에서 고르세요.' : !res.length ? '이 이름은 지도에 없어요. 아래 지도에서 핀을 맞추거나, 구글 지도에서 골라 오세요.' : '맞는 곳을 누르세요';
       if (!res.length) { name = short(q); $('.hs-g').open = true; } list(); };
     const link = async t => { const me = ++busy; res = []; msg = '링크를 읽고 있어요'; list(); let o; try { o = await (await fetch('../api/maplink?u=' + encodeURIComponent(t))).json(); } catch (_) { o = {}; } if (me !== busy || !d.open) return; const n = short(o.n || '');
-      if (Array.isArray(o.ll) && near(o.ll)) { show(o.ll, n || '내 호텔', o.near ? 15 : 17); msg = o.near ? `${n ? E(n) + ' ' : ''}근처로 옮겼어요. 핀이 맞는지 보고 정하세요` : `${n ? '찾았어요: ' + E(n) : '찾았어요'}. 맞으면 아래 “이 위치로 정하기”를 누르세요`; list(); }
+      if (Array.isArray(o.ll) && near(o.ll)) { show(o.ll, n || '내 호텔', o.near ? 15 : 17); msg = o.near ? `${n ? E(n) + ' ' : ''}근처로 옮겼어요. 핀이 맞는지 보고 정하세요` : `${n ? '찾았어요: ' + E(n) : '찾았어요'}. 맞으면 아래 “이 위치로 정하기”를 누르세요`; list(); if (!n) around(o.ll, o.n || ''); }
       else if (o.ll) { msg = '이 도시에서 너무 먼 곳이에요. 링크를 다시 확인하세요.'; list(); } else if (o.n) { inp.value = n || o.n; find(inp.value); } else { msg = '이 링크로는 위치를 읽을 수 없어요. 아래 지도에서 핀을 맞춰 주세요.'; list(); } };
-    const run = () => { const t = inp.value.trim(), u = t.match(/https?:\/\/\S+/), xy = t.match(/^\(?(-?\d{1,2}\.\d+)[,\s]+(-?\d{1,3}\.\d+)\)?$/); if (t.length < 2) return; inp.blur(); if (u) return link(u[0]); if (xy) { const l = [+xy[1], +xy[2]]; if (near(l)) { show(l, '내 호텔', 17); msg = '맞으면 아래 “이 위치로 정하기”를 누르세요'; } else msg = '이 도시에서 너무 먼 곳이에요. 위치를 다시 확인하세요.'; res = []; return list(); } find(t); };
+    const run = () => { const t = inp.value.trim(), u = t.match(/https?:\/\/\S+/), xy = t.match(/^\(?(-?\d{1,2}\.\d+)[,\s]+(-?\d{1,3}\.\d+)\)?$/); if (t.length < 2) return; inp.blur(); if (u) return link(u[0]); if (xy) { const l = [+xy[1], +xy[2]]; if (near(l)) { show(l, '내 호텔', 17); msg = '맞으면 아래 “이 위치로 정하기”를 누르세요'; } else msg = '이 도시에서 너무 먼 곳이에요. 위치를 다시 확인하세요.'; res = []; list(); return near(l) ? around(l, '') : 0; } find(t); };
     $('form').addEventListener('submit', e => { e.preventDefault(); run(); }); inp.addEventListener('input', gm);
     d.addEventListener('click', async e => { const b = e.target.closest('button'), D = b ? b.dataset : {}; if (e.target === d || D.x !== undefined) return d.close(); if (!b) return;
       if (D.del !== undefined) return put(null); if (D.r) return pickR(res[+D.r]);
       if (D.paste !== undefined) { let t = ''; try { t = await navigator.clipboard.readText(); } catch (_) {} if (/https?:\/\/\S+/.test(t)) { inp.value = t.trim(); run(); } else { msg = t ? '복사한 것이 링크가 아니에요. 구글 지도에서 링크를 복사해 주세요.' : '맨 위 칸을 길게 눌러 붙여 넣고 “찾기”를 누르세요.'; list(); } }
-      if (D.ok !== undefined) { const l = map.get(); put({name: name && (!spot || gap({ll: spot}, {ll: l}) < 1) ? name : '내 호텔', ll: l}); } });
+      if (D.near !== undefined) return around(map.get(), '');
+      if (D.ok !== undefined) { const l = map.get(), same = (a, k) => a && gap({ll: a}, {ll: l}) < k, own = name && name !== '내 호텔' && !/ 근처$/.test(name) && (!spot || same(spot, .15)), end = () => put({name: own ? name : same(spot, .3) && / 근처$/.test(name) ? name : '내 호텔', ll: l});
+        /* 이름을 모르면 한 번만 근처 호텔을 보여 주고, 다시 누르면 핀 위치 그대로 정해요 */
+        if (own || same(asked, .06)) end(); else around(l, '', end); } });
     d.addEventListener('close', () => d.remove()); list(); };
 
   seg.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (+b.dataset.m) view = M.days && M.sel.length ? 'plan' : 'pick'; mode(+b.dataset.m); });
