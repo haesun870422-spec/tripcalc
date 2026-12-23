@@ -1158,7 +1158,7 @@ table{font-variant-numeric:tabular-nums}td,th,td.n,th.n{font-size:16px!important
 .hero:lang(ko)+main.wrap{margin-top:-40px;position:relative;z-index:1}
 /* 위쪽: ☰ 로고 …… 찾기 언어 */
 .nav:lang(ko) .mnbtn{order:0;margin:0 -4px 0 -10px}.nav:lang(ko) .logo{order:1;margin-right:auto}.nav:lang(ko) .srbtn{order:2;border:0;background:none;margin:0}.nav:lang(ko) .lang{display:block;order:3;margin:0}
-@media(max-width:560px){.nav:lang(ko) .lang summary{width:44px;min-height:44px;padding:0;justify-content:center;border:0;background:none}.nav:lang(ko) .lang summary span{display:none}.nav:lang(ko) .lang summary svg{width:22px;height:22px;stroke-width:1.7}.nav:lang(ko) .srbtn svg{width:22px;height:22px}.nav .links.l4{grid-template-columns:repeat(5,1fr)}.nav .links.l4 a{font-size:16px}}
+@media(max-width:560px){.nav:lang(ko) .lang summary{width:44px;min-height:44px;padding:0;justify-content:center;border:0;background:none}.nav:lang(ko) .lang summary span{display:none}.nav:lang(ko) .lang summary svg{width:22px;height:22px;stroke-width:1.7}.nav:lang(ko) .srbtn svg{width:22px;height:22px}.nav .links.l4{grid-template-columns:repeat(6,auto);justify-content:space-between}.nav .links.l4 a{font-size:16px}}
 .links.l4 a[aria-current=page]{color:var(--link)}.links.l4 a[aria-current=page]::after{background:var(--link)!important}
 /* 고른 것은 어디서나 남색 */
 .fc-c button[aria-pressed=true],.fc-m.on{background:var(--night)!important;border-color:var(--night)!important;color:#fff!important}
@@ -1267,3 +1267,17 @@ html:has(.n2){scroll-padding-top:70px}@media(min-width:861px){.g-map{top:70px!im
 .cs-b .cm-p button:not([aria-pressed=true]) i::after{content:"";width:12px;height:12px;background:linear-gradient(var(--mute),var(--mute)) center/12px 2px no-repeat,linear-gradient(var(--mute),var(--mute)) center/2px 12px no-repeat}
 @media(max-width:560px){.cm-sh{height:92dvh}}
 .mine-on>.tabs{display:none!important}
+
+/* 예약 모음 (book.html) */
+.bk-top label{font-size:19px;font-weight:700;margin:0 0 8px;display:block;color:var(--ink)}.bk-top .inp{font-size:18px;font-weight:700;min-height:52px}
+.bk-n{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}.bk-n a{display:grid;place-items:center;min-height:46px;border:1.5px solid var(--rule-2);border-radius:12px;background:var(--paper);color:var(--ink);font-weight:700;text-decoration:none;font-size:16px;white-space:nowrap}
+.bk{margin-top:18px;scroll-margin-top:76px}.bk h2{font-size:22px;margin:0 0 4px}.bk h2 small{font-size:15px;font-weight:400;color:var(--mute);margin-left:4px}.bk ul{list-style:none;margin:0;padding:0;max-width:none}.bk li{margin:0;border-top:1px solid var(--rule)}.bk li:first-child{border-top:0}
+.bk li a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:11px 0;color:var(--ink);text-decoration:none}.bk li b{display:block;font-size:18px;line-height:1.35}.bk li small{display:block;font-size:15px;line-height:1.45;color:var(--mute);word-break:keep-all}
+.bk li em{font-style:normal;font-size:13px;font-weight:400;color:var(--mute);margin-left:6px}.bk li i{flex:none;width:10px;height:10px;border:solid var(--mute);border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:4px}
+.bk li a.on::after{content:attr(data-c);order:1;flex:none;font-size:14px;font-weight:700;background:var(--night);color:#fff;border-radius:99px;padding:4px 11px}.bk li a.on i{order:2}
+.bk-t{font-size:15px;line-height:1.55;color:var(--ink-2);background:var(--tint);border-radius:12px;padding:10px 14px;margin:8px 0 0;word-break:keep-all}.bk-d{margin:14px 4px 0}
+/* 위쪽 6칸을 휴대폰에서 한 줄로 */
+@media(max-width:560px){.nav .links.l4{display:block}.nav .links.l4 .wrap{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:0}.nav .links.l4 a{flex:none;white-space:nowrap}.nav .links.l4 a[aria-current=page]::after{left:0;right:0}}
+@media(max-width:340px){.nav .links.l4 a{font-size:15px}}
+.bk-top .inp{background-color:var(--paper);padding-right:12px}
+.bk li a>span{flex:1;min-width:0}

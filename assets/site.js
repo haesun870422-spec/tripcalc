@@ -110,7 +110,7 @@ function boot(){
     const items = box.dataset.aff.split(',').map(k => S.affiliate?.[k.trim()]).filter(a => a && /^https:\/\//.test(a.url));
     if (!items.length) { box.hidden = true; return; }
     box.innerHTML = items.map(a => `<a href="${TC.esc(a.url)}" rel="sponsored noopener" target="_blank">${TC.esc(a.label)}</a>`).join('') +
-      '<small>이 링크로 예약하면 운영자가 제휴 수수료를 받을 수 있어요. 여러분이 내는 가격은 같아요.</small>';
+      '<small>이 링크로 예약하면 운영자가 제휴 수수료를 받아요. 여러분이 내는 가격은 같아요.</small>';
   });
   /* 애드센스 코드는 build.py 가 모든 페이지 머리에 직접 넣어요 */
   /* 환율 출처 */
@@ -475,6 +475,7 @@ const SR = () => {
     if (h) add(`${n} 경비`, '1인당 얼마 드는지', s + '-cost', `${c} ${k} 비용 예산 가격 물가`);
     if (h < 2) add(`${n} 코스`, '날짜별 일정과 지도', 'guide/' + s, `${c} ${k} 일정 여행 지도 날씨 관광`);
   });
+  add('여행 예약', '항공권, 숙소, 입장권, eSIM', 'book', '예약 항공권 비행기표 숙소 호텔 입장권 티켓 투어 esim 이심 유심 스카이스캐너 아고다 트립닷컴 클룩 네이버');
   add('여행 준비물', '짐과 예약할 것을 한눈에', 'plan', '일정 준비물 짐 체크리스트 캐리어 여권 항공권 숙소 호텔 esim 이심 유심 보험 로밍 ai');
   add('엔화 계산기', '금액표, 암산법, 환전 팁', 'yen', of('일본') + ' 일본 엔 100엔 환전 환율 트래블카드');
   add('베트남 동 계산기', '0 하나 빼고 반으로', 'dong', of('베트남') + ' vnd 환전 환율');
@@ -556,8 +557,8 @@ TC.share = () => {
   });
 };
 
-/* ───── 전체 메뉴: 위쪽 5칸과 같은 이름, 같은 순서 ───── */
-const MENU = [['내 여행', [['trip', '내 여행 계획표 (엑셀)']]], ['경비', [['family', '도시별 비교'], ['budget', '직접 계산']]], ['코스', [['courses', '도시별 코스']]],
+/* ───── 전체 메뉴: 위쪽 6칸과 같은 이름, 같은 순서 ───── */
+const MENU = [['내 여행', [['trip', '내 여행 계획표 (엑셀)']]], ['경비', [['family', '도시별 비교'], ['budget', '직접 계산']]], ['코스', [['courses', '도시별 코스']]], ['예약', [['book#air', '항공권'], ['book#bed', '숙소'], ['book#fun', '입장권'], ['book#sim', 'eSIM']]],
   ['준비물', [['plan', '여행 준비물'], ['flight', '비행기 타는 순서'], ['talk/japan', '여행 회화'], ['apps', '나라별 필수 앱']]],
   ['환율', [['exchange', '오늘의 환율'], ['japan-tax-refund', '일본 면세 환급']]], ['N빵 정산', [['settle', '같이 쓴 돈 나누기']]],
   ['외국인 친구와', [['korea', '한국 여행 코스'], ['culture', '한국 문화와 예절'], ['apps#korea', '한국에서 쓰는 앱']]], ['그 밖에', [['luck', '오늘의 여행운'], ['contact', '문의하기']]]];
@@ -590,14 +591,15 @@ TC.setTrip = x => { const o = TC.store.get('tc_trip', {}), now = {...TC.trip(), 
   if ('p' in x) { if (x.p === 'kid') { S.who = 'kid'; S.n = 3; } else if (+x.p === 1) S.who = 'solo'; else { S.n = +x.p; if (S.who === 'solo' || S.who === 'kid') delete S.who; } }
   TC.store.set('tc_plan', P); };
 
-/* ───── 다음 순서: 경비 → 코스 → 준비물 → 비행기 ───── */
+/* ───── 다음 순서: 경비 → 코스 → 예약 → 준비물 → 비행기 ───── */
 TC.next = () => {
   if (TC.lang !== 'ko') return;
   const p = location.pathname.replace(/\.html$/, ''), m = p.match(/\/([a-z]+)-cost$/) || p.match(/\/guide\/([a-z]+)$/), x = m && SR_CITY.find(c => c[1] === m[1]), foot = document.querySelector('footer');
   if (!foot) return;
   const st = TC.store.get('tc_trip', {}); let n;
   if (x) { TC.store.set('tc_trip', {...st, c: x[1], s: st.c === x[1] ? st.s || 0 : 0});
-    n = /-cost$/.test(p) && x[2] === 1 ? [`${x[0]} 코스`, '추천 일정을 보거나, 직접 골라 짜요', 'guide/' + x[1]] : [`${x[0]} 준비물`, '짐과 예약할 것을 하나씩 체크해요', `plan?to=${x[1]}&go=pack`]; }
+    n = /-cost$/.test(p) && x[2] === 1 ? [`${x[0]} 코스`, '추천 일정을 보거나, 직접 골라 짜요', 'guide/' + x[1]] : [`${x[0]} 예약`, '항공권, 숙소, 입장권, eSIM', 'book?c=' + x[1]]; }
+  else if (/\/book$/.test(p)) { const c = SR_CITY.find(c => c[1] === st.c); n = c ? [`${c[0]} 준비물`, '짐과 예약한 것을 하나씩 체크해요', `plan?to=${c[1]}&go=pack`] : ['여행 준비물', '짐과 예약한 것을 하나씩 체크해요', 'plan']; }
   else if (/\/flight$/.test(p)) { const c = SR_CITY.find(c => c[1] === st.c), k = c && SR_TALK[c[3]]; n = k ? [`${k[1]} 회화`, '발음 듣기와 크게 보여 주기', 'talk/' + k[0]] : ['오늘의 환율', '자주 가는 나라 돈을 한눈에', 'exchange']; }
   if (!n) return;
   const d = document.createElement('div'); d.className = 'wrap nx';

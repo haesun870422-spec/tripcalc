@@ -28,9 +28,9 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=202612242345">
-<script src="assets/config.js?v=202612242345"></script>
-<script src="assets/site.js?v=202612242345"></script>
+<link rel="stylesheet" href="assets/style.css?v=202612250030">
+<script src="assets/config.js?v=202612250030"></script>
+<script src="assets/site.js?v=202612250030"></script>
 </head>
 <body>
 <nav class="nav n2" aria-label="주요 메뉴"><div class="topbar"><div class="wrap">
@@ -40,7 +40,7 @@
 <a class="srbtn" href="courses" aria-label="사이트에서 찾기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.9 4.9"/></svg></a>
 <details class="lang"><summary aria-label="언어 고르기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5S9.6 5.8 12 3.5z"/></svg><span>한국어</span></summary><ul><li><a href="./" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="en/" hreflang="en" lang="en">English</a></li><li><a href="ja/" hreflang="ja" lang="ja">日本語</a></li><li><a href="zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a></li><li><a href="zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="th/" hreflang="th" lang="th">ไทย</a></li><li><a href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="ms/" hreflang="ms" lang="ms">Bahasa Melayu</a></li><li><a href="id/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="fil/" hreflang="fil" lang="fil">Filipino</a></li></ul></details>
 </div></div>
-<div class="links l4"><div class="wrap"><a href="family">경비</a><a href="courses">코스</a><a href="plan">준비물</a><a href="exchange">환율</a><a href="settle">N빵 정산</a></div></div></nav>
+<div class="links l4"><div class="wrap"><a href="family">경비</a><a href="courses">코스</a><a href="book">예약</a><a href="plan">준비물</a><a href="exchange">환율</a><a href="settle">N빵 정산</a></div></div></nav>
 <header class="hero"><div class="wrap">
 <h1>문의와 제안</h1>
 <p>틀린 정보, 불편한 점, 추가했으면 하는 여행지와 기능을 알려 주세요. 하나하나 읽고 사이트에 반영할게요.</p>
@@ -87,7 +87,7 @@
 </main>
 <footer><div class="wrap">
 <p class="f-l"><a href="luck">오늘의 여행운</a><a href="culture">한국 문화와 예절</a><a href="contact">문의하기</a><a href="privacy">개인정보처리방침</a></p>
-<p>계산 결과는 참고용이에요. 일부 링크는 제휴 링크라 예약하면 운영자가 수수료를 받을 수 있고, 내는 가격은 같아요.</p>
+<p>계산 결과는 참고용이에요. 일부 링크는 제휴 링크라 예약하면 운영자가 수수료를 받지만, 내는 가격은 같아요.</p>
 <p><a href="contact?from=contact.html">틀린 정보 알려 주기</a> <a href="mailto:hello@tripcalc.kr">hello@tripcalc.kr</a></p>
 <p>© <span id="year">2026</span> 여행계산소</p>
 </div></footer>
@@ -96,7 +96,7 @@
 const f=document.getElementById('fb'),st=document.getElementById('fb-status'),btn=document.getElementById('fb-send');
 /* 다른 페이지의 '틀린 정보 알려 주기'로 들어오면 페이지를 미리 골라 둬요 */
 const from=new URLSearchParams(location.search).get('from')||'';
-const MAP={'luck.html':'오늘의 여행운','flight.html':'비행기 타는 순서','korea.html':'한국 여행 코스','apps.html':'나라별 필수 앱','culture.html':'한국 문화와 예절','index.html':'첫 화면','exchange.html':'환전계산기','yen.html':'엔화 계산기','dong.html':'베트남 동 계산기','baht.html':'바트 계산기','twd.html':'대만 달러 계산기','budget.html':'여행 경비 계산기','settle.html':'N빵 정산','japan-tax-refund.html':'일본 면세 환급 계산기',
+const MAP={'book.html':'여행 예약','luck.html':'오늘의 여행운','flight.html':'비행기 타는 순서','korea.html':'한국 여행 코스','apps.html':'나라별 필수 앱','culture.html':'한국 문화와 예절','index.html':'첫 화면','exchange.html':'환전계산기','yen.html':'엔화 계산기','dong.html':'베트남 동 계산기','baht.html':'바트 계산기','twd.html':'대만 달러 계산기','budget.html':'여행 경비 계산기','settle.html':'N빵 정산','japan-tax-refund.html':'일본 면세 환급 계산기',
 'trip.html':'내 여행 계획표','guide/miyakojima.html':'미야코지마 코스','guide/fukuoka.html':'후쿠오카 코스','guide/sapporo.html':'삿포로 코스','guide/shanghai.html':'상하이 코스','guide/nhatrang.html':'나트랑 코스','guide/danang.html':'다낭 코스','guide/okinawa.html':'오키나와 코스','guide/bali.html':'발리 코스',
 'talk/japan.html':'일본 여행 회화','talk/china.html':'중국 여행 회화','talk/vietnam.html':'베트남 여행 회화','talk/indonesia.html':'인도네시아 여행 회화'};
 if(MAP[from])document.getElementById('fb-page').value=MAP[from];
