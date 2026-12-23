@@ -178,6 +178,30 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') document.que
 const T256 = 256, lon2x = (lo, z) => (lo + 180) / 360 * T256 * 2 ** z,
   lat2y = (la, z) => { const s = Math.sin(la * Math.PI / 180); return (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * T256 * 2 ** z; };
 const DAYC = ['#0F1D3A', '#C2410C', '#0E7490', '#7C3AED', '#15803D', '#BE185D', '#A16207'];
+/* 손으로 움직이는 지도: 가운데 핀을 원하는 곳에 맞춰요. 끌기, 두 손가락, + −, 콕 누르기, 화살표 키 */
+TC.pinmap = (el, ll, z, dots, on) => {
+  el.innerHTML = '<div class="pm-l"></div><span class="pm-p" aria-hidden="true"><svg><use href="#pk-hotel"/></svg></span><div class="pm-z"><button type="button" data-z="1" aria-label="지도 크게">+</button><button type="button" data-z="-1" aria-label="지도 작게">−</button></div><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>';
+  el.tabIndex = 0; const lay = el.firstChild, im = new Map(), P = new Map(), hi = (window.devicePixelRatio || 1) >= 1.5; let cx, cy, k = 1, moved = 0, pd = 0;
+  const at = (l, zz) => { cx = lon2x(l[1], zz); cy = lat2y(l[0], zz); z = zz; }, get = () => { const N = T256 * 2 ** z; return [+(Math.atan(Math.sinh(Math.PI * (1 - 2 * cy / N))) * 180 / Math.PI).toFixed(5), +(cx / N * 360 - 180).toFixed(5)]; };
+  const draw = () => { const W = el.clientWidth, H = el.clientHeight; if (!W) return; const tz = hi ? z + 1 : z, ts = hi ? T256 / 2 : T256, n = 2 ** tz, x0 = cx - W / 2, y0 = cy - H / 2, keep = new Set();
+    for (let ty = Math.max(0, Math.floor(y0 / ts)); ty <= Math.min(n - 1, Math.floor((y0 + H) / ts)); ty++) for (let tx = Math.floor(x0 / ts); tx <= Math.floor((x0 + W) / ts); tx++) { const id = tz + '/' + tx + '/' + ty; keep.add(id); let g = im.get(id);
+      if (!g) { g = new Image(); g.alt = ''; g.draggable = false; g.src = `https://tile.openstreetmap.org/${tz}/${((tx % n) + n) % n}/${ty}.png`; g.style.width = g.style.height = ts + 'px'; im.set(id, g); lay.append(g); } g.style.transform = `translate(${Math.round(tx * ts - x0)}px,${Math.round(ty * ts - y0)}px)`; }
+    im.forEach((g, id) => { if (!keep.has(id)) { g.remove(); im.delete(id); } });
+    lay.querySelectorAll('i').forEach(e => e.remove()); dots.forEach(d => { const e = document.createElement('i'); e.textContent = d.name; e.style.transform = `translate(${lon2x(d.ll[1], z) - x0}px,${lat2y(d.ll[0], z) - y0}px)`; lay.append(e); }); };
+  const go = (l, zz) => { at(l, Math.max(4, Math.min(18, zz ?? z))); draw(); on(get(), z); }, by = (dx, dy) => { cx += dx; cy += dy; draw(); }, spot = e => { const r = el.getBoundingClientRect(); return [e.clientX - r.left - el.clientWidth / 2, e.clientY - r.top - el.clientHeight / 2]; };
+  /* m 만큼 확대하면서 [x,y] 자리는 그대로 두기 */
+  const zoom = (d, x = 0, y = 0) => { const nz = Math.max(4, Math.min(18, z + d)), f = 2 ** (nz - z); if (nz === z) return; cx = (cx + x) * f - x; cy = (cy + y) * f - y; z = nz; draw(); on(get(), z); };
+  const two = () => { const [a, b] = [...P.values()]; return [Math.hypot(a[0] - b[0], a[1] - b[1]), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
+  el.addEventListener('pointerdown', e => { if (e.target.closest('button, a')) return; el.setPointerCapture(e.pointerId); P.set(e.pointerId, spot(e)); if (P.size === 1) moved = 0; else { moved = 99; pd = two()[0]; } });
+  el.addEventListener('pointermove', e => { const o = P.get(e.pointerId); if (!o) return; const s = spot(e); P.set(e.pointerId, s); const f = 1 / P.size; moved += Math.abs(s[0] - o[0]) + Math.abs(s[1] - o[1]); by((o[0] - s[0]) * f, (o[1] - s[1]) * f); if (P.size === 2) { k = two()[0] / (pd || 1); if (k > 1.6 || k < .625) { const [d, x, y] = two(); zoom(k > 1 ? 1 : -1, x, y); pd = d; } } });
+  const up = e => { const o = P.get(e.pointerId); if (!P.delete(e.pointerId)) return; if (!P.size) { if (moved < 6 && e.type === 'pointerup') by(o[0], o[1]); on(get(), z, true); } }; el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  let wt = 0; el.addEventListener('wheel', e => { e.preventDefault(); if (Date.now() - wt < 160) return; wt = Date.now(); zoom(e.deltaY < 0 ? 1 : -1, ...spot(e)); }, {passive: false});
+  el.addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (b) zoom(+b.dataset.z); });
+  el.addEventListener('keydown', e => { const d = {ArrowLeft: [-40, 0], ArrowRight: [40, 0], ArrowUp: [0, -40], ArrowDown: [0, 40]}[e.key]; if (d) { e.preventDefault(); by(...d); on(get(), z, true); } else if (e.key === '+' || e.key === '=') zoom(1); else if (e.key === '-') zoom(-1); });
+  if ('ResizeObserver' in window) new ResizeObserver(draw).observe(el);
+  at(ll, z); draw(); return {go, get};
+};
+
 TC.rmap = root => {
   if (root.dataset.ready) return; root.dataset.ready = 1;
   const data = JSON.parse(root.querySelector('.rm-data').textContent);
