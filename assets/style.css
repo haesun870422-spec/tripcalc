@@ -1266,3 +1266,4 @@ html:has(.n2){scroll-padding-top:70px}@media(min-width:861px){.g-map{top:70px!im
 .cs-w{display:grid;gap:8px;margin:14px 0}.cs-w button{min-height:50px;font-size:16px;font-weight:700;overflow-wrap:anywhere;padding:8px 14px}.cs-g{display:flex;align-items:center;min-height:52px;margin:16px 0 4px;padding:0 16px;border:1.5px solid var(--rule-2);border-radius:14px;color:var(--ink);font-weight:600;text-decoration:none}
 .cs-b .cm-p button:not([aria-pressed=true]) i::after{content:"";width:12px;height:12px;background:linear-gradient(var(--mute),var(--mute)) center/12px 2px no-repeat,linear-gradient(var(--mute),var(--mute)) center/2px 12px no-repeat}
 @media(max-width:560px){.cm-sh{height:92dvh}}
+.mine-on>.tabs{display:none!important}
