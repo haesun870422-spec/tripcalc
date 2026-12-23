@@ -252,7 +252,7 @@ TC.rmap = root => {
       const [px, py] = at.get(p.day + '-' + p.n); b.style.left = px + 'px'; b.style.top = py + 'px';
       if (!cur) b.style.setProperty('--dc', DAYC[(p.day - 1) % DAYC.length]);
       b.innerHTML = `<span>${cur ? p.n : p.day + '·' + p.n}</span>`; b.title = p.name; b.setAttribute('aria-label', L ? `${p.day}-${p.n} ${p.name}` : `${p.day}일차 ${p.n}번 ${p.name}`);
-      b.addEventListener('click', () => { const el = document.getElementById(p.id); if (!el) return;
+      b.addEventListener('click', () => { const el = document.getElementById(p.id); if (!el) return; el.closest('.day')?.openDay?.();
         el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
         el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); });
       marks.appendChild(b);
@@ -392,15 +392,69 @@ TC.fxCalc = (root, base, opt = {}) => {
     if (/^[\d.]$/.test(e.key)) { key(e.key); e.preventDefault(); } else if (e.key === 'Backspace') { key('⌫'); e.preventDefault(); } });
   draw(); TC.rates().then(r => { R = r; draw(); $('.rate-c').innerHTML = TC.creditHTML(r); });
 };
-TC.fxBtn = () => { const b = document.querySelector('.fxbtn'); if (!b) return;
-  if (b.hasAttribute('aria-current') || !window.HTMLDialogElement) return;
-  let d; b.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault();
-    if (!d) { d = document.createElement('dialog'); d.className = 'fxd'; d.setAttribute('aria-labelledby', 'fxd-t');
-      d.innerHTML = '<div class="fxd-h"><h2 id="fxd-t">환전계산기</h2><button type="button" aria-label="닫기">✕</button></div><div></div>'; document.body.append(d);
-      TC.fxCalc(d.lastElementChild, b.getAttribute('href').replace(/exchange(\.html)?$/, ''), {keys: d});
-      d.querySelector('.fxd-h button').addEventListener('click', () => d.close()); d.addEventListener('click', ev => { if (ev.target === d) d.close(); }); }
-    d.showModal(); });
+/* 창을 열 때 닫기 버튼에 굵은 테두리가 생기지 않게, 초점은 창 자체에 둬요 */
+TC.show = d => { d.tabIndex = -1; d.showModal(); d.focus({preventScroll: true}); d.scrollTop = 0; };
+/* 환전계산기: 맨 위 아이콘과 [data-fx] 버튼 어디서나 */
+TC.openFx = start => { if (!window.HTMLDialogElement) { location.href = BASE + 'exchange'; return; }
+  document.querySelector('dialog.fxc')?.remove();
+  const d = document.createElement('dialog'); d.className = 'fxd fxc'; d.setAttribute('aria-labelledby', 'fxd-t');
+  d.innerHTML = '<div class="fxd-h"><h2 id="fxd-t">환전계산기</h2><button type="button" aria-label="닫기">✕</button></div><div></div>'; document.body.append(d);
+  TC.fxCalc(d.lastElementChild, BASE, {keys: d, start: start || {}});
+  d.addEventListener('click', e => { if (e.target === d || e.target.closest('.fxd-h button')) d.close(); }); TC.show(d); };
+TC.fxBtn = () => document.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const a = e.target.closest('.fxbtn'), b = e.target.closest('[data-fx]'); if (!a && !b) return; e.preventDefault();
+  TC.openFx(b ? {from: b.dataset.fx, to: 'KRW', amt: b.dataset.amt} : null); });
+/* 오늘의 환율판과 6개월 그래프 */
+TC.board = () => { if (!document.querySelector('.rb')) return;
+TC.rates().then(r=>{
+  document.querySelectorAll('[data-rate]').forEach(el=>{el.textContent=Math.round(r.rates[el.dataset.rate]*Number(el.dataset.n)).toLocaleString('ko-KR')+'원';});
+});
+
+TC.fx().then(F=>{if(!F||!document.querySelector('.rb'))return;
+  const N=F.days.length,WD='일월화수목금토',dt=s=>new Date(s+'T00:00:00Z'),
+    day=s=>`${dt(s).getUTCMonth()+1}월 ${dt(s).getUTCDate()}일`,dw=s=>`${day(s)}(${WD[dt(s).getUTCDay()]})`,
+    f=(v,d)=>v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d}),
+    /* 전날과의 차이: 화면에 보이는 자리까지 반올림해서 0이면 변화 없음 */
+    diff=(a,b)=>{const w=a-b,d=Math.abs(w)<9.95?1:0,z=Math.abs(w)<.05;return{c:z?'':w>0?'up':'dn',s:z?'':w>0?'▲':'▼',w:f(Math.abs(w),d)+'원',p:f(Math.abs(w/b*100),2)+'%',t:z?'변화 없음':w>0?'올랐어요':'내렸어요'};},
+    prev=dt(F.days[N-1])-dt(F.days[N-2])>864e5?`${WD[dt(F.days[N-2]).getUTCDay()]}요일보다`:'전날보다';
+  document.querySelector('.rb-n').hidden=false;
+  document.querySelectorAll('.rb li a').forEach(a=>{const o=a.querySelector('[data-rate]'),n=+o.dataset.n,H=F.h[o.dataset.rate].map(v=>v*n),x=diff(H[N-1],H[N-2]),e=a.querySelector('em');
+    e.className=x.c;e.textContent=x.s?`${x.s}${x.w} ${x.p}`:'변화 없음';a.setAttribute('role','button');a.setAttribute('aria-haspopup','dialog');
+    a.setAttribute('aria-label',`${a.dataset.t} ${f(H[N-1],0)}원, ${prev} ${x.s?`${x.w}, ${x.p} ${x.t}`:'변화 없음'}. 최근 6개월 그래프 보기`);
+    a.addEventListener('keydown',ev=>{if(ev.key===' '){ev.preventDefault();a.click();}});
+    a.addEventListener('click',ev=>{if(ev.ctrlKey||ev.metaKey||ev.shiftKey||!window.HTMLDialogElement)return;ev.preventDefault();open(a,H,x);});});
+  let D;
+  const open=(a,H,x)=>{const o=a.querySelector('[data-rate]');
+    if(!D){D=document.createElement('dialog');D.className='fxd';D.setAttribute('aria-labelledby','ft-t');document.body.append(D);
+      D.addEventListener('click',e=>{if(e.target===D||e.target.closest('.fxd-h button,[data-fx]'))D.close();});}
+    const hi=H.indexOf(Math.max(...H)),lo=H.indexOf(Math.min(...H)),six=diff(H[N-1],H[0]);
+    D.innerHTML=`<div class="fxd-h"><h2 id="ft-t">${a.dataset.t}</h2><button type="button" aria-label="닫기">✕</button></div><div class="ft"><p class="ft-v">${f(H[N-1],1)}<small>원</small></p><p class="ft-d"><span>${prev}</span> <b class="${x.c}">${x.s?`${x.s} ${x.w} (${x.p})`:'변화 없음'}</b></p><div class="ft-g"><svg tabindex="0" role="img" aria-label="최근 6개월 환율 그래프. 화살표 키로 날짜를 옮겨요"></svg><p class="ft-h"><b>최근 6개월</b> 그래프를 누르면 그날 환율이 나와요</p><div class="ft-tip" hidden></div></div>
+<dl class="ft-s"><div><dt>가장 비쌌을 때</dt><dd>${f(H[hi],1)}원<small>${day(F.days[hi])}</small></dd></div><div><dt>가장 쌌을 때</dt><dd>${f(H[lo],1)}원<small>${day(F.days[lo])}</small></dd></div><div><dt>6개월 전보다</dt><dd class="${six.c}">${six.s?`${six.s} ${six.p}`:'변화 없음'}<small>${f(H[0],1)}원에서</small></dd></div></dl>
+<details><summary>날짜별로 보기</summary><div class="ft-l" tabindex="0"><table><thead><tr><th>날짜</th><th>환율</th><th>전날 대비</th></tr></thead><tbody>${F.days.map((d,i)=>{if(!i)return'';const y=diff(H[i],H[i-1]);return`<tr><td>${dw(d)}</td><td>${f(H[i],1)}원</td><td class="${y.c}">${y.s?y.s+' '+y.p:'변화 없음'}</td></tr>`;}).reverse().join('')}</tbody></table></div></details>
+<button type="button" class="btn" data-fx="${o.dataset.rate}" data-amt="${o.dataset.n}">${a.dataset.t.split(' ')[0]} 돈 계산하기</button><p class="rate-c">평일 환율이에요. 은행이나 카드 환율과는 조금 달라요.<br>${F.days[N-1].replace(/-/g,'.')} 기준, 출처 <a href="https://frankfurter.dev" rel="noopener">Frankfurter</a></p></div>`;
+    TC.show(D);D.scrollTop=0;draw(H,hi,lo);
+  };
+  const draw=(H,hi,lo)=>{const g=D.querySelector('.ft-g'),s=g.querySelector('svg'),tip=g.querySelector('.ft-tip'),W=g.clientWidth,T=50,B=172,HT=200;
+    /* 눈금은 보기 좋은 수로 2~4줄 */
+    const mn=H[lo],mx=H[hi],sp=(mx-mn)||1,raw=sp/3,p10=10**Math.floor(Math.log10(raw)),st=[1,2,5,10].map(k=>k*p10).find(k=>k>=raw),a=mn-sp*.14,b=mx+sp*.06,tk=[];for(let v=Math.ceil(a/st)*st;v<=b;v+=st)tk.push(v);
+    const lab=v=>f(v,st<1?1:0),L=Math.max(...tk.map(v=>lab(v).length))*7+8,R=W-8,X=i=>L+(R-L)*i/(N-1),Y=v=>B-(B-T)*(v-a)/(b-a),an=x=>x<L+44?'start':x>R-44?'end':'middle';
+    let o=tk.map(v=>`<line class="gl" x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${lab(v)}</text>`).join('');
+    let last=-99;F.days.forEach((d,i)=>{if(i&&d.slice(5,7)!==F.days[i-1].slice(5,7)&&X(i)-last>34&&X(i)<R-14){last=X(i);o+=`<text x="${X(i)}" y="${HT-5}" text-anchor="middle">${+d.slice(5,7)}월</text>`;}});
+    o+=`<path class="ln" d="M${H.map((v,i)=>`${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join('L')}"/><circle cx="${X(hi)}" cy="${Y(mx)}" r="5"/><text class="pk" x="${X(hi)}" y="${Y(mx)-10}" text-anchor="${an(X(hi))}">최고 ${f(mx,0)}</text><circle cx="${X(lo)}" cy="${Y(mn)}" r="5"/><text class="pk" x="${X(lo)}" y="${Y(mn)+19}" text-anchor="${an(X(lo))}">최저 ${f(mn,0)}</text><g class="hv" visibility="hidden"><line class="cx" y1="44" y2="${B}"/><circle r="5"/></g>`;
+    s.setAttribute('viewBox',`0 0 ${W} ${HT}`);s.style.height=HT+'px';s.innerHTML=o;
+    const hv=s.querySelector('.hv');let at=N-1;
+    const show=i=>{at=Math.max(0,Math.min(N-1,i));const x=X(at),c=hv.querySelector('circle'),l=hv.querySelector('line');c.setAttribute('cx',x);c.setAttribute('cy',Y(H[at]));l.setAttribute('x1',x);l.setAttribute('x2',x);hv.setAttribute('visibility','visible');tip.hidden=false;g.querySelector('.ft-h').hidden=true;tip.innerHTML=`${dw(F.days[at])}<b>${f(H[at],1)}원</b>`;tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,x-tip.offsetWidth/2))+'px';s.setAttribute('aria-label',`${dw(F.days[at])} ${f(H[at],1)}원`);},
+      mv=e=>show(Math.round((e.clientX-s.getBoundingClientRect().left-L)/(R-L)*(N-1)));
+    s.addEventListener('pointerdown',mv);s.addEventListener('pointermove',mv);s.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hv.setAttribute('visibility','hidden');tip.hidden=true;g.querySelector('.ft-h').hidden=false;}});
+    s.addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();show(at+k);}});};
+});
+
 };
+/* 코스: 1일차만 펼쳐 두고 나머지 날은 눌러서 열기 */
+TC.days = () => document.querySelectorAll('.g-days').forEach(g => { const L = [...g.querySelectorAll('.day')]; if (L.length < 2) return;
+  L.forEach((d, i) => { const h = d.querySelector('.day-head'), b = document.createElement('button'); b.type = 'button'; b.className = 'day-tg'; h.append(b);
+    const ko = TC.lang === 'ko', set = o => { d.classList.toggle('shut', !o); b.setAttribute('aria-expanded', String(o)); b.setAttribute('aria-label', ko ? (i + 1) + '일차 ' + (o ? '접기' : '펼치기') : 'Day ' + (i + 1)); };
+    d.openDay = () => set(true); set(i === 0); h.addEventListener('click', e => { if (!e.target.closest('.day-map,a')) set(d.classList.contains('shut')); }); }); });
 
 /* ───── 찾기: 도시, 준비물, 계산기, 그리고 '3만 엔' 같은 금액을 바로 계산 ───── */
 const BASE = new URL('..', document.currentScript ? document.currentScript.src : location.href).href;
@@ -426,15 +480,15 @@ const SR = () => {
   add('베트남 동 계산기', '0 하나 빼고 반으로', 'dong', of('베트남') + ' vnd 환전 환율');
   add('바트 계산기', '금액표, 암산법, 환전 팁', 'baht', of('태국') + ' 태국 환전 환율 atm');
   add('대만 달러 계산기', '금액표, 암산법, 환전 팁', 'twd', of('대만') + ' 대만 twd 환전 환율');
-  add('환전계산기', '14개 통화를 원화로', 'exchange', '환율 달러 유로 위안 페소 링깃 루피아 파운드 환전 미국 유럽');
-  add('여행 경비 계산기', '넣으면 총액과 1인당 예산', 'budget', '예산 비용 도시별 비교');
-  add('여행 N빵 정산', '누가 누구에게 얼마 보낼지', 'settle', '엔빵 더치페이 나누기 송금 친구 계산');
-  add('일본 면세 환급 계산기', '얼마 돌려받는지', 'japan-tax-refund', of('일본') + ' 택스리펀드 돈키호테 쇼핑 세금 소비세');
+  add('오늘의 환율', '14개 나라 돈과 6개월 그래프', 'exchange', '환율 환전계산기 달러 유로 위안 페소 링깃 루피아 파운드 환전 미국 유럽');
+  add('경비 직접 계산', '넣으면 총액과 1인당 예산', 'budget', '예산 비용 도시별 비교');
+  add('N빵 정산', '누가 누구에게 얼마 보낼지', 'settle', '엔빵 더치페이 나누기 송금 친구 계산');
+  add('일본 면세 환급', '얼마 돌려받는지', 'japan-tax-refund', of('일본') + ' 택스리펀드 돈키호테 쇼핑 세금 소비세');
   add('도시별 경비 비교', '몇 명이든 11개 도시를 싼 순서로', 'family', '가족 여행 혼자 둘이 부모님 아이 아기 효도 4인 설 연휴');
   Object.entries(SR_TALK).forEach(([c, [s, l]]) => add(`${c} 여행 회화`, `${l} 발음 듣기와 주의할 점`, 'talk/' + s, `${l} ${of(c)} 말 인사 번역 예절 팁`));
   add('비행기 타는 순서', '공항 도착부터 입국심사까지', 'flight', '공항 처음 수하물 기내 액체 보조배터리 보안검색 입국심사 체크인');
   add('나라별 필수 앱', '예약, 택시, 지도, 결제', 'apps', '그랩 택시 어플 우버 지도 입국신고 예약');
-  add('한국 여행 코스', '1박 2일부터 6박 7일까지', 'korea', '서울 부산 경주 국내');
+  add('한국 코스', '1박 2일부터 6박 7일까지', 'korea', '서울 부산 경주 국내');
   add('한국 문화와 예절', '외국인 친구에게 알려 주기', 'culture', '외국인');
   add('오늘의 여행운', '띠별 행운의 여행지', 'luck', '운세 띠 재미');
   add('문의와 제안', '틀린 정보나 바라는 점', 'contact', '문의 연락 제보');
@@ -501,17 +555,18 @@ TC.share = () => {
   });
 };
 
-/* ───── 전체 메뉴: 여행 순서대로 묶어서 ───── */
-const MENU = [['가기 전', [['family', '도시별 경비 비교'], ['budget', '경비 직접 계산'], ['courses', '해외 코스'], ['plan', '여행 준비물'], ['flight', '비행기 타는 순서']]],
-  ['여행 중', [['exchange', '환전계산기'], ['talk/japan', '여행 회화'], ['apps', '나라별 필수 앱'], ['japan-tax-refund', '일본 면세 환급']]],
-  ['다녀와서', [['settle', 'N빵 정산']]], ['그 밖에', [['korea', '한국 여행 코스'], ['culture', '한국 문화와 예절'], ['luck', '오늘의 여행운'], ['contact', '문의하기']]]];
+/* ───── 전체 메뉴: 위쪽 5칸과 같은 이름, 같은 순서 ───── */
+const MENU = [['경비', [['family', '도시별 비교'], ['budget', '직접 계산']]], ['코스', [['courses', '해외 코스'], ['korea', '한국 코스']]],
+  ['준비물', [['plan', '여행 준비물'], ['flight', '비행기 타는 순서'], ['talk/japan', '여행 회화'], ['apps', '나라별 필수 앱']]],
+  ['환율', [['exchange', '오늘의 환율'], ['japan-tax-refund', '일본 면세 환급']]], ['정산', [['settle', 'N빵 정산']]],
+  ['그 밖에', [['luck', '오늘의 여행운'], ['culture', '한국 문화와 예절'], ['contact', '문의하기']]]];
 TC.menu = () => {
   const b = document.querySelector('.mnbtn'); if (!b || !window.HTMLDialogElement) return; let d;
   b.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault();
     if (!d) { d = document.createElement('dialog'); d.className = 'fxd mnd'; d.setAttribute('aria-labelledby', 'mn-t');
       d.innerHTML = `<div class="fxd-h"><h2 id="mn-t">전체 메뉴</h2><button type="button" aria-label="닫기">✕</button></div><div class="mn-b">${MENU.map(([h, l]) => `<h3>${h}</h3><div>${l.map(([u, n]) => `<a href="${new URL(u, BASE).href}">${n}</a>`).join('')}</div>`).join('')}</div>`;
       document.body.append(d); d.addEventListener('click', ev => { if (ev.target === d || ev.target.closest('.fxd-h button,a')) d.close(); }); }
-    d.showModal(); d.scrollTop = 0; });
+    TC.show(d); });
 };
 
 /* ───── 다음 순서: 경비 → 코스 → 준비물 → 비행기 ───── */
@@ -521,8 +576,8 @@ TC.next = () => {
   if (!foot) return;
   const st = TC.store.get('tc_trip', {}); let n;
   if (x) { TC.store.set('tc_trip', {...st, c: x[1], s: st.c === x[1] ? st.s || 0 : 0});
-    n = /-cost$/.test(p) && x[2] === 1 ? [`${x[0]}에서 어디를 갈까?`, '날짜별 일정과 지도', 'guide/' + x[1]] : [`${x[0]} 갈 때 뭘 챙길까?`, '짐과 예약할 것을 하나씩 체크해요', `plan?to=${x[1]}&go=pack`]; }
-  else if (/\/flight$/.test(p)) { const c = SR_CITY.find(c => c[1] === st.c), k = c && SR_TALK[c[3]]; n = k ? [`${c[3]}에서 뭐라고 말하지?`, `${k[1]} 발음 듣기`, 'talk/' + k[0]] : ['이거 몇 원이지?', '환전계산기로 바로 계산해요', 'exchange']; }
+    n = /-cost$/.test(p) && x[2] === 1 ? [`${x[0]} 코스`, '날짜별 일정과 지도', 'guide/' + x[1]] : [`${x[0]} 준비물`, '짐과 예약할 것을 하나씩 체크해요', `plan?to=${x[1]}&go=pack`]; }
+  else if (/\/flight$/.test(p)) { const c = SR_CITY.find(c => c[1] === st.c), k = c && SR_TALK[c[3]]; n = k ? [`${k[1]} 회화`, '발음 듣기와 크게 보여 주기', 'talk/' + k[0]] : ['오늘의 환율', '자주 가는 나라 돈을 한눈에', 'exchange']; }
   if (!n) return;
   const d = document.createElement('div'); d.className = 'wrap nx';
   d.innerHTML = `<a href="${BASE}${n[2]}"><span><small>다음 순서</small><b>${TC.esc(n[0])}</b><small>${TC.esc(n[1])}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></a><p><a href="${BASE}">${x || st.c ? '내 여행 순서로 돌아가기' : '처음부터 순서대로 보기'}</a></p>`;
@@ -542,7 +597,7 @@ TC.curPage = () => {
   });
 };
 const boot3 = () => {
-  TC.fxBtn(); TC.search(); TC.menu(); TC.share(); TC.next(); TC.curPage();
+  TC.fxBtn(); TC.board(); TC.days(); TC.search(); TC.menu(); TC.share(); TC.next(); TC.curPage();
   document.querySelectorAll('.wx[data-c]').forEach(TC.weather);
   document.querySelectorAll('.fx[data-cur]').forEach(TC.fxLine);
   TC.appIcons();

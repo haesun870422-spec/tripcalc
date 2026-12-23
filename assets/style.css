@@ -1176,3 +1176,26 @@ footer:lang(ko){margin-top:48px;padding:26px 0 34px}footer .f-l{display:flex;fle
 .go-hero:lang(ko) .go-p{margin:0 0 18px}.hero:lang(ko) .facts{margin-top:16px}
 #members .chip-add{flex-basis:auto}
 .gcode-scene{display:none!important}.go-s:first-child select{max-width:150px}
+
+/* ══ 윗줄은 항상 고정: ☰ 로고 …… 환전계산기 찾기 언어 ══ */
+.nav.n2{position:static;display:contents}.nav.n2 .topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.nav.n2 .topbar .wrap{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;min-height:56px;padding-block:4px}
+.nav.n2 .links{display:block;position:relative;z-index:5;margin:0;padding:0;background:#fff;border-bottom:1px solid var(--rule);overflow:visible}.nav.n2 .links .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:0;min-height:0;padding-block:0;align-items:stretch}
+.nav.n2 .links .wrap a{display:grid;place-items:center;min-height:46px;padding:0;font-size:16px;font-weight:600;color:var(--ink-2)}.nav.n2 .links .wrap a[aria-current=page]{color:var(--link);font-weight:700}.nav.n2 .links .wrap a[aria-current=page]::after{left:22%;right:22%;bottom:0;height:3px}
+@media(min-width:561px){.nav.n2 .links .wrap{display:flex;gap:30px}.nav.n2 .links .wrap a[aria-current=page]::after{left:0;right:0}}
+.nav.n2 .fxbtn{order:2;display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:#E6EDFB;margin-right:2px}.nav.n2 .fxbtn svg{display:block;width:28px;height:28px;fill:none;stroke:var(--link);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.nav.n2 .fxbtn .w{stroke-width:1.9}
+html:has(.n2){scroll-padding-top:70px}@media(min-width:861px){.g-map{top:70px!important}}
+.fxd:focus{outline:0}
+.mn-b h3{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--rule);color:var(--link);font-size:15px}.mn-b h3:first-child{border:0;padding-top:0;margin-top:4px}
+/* 칸 안의 작은 메뉴 */
+.seg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;max-width:none}@media(min-width:561px){.seg{max-width:560px}}.seg a{font-size:15px;letter-spacing:-.03em;white-space:nowrap}
+/* 환율 */
+.fx-open{width:100%;margin:0 0 14px;min-height:54px;font-size:17px}.rb{max-width:none}main>.rb{background:var(--paper)}
+.fx-o{margin-top:16px;padding:18px 20px 6px}.fx-o h2{margin:0 0 4px;font-size:18px}.fx-o ul{list-style:none;margin:0;padding:0}.fx-o li{margin:0;border-top:1px solid var(--rule)}.fx-o li:first-child{border:0}.fx-o button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;padding:0;border:0;background:none;color:var(--ink);font:500 16px/1.3 var(--sans);cursor:pointer}.fx-o strong{font-size:18px;font-variant-numeric:tabular-nums}
+/* 코스 날짜 접기 */
+.day-head{cursor:pointer;align-items:center!important}.day-head>div{flex:1;min-width:0}.day.shut>:not(.day-head){display:none}.day.shut{padding-bottom:20px}.day.shut .day-head{margin-bottom:0}.day.shut .day-map{display:none}
+.day-tg{flex:none;width:40px;height:40px;min-height:40px;padding:0;border:0;background:none;cursor:pointer}.day-tg::before{content:"";display:block;width:10px;height:10px;margin:11px auto;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(225deg)}.day-tg[aria-expanded=false]::before{transform:rotate(45deg);margin-top:8px}
+.folds{max-width:none;margin-top:30px}.folds>h2{margin-top:0}
+.go-x{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.go-x p{flex-basis:100%;margin:0!important;font-weight:700;font-size:15px!important;color:var(--ink)!important}.go-x a{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--rule-2);background:var(--paper);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+.go-l b{font-size:19px}.go-l a{min-height:70px}
+@media(max-width:560px){.g-hero:lang(ko) .gwin{display:none}.day-map:lang(ko){font-size:0!important;width:40px;min-height:40px;padding:0!important;gap:0!important;justify-content:center}.day-map:lang(ko) svg{width:18px;height:18px}.day-head{gap:8px!important}}
