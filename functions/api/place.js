@@ -43,7 +43,7 @@ export async function onRequestGet({request, env, waitUntil}) {
   if (env?.PLACE_OFF) return reply({error: 'off'}, 503);
   if (!Object.hasOwn(CITY, c)) return reply({error: 'unknown city'}, 404);
   if (raw.length < 2 || raw.length > (u.get('h') ? 120 : 40)) return reply({error: 'bad query'}, 400);
-  const cache = caches.default, key = new Request(`https://tripcalc.kr/__place/v1/${u.get('h') ? 'h/' : ''}${c}/${encodeURIComponent(q)}`), hit = await cache.match(key);
+  const cache = caches.default, key = new Request(`https://tripcalc.kr/__place/v2/${u.get('h') ? 'h/' : ''}${c}/${encodeURIComponent(q)}`), hit = await cache.match(key);
   /* 못 찾은 답은 손님 폰에 오래 남기지 않아요. 나중에 찾아지게 고쳐도 계속 못 찾은 걸로 보이거든요 */
   const send = o => reply(named(o, ko), 200, o.r.length ? 86400 : 0);
   if (hit) return send(await hit.json());
