@@ -31,9 +31,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=202612231259">
-<script src="assets/config.js?v=202612231259"></script>
-<script src="assets/site.js?v=202612231259"></script>
+<link rel="stylesheet" href="assets/style.css?v=202612231434">
+<script src="assets/config.js?v=202612231434"></script>
+<script src="assets/site.js?v=202612231434"></script>
 </head>
 <body>
 <nav class="nav" aria-label="주요 메뉴"><div class="wrap">
@@ -49,7 +49,7 @@
 <dl><div><dt>날짜</dt><dd id="pd">아직</dd></div><div><dt>누구와</dt><dd id="pw">아직</dd></div><div><dt>짐</dt><dd id="pb">아직</dd></div><div><dt>집에서 출발</dt><dd id="pl_">아직</dd></div></dl></div>
 </div></header>
 <main class="wrap lift">
-<section class="card" id="pl" aria-label="여행 조건 고르기"><div id="sw" role="group" aria-label="보기"></div><div id="nav" role="group" aria-label="단계"></div><div class="ex" id="ex" hidden></div><div id="form"></div><div id="res" hidden></div></section>
+<section class="card" id="pl" aria-label="여행 조건 고르기"><div class="rs" id="rs" hidden></div><div id="sw" role="group" aria-label="보기"></div><p id="sv" hidden>자동 저장됨</p><div id="nav" role="group" aria-label="단계"></div><div class="ex" id="ex" hidden></div><div id="form"></div><div id="res" hidden></div></section>
 <div class="ad"></div>
 <article class="article">
 <h2>이렇게 쓰세요</h2>
@@ -151,7 +151,7 @@ const EX0={who:'parent',n:3,age:['40대','70대 이상'],parent:['오래 못 걸
 // 예시 날짜는 늘 두 달쯤 뒤로 맞춰요
 const iso=n=>{const d=new Date();d.setDate(d.getDate()+n);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const EX=()=>({...structuredClone(EX0),d1:iso(60),d2:iso(62),pass:iso(200)});
-let S={},step=0,last=0,ex=false,tick={},kind='ai',sure=false;
+let S={},step=0,last=0,ex=false,tick={},kind='ai',sure=false,rs=0,pre={},bk=null,ok=false;
 const flat=q=>q.filter(f=>!f.note).flatMap(f=>f.two?f.two.map(x=>({...x,if:f.if})):[f]),dst=()=>DE.find(d=>d.id===S.to),cty=()=>dst()&&CO[dst().c],toN=()=>S.to==='etc'?(S.toEtc||'목적지'):(dst()?.n||'목적지');
 const has=(k,v)=>(S[k]||[]).includes(v),L=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)},DW='일월화수목금토',fd=s=>{if(!s)return'';const d=L(s);return`${d.getMonth()+1}월 ${d.getDate()}일(${DW[d.getDay()]})`};
 const nights=()=>S.d1&&S.d2?Math.round((L(S.d2)-L(S.d1))/864e5):null;
@@ -161,14 +161,25 @@ const fly=()=>{const d=dst();if(!d)return null;const[h,m]=d.fly.split(':').map(N
 const a1=()=>S.f1a||(S.f1&&fly()!==null?tm(S.f1,fly()-tz()):null),a2=()=>S.f2a||(S.f2&&fly()!==null?tm(S.f2,fly()+tz()):null);
 const leave=()=>S.f1?tm(S.f1,-180-(S.gom??90)):null;
 const estT=()=>{const x=[];if(S.f1&&!S.f1a&&a1())x.push(`현지 도착은 ${a1()}쯤`);if(S.f2&&!S.f2a&&a2())x.push(`한국 도착은 ${a2()}쯤`);return(x.length?`비워 둔 ${x.join(', ')}으로 계산해요. `:'')+(leave()?`집에서는 <b>${leave()}</b>에 나가면 돼요.`:'')};
-const save=()=>TC.store.set('tc_plan',{S,ex,tick});
+// 고른 내용은 그대로 저장하고, 취향·음식은 따로 기억했다가 다음 여행의 기본값으로 넣어요. 예시 값은 기억하지 않아요
+const TS=['취향','음식'],TK=Q.filter(q=>TS.includes(q[0])).flatMap(q=>flat(q[2])).map(f=>f.k).filter(k=>!['bud','must'].includes(k)),on=v=>Array.isArray(v)?v.length>0:v!=null&&v!=='',
+ taste=()=>Object.fromEntries(TK.filter(k=>on(S[k])).map(k=>[k,S[k]])),begun=()=>Object.keys(S).some(k=>k!=='b'&&on(S[k])&&(!TK.includes(k)||!Object.keys(pre).length));
+const save=()=>{TC.store.set('tc_plan',{S,ex,tick,pre,at:step});if(!ex&&TK.some(k=>k in S))TC.store.set('tc_taste',taste());ok=TC.store.get('tc_plan',null)?.at===step;$('sv').hidden=!ok||ex||!begun()};
+const fresh=()=>{S=TC.store.get('tc_taste',null)||{};S={...S};pre={};TS.forEach(n=>{if(flat(Q.find(q=>q[0]===n)[2]).some(f=>TK.includes(f.k)&&on(S[f.k])))pre[n]=1});ex=false;tick={};step=last=0};
+const far=()=>Q.reduce((m,q,i)=>flat(q[2]).some(f=>on(S[f.k]))?i:m,0);
+// 지난번 여행 이어서 하기(1), 새로 시작한 뒤 되돌리기(2)
+const rsH=()=>{const h=$('rs');h.hidden=!rs;h.innerHTML=rs===1?`<b>지난번에 고르던 여행이 있어요</b><p>${[S.who&&W[S.who],S.to&&S.to!=='etc'&&toN()].filter(Boolean).map(E).join(', ')}${S.who||(S.to&&S.to!=='etc')?', ':''}${Q[far()][0]}까지 골랐어요.</p><div><button type="button" id="rgo">이어서 하기</button><button type="button" id="rnew">새로 시작</button></div>`:rs===2?`<b>새 여행을 시작했어요</b><p>${Object.keys(pre).length?'지난번에 고른 취향은 넣어 뒀어요.':'처음부터 골라 주세요.'}</p><div><button type="button" id="rback">지난 여행으로 되돌리기</button></div>`:''};
+// 취향 카드: 지난번 값을 그대로 쓸지 고르기
+const preH=q=>{const o=flat(q[2]).filter(f=>TK.includes(f.k)&&on(S[f.k]));return`<p class="pz-lead">지난번에 고른 ${q[0]}을 넣어 뒀어요.</p><div class="tst"><b>내 ${q[0]}</b>${o.map(f=>`<p>${f.l}</p><ul>${[].concat(S[f.k]).map(v=>`<li>${E((f.o||[]).map(x=>[].concat(x)).find(x=>x[0]===v)?.at(-1)??v)}</li>`).join('')}</ul>`).join('')}<div><button type="button" class="btn" id="tk1">그대로 쓰기</button><button type="button" class="btn-ghost" id="tk2">바꾸기</button></div></div>`+q[2].filter(f=>f.k&&!TK.includes(f.k)&&(!f.if||f.if(S))).map(fld).join('')};
+// 폰의 뒤로 가기를 누르면 사이트를 나가지 않고 이전 단계로
+const go=n=>{if(n===step)return;step=n;history.pushState({s:n},'')};
 function pass(){$('pf').textContent=S.from||'···';$('pfn').textContent=(AP.find(a=>a[0]===S.from)||['','출발지'])[1];$('pt').textContent=S.to==='etc'?'✈':dst()?.code||'···';$('ptn').textContent=toN();const n=nights();$('pd').textContent=n>=0&&n!==null?`${fd(S.d1)}, ${n}박 ${n+1}일`:'아직 안 정함';$('pw').textContent=(W[S.who]||'아직')+(S.who&&S.who!=='solo'?` ${S.n??2}명`:'');$('pb').textContent=S.bag||'아직';$('pl_').textContent=leave()||'비행기 시간 필요'}
 const fld=f=>{if(f.note)return`<p class="pz-lead" style="margin-top:14px">${f.note(S)}</p>`;if(f.two)return`<div class="two">${f.two.map(fld).join('')}</div>`;const v=S[f.k],h=f.h?`<p class="h">${f.h}</p>`:'',o=(f.o||[]).map(x=>Array.isArray(x)?x:[x,x]);
  if(f.t==='one'||f.t==='many')return`<fieldset class="f"><legend>${f.l}</legend><div class="ch">${o.map(([a,b])=>`<button type="button" data-k="${f.k}" data-t="${f.t}" data-v="${a}" aria-pressed="${f.t==='one'?v===a:(v||[]).includes(a)}">${b}</button>`).join('')}</div>${h}</fieldset>`;
  if(f.t==='num')return`<div class="f"><label>${f.l}</label><div class="pz-st"><button type="button" data-n="${f.k}" data-d="-1" aria-label="줄이기">−</button><output>${v??f.d}</output><button type="button" data-n="${f.k}" data-d="1" aria-label="늘리기">+</button></div>${h}</div>`;
  const at=`id="q-${f.k}" data-i="${f.k}"`;return`<div class="f"><label for="q-${f.k}">${f.l}</label>${f.t==='sel'?`<select ${at}><option value="">고르세요</option>${o.map(([a,b])=>`<option value="${a}"${v===a?' selected':''}>${b}</option>`).join('')}</select>`:f.t==='area'?`<textarea ${at} placeholder="${f.p||''}">${E(v)}</textarea>`:`<input ${at} type="${f.t}" ${f.num?'inputmode="numeric"':''} placeholder="${f.p||''}" value="${E(v)}">`}${h}</div>`};
-function draw(){pass();$('ex').hidden=!(ex||(!step&&!Object.keys(S).length));$('ex').innerHTML=ex?'<span>예시로 채워 둔 값이에요.</span><button type="button" id="clear">비우고 내 여행 넣기</button>':'<span>어떻게 나오는지 먼저 볼까요?</span><button type="button" id="demo">예시로 채우기</button>';const end=step===Q.length;if(!end)last=step;$('sw').innerHTML=[[last,'조건 고르기',!end],[Q.length,'내 준비표',end]].map(([i,x,on])=>`<button type="button" data-s="${i}"${on?' aria-current="true"':''}>${x}</button>`).join('');$('nav').hidden=end;$('nav').innerHTML=Q.map(q=>q[0]).map((t,i)=>`<button type="button" data-s="${i}"${i===step?' aria-current="step"':''}>${t}</button>`).join('');$('res').hidden=!end;$('form').hidden=end;
- if(end)result();else{const q=Q[step];$('form').innerHTML=`<h2>${q[0]}</h2><p class="pz-lead">${step?q[1]:'아는 것만 고르세요. 준비할 것, 짐, AI에게 줄 일정 글을 "내 준비표"에 모아 드려요.'}</p>`+q[2].filter(f=>!f.if||f.if(S)).map(fld).join('')+`<div class="pz-go">${step?'<button type="button" class="btn-ghost" data-s="'+(step-1)+'">이전</button>':'<span></span>'}<button type="button" class="btn" data-s="${step+1}">${step===Q.length-1?'내 준비표 보기':'다음'}</button></div>`;est()}save()}
+function draw(){pass();rsH();$('ex').hidden=!(ex||(!step&&!Object.keys(S).length));$('ex').innerHTML=ex?'<span>예시로 채워 둔 값이에요.</span><button type="button" id="clear">비우고 내 여행 넣기</button>':'<span>어떻게 나오는지 먼저 볼까요?</span><button type="button" id="demo">예시로 채우기</button>';const end=step===Q.length;if(!end)last=step;$('sw').innerHTML=[[last,'조건 고르기',!end],[Q.length,'내 준비표',end]].map(([i,x,on])=>`<button type="button" data-s="${i}"${on?' aria-current="true"':''}>${x}</button>`).join('');$('nav').hidden=end;$('nav').innerHTML=Q.map(q=>q[0]).map((t,i)=>`<button type="button" data-s="${i}"${i===step?' aria-current="step"':''}>${t}</button>`).join('');$('res').hidden=!end;$('form').hidden=end;
+ if(end)result();else{const q=Q[step];$('form').innerHTML=`<h2>${q[0]}</h2>`+(pre[q[0]]?preH(q):`<p class="pz-lead">${step?q[1]:'아는 것만 고르세요. 준비할 것, 짐, AI에게 줄 일정 글을 "내 준비표"에 모아 드려요.'}</p>`+q[2].filter(f=>!f.if||f.if(S)).map(fld).join(''))+`<div class="pz-go">${step?'<button type="button" class="btn-ghost" data-s="'+(step-1)+'">이전</button>':'<span></span>'}<button type="button" class="btn" data-s="${step+1}">${step===Q.length-1?'내 준비표 보기':'다음'}</button></div>`;est()}save()}
 function est(){if($('est'))$('est').innerHTML=estT()}
 function alerts(){const a=[],n=nights(),add=(b,t)=>a.push([b,t]);
  if(n!==null&&n<0)add('날짜 확인','오는 날이 가는 날보다 빨라요.');
@@ -264,16 +275,21 @@ function result(){const a=alerts().filter(x=>!/^여권/.test(x[0])),c=cty(),d=ds
  ${d?`<h3>더 보기</h3><ul class="bl">${d.cost?`<li><a href="${d.id}-cost.html">${E(d.n)} 여행 경비, 1인당 얼마 들까?</a></li>`:''}<li><a href="talk/${d.c}.html">${c.n} 여행 회화와 발음</a></li><li><a href="budget.html">내 여행 경비 계산하기</a></li></ul>`:''}
  <h3>급할 때</h3><ul class="bl">${(c?c.sos:[]).map(([b,t])=>`<li>${b}: <b>${t}</b></li>`).join('')}<li>영사안전콜센터 (24시간): <b>+82-2-3210-0404</b></li></ul>
  <div class="pz-go"><button type="button" class="btn-ghost" data-s="0">조건 고치기</button><button type="button" class="btn-ghost" id="wipe">모두 지우기</button></div>`;drawText()}
-const wipe=()=>{S={};ex=false;tick={};step=last=0;draw();top_()},top_=()=>{$('sw').scrollIntoView({block:'start',behavior:'instant'});const c=$('nav').querySelector('[aria-current]');if(c)$('nav').scrollLeft=c.offsetLeft-$('nav').clientWidth/2+c.offsetWidth/2};
+const wipe=()=>{S={};pre={};rs=0;bk=null;ex=false;tick={};go(0);last=0;TC.store.set('tc_taste',null);draw();top_()},top_=()=>{$('sw').scrollIntoView({block:'start',behavior:'instant'});if(rs)$('pl').scrollIntoView({block:'start',behavior:'instant'});const c=$('nav').querySelector('[aria-current]');if(c)$('nav').scrollLeft=c.offsetLeft-$('nav').clientWidth/2+c.offsetWidth/2};
 $('pl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(b.id!=='wipe')sure=false;
- if(d.s!==undefined){step=+d.s;draw();top_()}
+ if(b.id==='rgo'){rs=0;draw();top_()}
+ else if(b.id==='rnew'){bk={S,tick,pre,step};fresh();rs=2;draw();top_()}
+ else if(b.id==='rback'){({S,tick,pre,step}=bk);bk=null;rs=0;draw();top_()}
+ else if(b.id==='tk1'){delete pre[Q[step][0]];rs=0;go(step+1);draw();top_()}
+ else if(b.id==='tk2'){delete pre[Q[step][0]];rs=0;draw();$('form').querySelector('.ch button')?.focus({preventScroll:true})}
+ else if(d.s!==undefined){rs=0;go(+d.s);draw();top_()}
  else if(d.b){S.b={...S.b,[d.b]:!d.on};save();$('bd').innerHTML=boardH();drawText();$('bd').querySelector(`[data-b="${d.b}"]`)?.focus({preventScroll:true})}
- else if(d.k){if(S.b)delete S.b[d.k==='pass'?'pp':d.k==='net'?'nt':d.k];if(d.t==='one')S[d.k]=S[d.k]===d.v?null:d.v;else{const a=S[d.k]||[];S[d.k]=a.includes(d.v)?a.filter(x=>x!==d.v):[...a,d.v]}draw();$('form').querySelector(`[data-k="${d.k}"][data-v="${CSS.escape(d.v)}"]`)?.focus({preventScroll:true})}
+ else if(d.k){rs=0;if(S.b)delete S.b[d.k==='pass'?'pp':d.k==='net'?'nt':d.k];if(d.t==='one')S[d.k]=S[d.k]===d.v?null:d.v;else{const a=S[d.k]||[];S[d.k]=a.includes(d.v)?a.filter(x=>x!==d.v):[...a,d.v]}draw();$('form').querySelector(`[data-k="${d.k}"][data-v="${CSS.escape(d.v)}"]`)?.focus({preventScroll:true})}
  else if(d.n){const f=flat(Q.flatMap(q=>q[2])).find(x=>x.k===d.n),s=f.step||1;S[d.n]=Math.min(f.max,Math.max(f.min,(S[d.n]??f.d)+s*d.d));draw();$('form').querySelector(`[data-n="${d.n}"][data-d="${d.d}"]`)?.focus({preventScroll:true})}
  else if(d.j)$(d.j).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
  else if(b.id==='pkx'){$('pkd').open=false;$('pkd').scrollIntoView({block:'center',behavior:'instant'});$('pkd').firstElementChild.focus({preventScroll:true})}
- else if(b.id==='clear')wipe();
+ else if(b.id==='clear'){go(0);fresh();draw();top_()}
  else if(b.id==='demo'){S=EX();ex=true;draw()}
  else if(b.id==='wipe'){if(sure)wipe();else{sure=true;b.textContent='정말 지울까요? 한 번 더 누르세요'}}
  else if(d.kind){kind=d.kind;drawText()}
@@ -282,9 +298,11 @@ $('pl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
 $('pl').addEventListener('toggle',e=>{if(e.target.id==='pkd')pkOpen=e.target.open},true);
 $('pl').addEventListener('input',e=>{const t=e.target;if(t.dataset.i){S[t.dataset.i]=t.value;pass();est();save()}if(t.dataset.c!==undefined){tick[t.dataset.c]=t.checked;save();$('pkc').textContent=cnt();pack().forEach(([,x],i)=>{$('pg'+i).textContent=gc(x)});{const[n,k]=pkN();$('pkd').classList.toggle('ok',n===k)}$('out').value=txt()}});
 $('pl').addEventListener('change',e=>{if(e.target.dataset.i==='to')draw()});
-const old=TC.store.get('tc_plan',null);if(old&&old.S){S=old.S;ex=!!old.ex;tick=old.tick||{}}
-const want=new URLSearchParams(location.search).get('to');if(want&&DE.some(d=>d.id===want)){if(ex){S={};ex=false;tick={}}S.to=want}
-draw();
+const old=TC.store.get('tc_plan',null);if(old&&old.S){S=old.S;ex=!!old.ex;tick=old.tick||{};pre=old.pre||{}}
+const want=new URLSearchParams(location.search).get('to');if(want&&DE.some(d=>d.id===want)&&(ex||S.to!==want||!old?.at)){if(ex)fresh();S.to=want}
+else if(old&&!ex&&begun()){step=Math.min(Q.length,Math.max(0,old.at??far()));last=Math.min(step,Q.length-1);rs=1}
+history.scrollRestoration='manual';history.replaceState({s:step},'');draw();if(rs)requestAnimationFrame(()=>$('pl').scrollIntoView({block:'start',behavior:'instant'}));
+addEventListener('popstate',e=>{if(e.state?.s===undefined)return;step=e.state.s;rs=0;draw();top_()});
 }
 </script>
 </body>
