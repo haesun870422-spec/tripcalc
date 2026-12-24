@@ -213,3 +213,8 @@ Claude에게 **"여행계산소 다음 글 써줘: (키워드)"** 라고 하면,
 - `book.html`: 항공권·숙소·입장권·eSIM 예약하는 곳 모음. 도시는 `tc_trip`(첫 화면에서 고른 도시)이나 `?c=도시`로 맞춰져요. 도시별 주소는 파일 아래 `D` 에 있어요.
 - 여행 순서는 경비 → 코스 → 예약 → 준비물 → 환율 → 정산.
 - 제휴 문구는 '수수료를 받을 수 있어요'가 아니라 '수수료를 받아요'로 써요.
+
+## 2026-12-24 밤: 이시가키 추가
+- `guide/ishigaki`, `ishigaki-cost` 새로 만들었어요. 이제 도시 20곳(일본 7곳)이에요. 만든 코드는 저장소 밖 `newcity/ishigaki.py`.
+- 새 도시를 넣는 곳: site.js(SR_CITY, COST, CAR), course.js(EX, AP, BIG), plan.js, weather.js, place.js, index·yt(#more-c), courses, family, book, luck, contact, sitemap, rss, 다른 도시 코스의 목록과 '일본 N곳'.
+- 요금은 2026-12-24에 카비라 마린서비스, 안에이 관광, 종유동 공식 사이트에서 확인했어요. 숙소 평균은 NEWT.

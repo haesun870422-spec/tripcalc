@@ -2,7 +2,7 @@
    규칙(https://operations.osmfoundation.org/policies/nominatim/): 1초에 한 번까지, 이름 밝히기, 결과 저장하기, 글자마다 자동 찾기 금지, 출처 표시.
    멈춰 달라는 요청이 오면 Cloudflare 환경 변수 PLACE_OFF=1 만 넣으면 코드 수정 없이 꺼져요. */
 const CITY = {
-  tokyo: [35.68, 139.76], osaka: [34.75, 135.6], fukuoka: [33.55, 130.6], sapporo: [43.06, 141.4], miyakojima: [24.8, 125.27], okinawa: [26.45, 127.85],
+  tokyo: [35.68, 139.76], osaka: [34.75, 135.6], fukuoka: [33.55, 130.6], sapporo: [43.06, 141.4], miyakojima: [24.8, 125.27], ishigaki: [24.42, 124.15], okinawa: [26.45, 127.85],
   shanghai: [31.2, 121.4], qingdao: [36.1, 120.4], hongkong: [22.32, 114.15], taipei: [25.05, 121.6], singapore: [1.33, 103.83], kualalumpur: [3.0, 101.75],
   cebu: [10.1, 123.75], bohol: [9.75, 124.05], bali: [-8.45, 115.2], bangkok: [13.85, 100.45], phuket: [7.95, 98.4], nhatrang: [12.2, 109.17], danang: [15.98, 108.2]
 };

@@ -29,6 +29,14 @@ sapporo: `모이와야마 전망대|43.0217|141.3226|view|Mt. Moiwa Ropeway|케�
 비에이 청의 호수|43.4937|142.6140|nature|Shirogane Blue Pond|물빛이 파란 호수예요. 하루 투어로 많이 가요
 노보리베츠 지옥계곡|42.4980|141.1470|nature|Noboribetsu Jigokudani|김이 솟는 온천 골짜기예요
 원조 라멘 골목|43.0550|141.3535|food|Ganso Sapporo Ramen Yokocho|미소 라멘집이 모인 좁은 골목이에요`,
+ishigaki: `우간자키 등대|24.4527|124.0758|view|Uganzaki Lighthouse|바다로 지는 노을이 유명한 서쪽 끝 등대예요
+바나 공원 전망대|24.3700|124.1640|view|Banna Park Ishigaki|시내와 바다가 내려다보이고 밤엔 별을 봐요
+이시가키 야이마 마을|24.4043|124.1449|theme|Ishigaki Yaima Village|옛 붉은 기와집과 다람쥐원숭이를 봐요
+요네하라 야자수 숲|24.4440|124.1958|nature|Yonehara Palm Grove|키 큰 야에야마 야자수가 모인 숲이에요
+후사키 해변|24.3655|124.1180|beach|Fusaki Beach|시내에서 가까운 노을 해변이에요
+시라호 해변|24.3585|124.2500|beach|Shiraho Beach|푸른 산호로 알려진 조용한 해변이에요
+이리오모테섬 하루 투어|24.2720|123.8800|boat|Iriomote Ohara Port|맹그로브 강과 정글을 봐요. 배로 40~50분, 하루를 다 써요
+환상의 섬 스노클링|24.3480|124.0010|boat|Hamajima Phantom Island Ishigaki|물이 빠지면 나타나는 모래섬이에요. 반나절 투어로 가요`,
 miyakojima: `이라부 대교|24.7800|125.2570|view|Irabu Bridge|바다 위를 3.5km쯤 달리는 다리예요
 사와다 해변|24.8260|125.1650|beach|Sawada Beach Irabu|얕은 바다에 큰 바위가 흩어져 있어요
 도리이케|24.8180|125.1370|nature|Toriike Shimojishima|바닷물이 고인 깊고 푸른 연못 두 개예요
@@ -125,7 +133,7 @@ okinawa: `오키나와 월드 옥천동굴|26.1407|127.7492|nature|Okinawa World
 const KN = {sight: ['temple', 'palace', 'museum', 'view', 'walk', 'church', 'festival'], sea: ['beach', 'boat', 'nature', 'park', 'spa'], eat: ['food', 'cafe', 'market', 'shop', 'night'], fun: ['theme']};
 const FN = [['', '전체'], ['sight', '볼거리'], ['sea', '바다·자연'], ['eat', '맛집·쇼핑·밤'], ['fun', '테마파크']];
 /* 하루를 거의 다 쓰는 곳은 세 곳만큼으로 쳐요 */
-const BIG = /디즈니|유니버설 스튜디오|오션파크|바나힐|빈원더스|추라우미|아유타야|나라 공원|가마쿠라|시밀란|피피 돈|제임스본드|비에이|노보리베츠|발리카삭|섬 2~3곳|오슬롭|겐팅|우전|담넌사두억|미선|바투르|야나가와|모지코/, wt = p => BIG.test(p.name) ? 3 : 1;
+const BIG = /이리오모테|디즈니|유니버설 스튜디오|오션파크|바나힐|빈원더스|추라우미|아유타야|나라 공원|가마쿠라|시밀란|피피 돈|제임스본드|비에이|노보리베츠|발리카삭|섬 2~3곳|오슬롭|겐팅|우전|담넌사두억|미선|바투르|야나가와|모지코/, wt = p => BIG.test(p.name) ? 3 : 1;
 const km = (a, b) => { const r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) / 2 * r), y = (b[0] - a[0]) * r; return Math.hypot(x, y) * 6371; };
 /* 가까운 순서로 한 줄로 잇고(가장 짧아지게 다듬고), 하루 분량으로 잘라요 */
 const line = P => { if (P.length < 3) return [...P]; let best = null, bl = 1e9; const len = o => o.reduce((s, p, i) => i ? s + km(o[i - 1].ll, p.ll) : 0, 0);
@@ -145,7 +153,7 @@ TC.arrange = (P, D) => { D = Math.max(1, D); const o = line(P), n = o.length; if
   const night = p => p.k === 'night' ? 1 : 0; R.forEach(r => r.sort((a, b) => night(a) - night(b))); while (R.length < D) R.push([]); return R; };
 /* 도시마다 한국에서 가는 공항. [코드, 이름, 위도, 경도, 구글 지도 이름] */
 const AP = {tokyo: [['NRT', '나리타공항', 35.772, 140.3929, 'Narita International Airport'], ['HND', '하네다공항', 35.5494, 139.7798, 'Haneda Airport']], osaka: [['KIX', '간사이공항', 34.432, 135.2304, 'Kansai International Airport']], fukuoka: [['FUK', '후쿠오카공항', 33.5859, 130.4507, 'Fukuoka Airport']],
-  sapporo: [['CTS', '신치토세공항', 42.7752, 141.6923, 'New Chitose Airport']], miyakojima: [['SHI', '시모지시마공항', 24.8267, 125.1447, 'Shimojishima Airport'], ['MMY', '미야코공항', 24.7828, 125.295, 'Miyako Airport']], okinawa: [['OKA', '나하공항', 26.1958, 127.6459, 'Naha Airport']],
+  sapporo: [['CTS', '신치토세공항', 42.7752, 141.6923, 'New Chitose Airport']], ishigaki: [['ISG', '신이시가키공항', 24.3964, 124.245, 'New Ishigaki Airport']], miyakojima: [['SHI', '시모지시마공항', 24.8267, 125.1447, 'Shimojishima Airport'], ['MMY', '미야코공항', 24.7828, 125.295, 'Miyako Airport']], okinawa: [['OKA', '나하공항', 26.1958, 127.6459, 'Naha Airport']],
   shanghai: [['PVG', '푸둥공항', 31.1443, 121.8083, 'Shanghai Pudong International Airport'], ['SHA', '훙차오공항', 31.1979, 121.3363, 'Shanghai Hongqiao International Airport']], qingdao: [['TAO', '칭다오공항', 36.3619, 120.0883, 'Qingdao Jiaodong International Airport']], hongkong: [['HKG', '홍콩공항', 22.308, 113.9185, 'Hong Kong International Airport']],
   taipei: [['TPE', '타오위안공항', 25.0797, 121.2342, 'Taoyuan International Airport'], ['TSA', '쑹산공항', 25.0697, 121.5525, 'Taipei Songshan Airport']], singapore: [['SIN', '창이공항', 1.3644, 103.9915, 'Singapore Changi Airport']], kualalumpur: [['KUL', '쿠알라룸푸르공항', 2.7456, 101.7099, 'Kuala Lumpur International Airport']],
   cebu: [['CEB', '세부공항', 10.3075, 123.9794, 'Mactan-Cebu International Airport']], bohol: [['TAG', '보홀 팡라오공항', 9.5665, 123.7728, 'Bohol-Panglao International Airport']], bali: [['DPS', '발리공항', -8.7482, 115.1672, 'Ngurah Rai International Airport']], bangkok: [['BKK', '수완나품공항', 13.69, 100.7501, 'Suvarnabhumi Airport'], ['DMK', '돈므앙공항', 13.9126, 100.6068, 'Don Mueang International Airport']],
