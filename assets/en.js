@@ -36,6 +36,13 @@ const paint = () => { const L = D.querySelectorAll('[data-krw]'), r1 = D.querySe
   T.rates().then(R => { const c = get().c, f = v => (Z.includes(c) ? '' : '') + nf(v / R.rates[c], c) + ' ' + c; L.forEach(e => { e.textContent = '≈ ' + f(+e.dataset.krw); }); if (r1) r1.textContent = '₩10,000 is about ' + f(10000); }); };
 D.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey || !window.HTMLDialogElement) return; if (e.target.closest('.wonbtn,[data-won]')) { e.preventDefault(); open(); } });
 paint();
+/* 왼쪽 위 전체 메뉴: 여행 순서대로 */
+const MN = [['Before you fly', [['book', 'Book your trip'], ['apps', 'Apps to install'], ['help#entry', 'Entry rules'], ['korean', 'Learn Korean']]], ['When you land', [['airport', 'Airport to Seoul'], ['airport#late', 'Landing late'], ['subway', 'Ride the subway'], ['subway#card', 'Which card?']]],
+  ['In Seoul', [['./', 'Seoul map'], ['food', 'Food and diets'], ['culture', 'Culture'], ['#won', 'Won calculator']]], ['Beyond Seoul', [['trips#dmz', 'The DMZ'], ['trips#nami', 'Nami Island'], ['trips', 'All day trips'], ['korea', 'Routes across Korea']]], ['Need help?', [['help', 'Emergency numbers'], ['help#wrong', 'Lost, sick, overcharged'], ['help#pay', 'Card problems'], ['contact', 'Contact us']]]];
+let mn; D.querySelector('.enmn')?.addEventListener('click', e => { if (!window.HTMLDialogElement || e.ctrlKey || e.metaKey) return; e.preventDefault();
+  if (!mn) { mn = el('dialog', 'fxd mnd', `<div class="fxd-h"><h2 id="mn-t">Menu</h2><button type="button" aria-label="Close">✕</button></div><div class="mn-b">${MN.map(([h, l]) => `<h3>${h}</h3><div>${l.map(([u, n]) => u === '#won' ? `<a href="./#rate" class="wonbtn2">${n}</a>` : `<a href="${u}">${n}</a>`).join('')}</div>`).join('')}</div>`); mn.setAttribute('aria-labelledby', 'mn-t'); D.body.append(mn);
+    mn.addEventListener('click', x => { const w = x.target.closest('.wonbtn2'); if (w) { x.preventDefault(); mn.close(); open(); } else if (x.target === mn || x.target.closest('.fxd-h button,a')) mn.close(); }); }
+  T.show(mn); });
 /* 서울 지도 */
 const sm = D.querySelector('.sm');
 if (sm) {
