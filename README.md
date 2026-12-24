@@ -218,3 +218,7 @@ Claude에게 **"여행계산소 다음 글 써줘: (키워드)"** 라고 하면,
 - `guide/ishigaki`, `ishigaki-cost` 새로 만들었어요. 이제 도시 20곳(일본 7곳)이에요. 만든 코드는 저장소 밖 `newcity/ishigaki.py`.
 - 새 도시를 넣는 곳: site.js(SR_CITY, COST, CAR), course.js(EX, AP, BIG), plan.js, weather.js, place.js, index·yt(#more-c), courses, family, book, luck, contact, sitemap, rss, 다른 도시 코스의 목록과 '일본 N곳'.
 - 요금은 2026-12-24에 카비라 마린서비스, 안에이 관광, 종유동 공식 사이트에서 확인했어요. 숙소 평균은 NEWT.
+
+## 2026-12-25: 외국어 한국 여행 페이지에 예약 링크
+- 외국어 9개 말의 `korea`(8곳, 중국어 간체는 DMZ가 없어 7곳)와 `apps`(3곳)에 클룩 한국 상품을 넣었어요. `<!--book-->` 부터 `<!--/book-->` 까지예요. 만든 코드는 저장소 밖 `newcity/intl_book.py`(다시 돌리면 그 구역만 바꿔 넣어요).
+- 외국어 페이지 맨 아래 제휴 문구도 '수수료를 받을 수 있다'에서 '받는다'로 고쳤어요.
