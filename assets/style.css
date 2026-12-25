@@ -1414,3 +1414,172 @@ html:has(.n2){scroll-padding-top:70px}@media(min-width:861px){.g-map{top:70px!im
 .wy p{margin:5px 0 0!important;font:400 15px/1.5 var(--sans)!important;color:var(--ink-2)!important}.wy .wy-m{margin-top:0!important;color:var(--mute)!important}.wy .mp{margin-top:12px}
 .fdp .bk{margin-top:14px}.fdp form label{display:block;margin:16px 0 6px;font-weight:600}.fdp .kinds label{display:inline-block;margin:0}
 @media(min-width:760px){.wy{grid-template-columns:1fr 1fr}}
+
+/* ══ 2026-12-26: 첫 화면 바로 가는 도구 · 404 ══ */
+.nf-code{margin:0 0 6px;font:800 15px/1 var(--sans);letter-spacing:.14em;color:var(--gold-ink)}
+.nf-a{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nf-a a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:56px;padding:0 8px;border-radius:16px;border:1px solid var(--rule-2);background:var(--paper);color:var(--ink);font:700 16px/1.2 var(--sans);letter-spacing:-.03em;text-align:center;text-decoration:none}
+.nf-a a:first-child{grid-column:1/-1;min-height:60px;border-color:var(--night);background:var(--night);color:#fff}
+.nf-a a:active{transform:scale(.98)}
+.nf-a svg{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nf-note{margin:14px 0 0}
+@media(min-width:760px){.nf-a{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:340px){.nf-a{grid-template-columns:1fr}}
+
+/* ══ 2026-12-26: 2차 — 3단계 첫 화면 · 몇 명 1탭 선택 ══ */
+/* 첫 화면: 지금 어느 단계세요? 3버튼 */
+.go-step{margin:0 0 22px}
+.go-step h2{margin:0 0 10px;font-size:16px;font-weight:700;letter-spacing:-.02em;color:var(--ink-2)}
+.go-step-g{display:grid;gap:8px}
+.go-step-i{display:flex;align-items:center;gap:12px;min-height:66px;padding:10px 14px;border-radius:16px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);text-decoration:none;box-shadow:var(--shadow-lo);text-align:left;transition:border-color 160ms var(--ease-out),transform 120ms var(--ease-out)}
+.go-step-i:active{transform:scale(.98)}
+.go-step-i .n{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold-soft);color:var(--gold-ink);font:700 16px/1 var(--sans);font-variant-numeric:tabular-nums}
+.go-step-i .t{flex:1;min-width:0}
+.go-step-i b{display:block;font-size:17px;line-height:1.25;letter-spacing:-.02em}
+.go-step-i small{display:block;font-size:14px;line-height:1.35;color:var(--mute)}
+.go-step-i svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.go-step-3{display:flex;align-items:stretch;gap:8px}
+.go-step-3 .go-step-i{flex:1;min-width:0}
+.go-step-sub{flex:none;display:flex;align-items:center;justify-content:center;padding:0 12px;border-radius:16px;border:1px solid var(--gold);background:var(--gold-soft);color:var(--gold-ink);font:700 13px/1.25 var(--sans);text-decoration:none;text-align:center;letter-spacing:-.02em}
+@media(hover:hover){.go-step-i:hover{border-color:var(--rule-2)}.go-step-sub:hover{border-color:var(--gold-ink)}}
+@media(min-width:560px){
+.go-step-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
+.go-step-3{display:grid;grid-template-rows:1fr auto;gap:6px}
+.go-step-sub{min-height:36px}
+}
+/* 인기 도시 4곳은 먼저, 나머지 16곳은 details로 접기 */
+.go-c.go-top{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(min-width:760px){.go-c.go-top img{width:60px;height:74px;border-radius:28px}}
+.go-more{margin:12px 0 0;padding:0;border:1px solid var(--rule);border-radius:16px;background:var(--paper);box-shadow:var(--shadow-lo)}
+.go-more>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:8px 16px;font:700 16px/1.2 var(--sans);color:var(--ink);cursor:pointer;list-style:none}
+.go-more>summary::-webkit-details-marker{display:none}
+.go-more>summary b{color:var(--gold-ink)}
+.go-more>summary::after{content:"";flex:none;width:9px;height:9px;margin:0 4px 3px 0;border:solid var(--gold-ink);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform 160ms var(--ease-out)}
+.go-more[open]>summary::after{transform:rotate(225deg);margin:3px 4px 0 0}
+.go-more[open]>summary{border-bottom:1px solid var(--rule)}
+.go-more .go-c{padding:12px 12px 14px}
+@media(hover:hover){.go-more>summary:hover{color:var(--gold-ink)}}
+/* /plan: 몇 명 1탭 선택 */
+#pl .qk-city,#pl .qk-people{grid-column:1/-1}
+#pl .qk-l{display:block;font-size:14px;font-weight:600;color:var(--ink-2)}
+#pl .qk-pg{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+#pl #sw .qk-pg button,#pl #sw .qk-px button{flex:1 1 auto;min-width:52px;min-height:48px;padding:0 12px;border-radius:12px;border:1.5px solid var(--rule-2);background:var(--paper);color:var(--ink);font:600 16px/1.2 var(--sans);white-space:nowrap}
+#pl #sw .qk-pg button:active,#pl #sw .qk-px button:active{transform:scale(.97)}
+#pl #sw .qk-pg button[aria-pressed=true],#pl #sw .qk-px button[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff;font-weight:700}
+#pl #sw .qk-pg .qk-md{border-style:dashed;color:var(--ink-2)}
+#pl .qk-px{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px;padding-top:8px;border-top:1px dashed var(--rule-2)}
+#pl .qk-px[hidden]{display:none!important}
+#pl #sw .qk-px button{min-width:0;padding:0 6px}
+#pl #sw .qk-px button[data-p=kid]{grid-column:1/-1}
+@media(min-width:760px){
+#pl .qk-city,#pl .qk-people{grid-column:span 2}
+#pl .qk-date,#pl .qk-days{grid-column:span 2}
+}
+
+/* ══ 2026-12-26: 디자인 B — 화이트 캔버스 · 스카이 블루 미니멀 (Triple/Toss) ══ */
+:root{
+  color-scheme:light;
+  --ground:#FFFFFF;--paper:#FFFFFF;--ink:#191F28;--ink-2:#333D4B;--mute:#6B7684;
+  --rule:#EEF1F5;--rule-2:#E5E8ED;--tint:#F4F6F8;--sky:#EFF6FF;
+  --link:#2563EB;--focus:#2563EB;--say:#2563EB;
+  --caution:#FFF7E6;--caution-ink:#9A5B00;
+  --gold:#BFD4FB;--gold-hi:#93B4FA;--gold-ink:#1D4ED8;--gold-soft:#EFF6FF;
+  --signal:#2563EB;--signal-hi:#3B82F6;--signal-ink:#FFFFFF;
+  --night:#191F28;--night-deep:#111827;--night-rule:#2B3340;--night-mute:#9AA3B2;
+  --shadow:0 1px 2px rgba(17,24,39,.04),0 16px 36px -18px rgba(17,24,39,.18);
+  --shadow-lo:0 1px 2px rgba(17,24,39,.04),0 10px 24px -16px rgba(17,24,39,.16);
+  --dawn:#FFFFFF;
+  --blue:#2563EB;--blue-soft:#EFF6FF;--blue-line:#DBE7FF;
+}
+/* 밝은 바탕: 머리 영역의 새벽 그라데이션·구름·금색 줄을 지우고 흰 캔버스로 */
+body{background:#fff}
+.hero,.hero:lang(ko){background:#fff;padding:44px 0 40px}
+.hero::before,.hero::after{display:none}
+.hero:not(:has(+ main.lift)){padding-bottom:40px}
+.hero:lang(ko)+main.wrap,main.lift{margin-top:0}
+.g-hero{padding-bottom:36px}
+
+/* 첫 화면 히어로: 가운데 정렬 제목 · 부제 · 떠 있는 검색 막대 */
+.go-hero,.go-hero:lang(ko){padding:44px 0 32px!important;background:#fff}
+.go-hero .wrap{max-width:720px;margin:0 auto}
+.go-hero h1,.go-hero:lang(ko) h1{margin:0 0 10px;font-size:clamp(32px,5.6vw,48px);font-weight:800;line-height:1.2;letter-spacing:-.045em;text-align:center;color:var(--ink)}
+.go-hero .go-p,.go-hero:lang(ko) .go-p{margin:0 auto 24px;max-width:34em;font-size:clamp(15px,2.2vw,17px);line-height:1.55;color:var(--mute);text-align:center}
+@media(min-width:760px){.go-hero .wrap,.go-hero+main{max-width:900px}}
+
+/* 떠 있는 검색 막대 (site.js의 찾기 모달 트리거: data-search) */
+.go-search{display:flex;align-items:center;gap:10px;width:100%;max-width:600px;min-height:56px;margin:0 auto 14px;padding:0 20px;border-radius:999px;border:1px solid var(--rule);background:#fff;color:#8B95A1;font:500 16px/1.3 var(--sans);letter-spacing:-.01em;text-align:left;box-shadow:0 1px 2px rgba(17,24,39,.04),0 10px 28px -14px rgba(17,24,39,.22);transition:border-color 160ms var(--ease-out),box-shadow 160ms var(--ease-out),transform 120ms var(--ease-out)}
+.go-search svg{flex:none;width:20px;height:20px;fill:none;stroke:#8B95A1;stroke-width:1.9;stroke-linecap:round}
+.go-search span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.go-search:active{transform:scale(.99)}
+@media(hover:hover){.go-search:hover{border-color:var(--blue-line);box-shadow:0 2px 6px rgba(17,24,39,.05),0 14px 30px -14px rgba(37,99,235,.32)}}
+
+/* 3단계 스타터: 소프트 그레이 알약 카드 (① 여행 전 · ② 공항·비행기 · ③ 여행 중·후) */
+.go-step{margin:0 0 34px}
+.go-step h2{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.go-step-g{display:grid;grid-template-columns:1fr;gap:8px;max-width:720px;margin:0 auto;text-align:left}
+.go-step-i{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 13px;border-radius:16px;border:1px solid transparent;background:var(--tint);color:var(--ink);text-decoration:none;box-shadow:none;text-align:left;transition:background-color 160ms var(--ease-out),transform 120ms var(--ease-out)}
+.go-step-i .n{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:var(--blue);font:700 15px/1 var(--sans);font-variant-numeric:tabular-nums;box-shadow:0 1px 2px rgba(17,24,39,.06)}
+.go-step-i b{font-size:16px;font-weight:700;letter-spacing:-.025em}
+.go-step-i small{color:var(--mute);font-size:13px}
+.go-step-i svg{stroke:#B0B8C1}
+.go-step-3{display:flex;align-items:stretch;gap:8px}
+.go-step-3 .go-step-i{flex:1;min-width:0}
+.go-step-sub{flex:none;display:flex;align-items:center;justify-content:center;padding:0 12px;border-radius:14px;border:0;background:var(--blue-soft);color:var(--blue);font:700 13px/1.25 var(--sans);text-decoration:none;text-align:center;letter-spacing:-.02em}
+@media(hover:hover){
+  .go-step-i:hover{background:var(--blue-soft)}
+  .go-step-i:hover .n{background:var(--blue);color:#fff}
+  .go-step-i:hover svg{stroke:var(--blue)}
+  .go-step-sub:hover{background:#DFEBFF}
+}
+@media(min-width:560px){
+  .go-step-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+  .go-step-3{display:grid;grid-template-rows:auto auto;gap:6px}
+  .go-step-sub{min-height:34px}
+}
+
+/* 인기 도시 4곳: 흰 카드 · 부드러운 그림자 · 작은 태그 */
+.go-pop-h{margin:0 0 12px;font-size:19px;font-weight:800;line-height:1.3;letter-spacing:-.035em;color:var(--ink);text-align:left}
+.go-c.go-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:640px){.go-c.go-top{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.go-c.go-top a{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:10px 10px 14px;border-radius:20px;background:#fff;border:1px solid var(--rule);box-shadow:0 1px 2px rgba(17,24,39,.04),0 12px 28px -20px rgba(17,24,39,.2);color:var(--ink);font-weight:800;font-size:17px;letter-spacing:-.035em;text-decoration:none;white-space:normal;text-align:left;transition:transform 160ms var(--ease-out),box-shadow 160ms var(--ease-out),border-color 160ms var(--ease-out)}
+@media(hover:hover){.go-c.go-top a:hover{transform:translateY(-2px);border-color:var(--blue-line);box-shadow:0 2px 6px rgba(17,24,39,.05),0 18px 34px -20px rgba(37,99,235,.35)}}
+.go-c.go-top a:active{transform:scale(.98)}
+.go-c.go-top .go-ci{display:block;padding:0;overflow:hidden;border-radius:14px;aspect-ratio:16/10;background:#EFF6FF}
+.go-c.go-top .go-ci img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:0;box-shadow:none}
+.go-c.go-top .go-cn{display:block;margin:12px 4px 0;font-size:18px;font-weight:800;line-height:1.25;letter-spacing:-.035em;color:var(--ink)}
+.go-c.go-top .go-ct{display:flex;flex-wrap:wrap;gap:5px;margin:8px 4px 0}
+.go-c.go-top .go-ct b,.go-c.go-top .go-ct i{display:inline-flex;align-items:center;padding:4px 8px;border-radius:8px;font:600 12.5px/1.3 var(--sans);letter-spacing:-.02em;white-space:nowrap}
+.go-c.go-top .go-ct b{background:var(--tint);color:#4E5968}
+.go-c.go-top .go-ct i{background:var(--blue-soft);color:var(--blue);font-style:normal;font-weight:700}
+.go-note{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--mute);text-align:left}
+
+/* 전체 20개 도시 보기 details · 아직 못 정했어요 */
+.go-more{margin:16px 0 0;border:1px solid var(--rule);border-radius:18px;background:#fff;box-shadow:0 1px 2px rgba(17,24,39,.03),0 10px 24px -20px rgba(17,24,39,.18)}
+.go-more>summary{min-height:54px;padding:10px 18px;font-weight:700;font-size:15.5px;color:var(--ink-2);text-align:left}
+.go-more>summary b{color:var(--blue)}
+.go-more>summary::after{border-color:#8B95A1}
+.go-more[open]>summary{border-bottom:1px solid var(--rule)}
+.go-more .go-c{padding:12px}
+.go-more .go-c a{border-radius:16px;border-color:var(--rule);background:#fff}
+@media(hover:hover){.go-more>summary:hover{color:var(--blue)}.go-more .go-c a:hover{border-color:var(--blue-line);background:var(--blue-soft)}}
+.go-b{margin-top:12px}
+.go-b>*{min-height:50px;border-radius:16px;border:1px solid transparent;background:var(--tint);color:var(--ink-2);font-weight:700;font-size:15.5px}
+@media(hover:hover){.go-b>*:hover{background:var(--blue-soft);color:var(--blue)}}
+
+/* 도시를 고른 뒤 여행 단계 화면 */
+.go-t button{border-color:transparent;background:var(--tint);border-radius:999px;font-weight:700}
+.go-o select{background-color:var(--tint);border-color:transparent}
+.go-l{border-color:var(--rule);border-radius:20px;box-shadow:0 1px 2px rgba(17,24,39,.03),0 14px 30px -22px rgba(17,24,39,.18)}
+.go-l i{background:var(--blue-soft);color:var(--blue)}
+.go-l small{color:var(--mute)}
+.go-all{border-radius:20px;background:var(--ink);color:#fff!important}
+.go-all small{color:var(--night-mute)}
+.go-all svg{stroke:#93B4FA}
+.go-x a{border-color:transparent;background:var(--tint);color:var(--ink-2)}
+
+/* /plan: 몇 명 1탭 알약 · 빠른 설정 칸을 같은 결로 */
+.seg{background:var(--tint);border-radius:16px}
+#pl #sw .qk select,#pl #sw .qk input{border-color:transparent;background-color:var(--tint);border-radius:14px}
+#pl #sw .qk-pg button,#pl #sw .qk-px button{border-radius:999px;border-color:transparent;background:var(--tint);color:var(--ink-2);font-weight:600}
+#pl #sw .qk-pg button[aria-pressed=true],#pl #sw .qk-px button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+#pl #sw .qk-pg .qk-md{border-style:dashed;border-color:var(--rule-2);background:transparent;color:var(--ink-2)}
