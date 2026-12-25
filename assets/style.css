@@ -1435,8 +1435,8 @@ html:has(.n2){scroll-padding-top:70px}@media(min-width:861px){.g-map{top:70px!im
 .go-step-i:active{transform:scale(.98)}
 .go-step-i .n{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold-soft);color:var(--gold-ink);font:700 16px/1 var(--sans);font-variant-numeric:tabular-nums}
 .go-step-i .t{flex:1;min-width:0}
-.go-step-i b{display:block;font-size:17px;line-height:1.25;letter-spacing:-.02em;white-space:nowrap}
-.go-step-i small{display:block;font-size:14px;line-height:1.35;color:var(--mute);white-space:nowrap}
+.go-step-i b{display:block;font-size:17px;line-height:1.25;letter-spacing:-.02em}
+.go-step-i small{display:block;font-size:14px;line-height:1.35;color:var(--mute)}
 .go-step-i svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .go-step-3{display:flex;align-items:stretch;gap:8px}
 .go-step-3 .go-step-i{flex:1;min-width:0}
