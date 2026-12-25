@@ -383,6 +383,8 @@ TC.fxCalc = (root, base, opt = {}) => {
   const CN = {KRW: '한국 원', JPY: '일본 엔', USD: '미국 달러', EUR: '유럽 유로', THB: '태국 바트', VND: '베트남 동', TWD: '대만 달러', CNY: '중국 위안', IDR: '인도네시아 루피아', PHP: '필리핀 페소', HKD: '홍콩 달러', SGD: '싱가포르 달러', GBP: '영국 파운드', AUD: '호주 달러', MYR: '말레이시아 링깃'};
   const UN = c => /달러$/.test(TC.NAME[c]) ? '달러' : TC.NAME[c];
   const LBL = {'⌫': '지우기', 'C': '전체 지우기'};
+  /* 통화별 빠른 금액 칩: 1,000엔 · 5,000엔 · 10,000엔 처럼 한 번에 넣어요 */
+  const QAMT = {JPY: [1000, 5000, 10000], USD: [10, 50, 100], VND: [100000, 500000, 1000000], THB: [100, 500, 1000], TWD: [100, 500, 1000], EUR: [10, 50, 100]};
   const sv = TC.store.get('tc_conv', {from: 'JPY', to: 'KRW', amt: '10000'}), st = {...sv, ...opt.start, fee: 0};
   if (!TC.NAME[st.from]) st.from = 'JPY'; if (st.from !== 'KRW') st.to = 'KRW'; else if (!TC.NAME[st.to] || st.to === 'KRW') st.to = 'JPY';
   let a = String(TC.num(st.amt) || 0), fresh = true, R = null;
@@ -392,8 +394,10 @@ TC.fxCalc = (root, base, opt = {}) => {
     + `<div class="fc-d"><div class="fc-l fc-in"><p><small>넣을 금액</small><b class="fc-f"></b></p><p class="fc-v"><output class="fc-a"></output><i></i></p></div>`
     + `<div class="fc-g"><p class="fc-u"></p><button type="button" class="fc-s" data-k="⇄"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M4.5 15.5 8 19l3.5-3.5M16 20V5M12.5 8.5 16 5l3.5 3.5"/></svg><span></span></button></div>`
     + `<div class="fc-l fc-out"><p><small>바꾼 금액</small><b class="fc-to"></b></p><p class="fc-v"><output class="fc-r" aria-live="polite">…</output><i></i></p></div></div>`
+    + `<p class="fc-dcc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8 22 20.2H2z"/><path d="M12 10v4.4M12 17.3v.2"/></svg><span>해외 카드 결제는 꼭 <b>'현지 통화'</b>로! '원화'를 고르면 3~8% 더 내요</span></p>`
     + `<a class="fc-t" href="${base}japan-tax-refund"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"/><path d="M9.5 14.5l5-5"/></svg><b>일본 면세, 얼마 돌려받을까?</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></a>`
     + (opt.fee ? '<div class="fc-c" role="group" aria-label="수수료"><button type="button" data-fee="0">기준 환율</button><button type="button" data-fee="1.5">카드 +1.5%</button><button type="button" data-fee="3">현금 +3%</button></div>' : '')
+    + `<div class="fc-qv" role="group" aria-label="빠른 금액" hidden></div>`
     + `<div class="fc-k">${KEYS.map(k => `<button type="button" data-k="${k}"${LBL[k] ? ` class="o" aria-label="${LBL[k]}"` : ''}>${k === 'C' ? '전체<br>지움' : k}</button>`).join('')}</div>`
     + `<p class="rate-c"></p>`;
   const $ = s => root.querySelector(s), M = $('.fc-m'), U = root.querySelectorAll('.fc-v i');
@@ -402,6 +406,9 @@ TC.fxCalc = (root, base, opt = {}) => {
     const fc = st.from === 'KRW' ? st.to : st.from; M.value = more.includes(fc) ? fc : ''; M.classList.toggle('on', more.includes(fc)); $('.fc-s span').textContent = `반대로 ${UN(st.to)} → ${UN(st.from)}`;
     root.querySelectorAll('[data-q]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.q === fc)));
     root.querySelectorAll('[data-fee]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.fee === st.fee)));
+    const qv = $('.fc-qv'), qs = QAMT[st.from];
+    if (qs) { if (qv.dataset.c !== st.from) { qv.innerHTML = qs.map(v => `<button type="button" data-amt="${v}" aria-label="${TC.fmt(v, st.from)}">${TC.groupStr(String(v))}</button>`).join(''); qv.dataset.c = st.from; } qv.hidden = false; qv.querySelectorAll('[data-amt]').forEach(b => b.setAttribute('aria-pressed', String(TC.num(a) === +b.dataset.amt))); } else qv.hidden = true;
+    $('.fc-dcc').hidden = st.from === 'KRW';
     $('.fc-t').hidden = st.from !== 'JPY' && st.to !== 'JPY';
     if (!R) return;
     const k = R.rates[st.from] / R.rates[st.to], adj = st.to === 'KRW' ? 1 + st.fee / 100 : st.from === 'KRW' ? 1 / (1 + st.fee / 100) : 1, o = $('.fc-r');
@@ -420,7 +427,7 @@ TC.fxCalc = (root, base, opt = {}) => {
     draw(); };
   const pick = c => { fresh = true; if (st.from === 'KRW') st.to = c; else st.from = c; draw(); };
   root.addEventListener('click', e => { if (e.target.closest('.fc-out')) return key('⇄'); const b = e.target.closest('button'); if (!b) return; const D = b.dataset;
-    if (D.k) key(D.k); else if (D.q) { pick(D.q); } else if (D.fee) { st.fee = +D.fee; draw(); } });
+    if (D.k) key(D.k); else if (D.q) { pick(D.q); } else if (D.fee) { st.fee = +D.fee; draw(); } else if (D.amt) { a = D.amt; fresh = true; draw(); } });
   M.addEventListener('change', () => M.value && pick(M.value));
   (opt.keys || root).addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || e.target.tagName === 'SELECT') return;
     if (/^[\d.]$/.test(e.key)) { key(e.key); e.preventDefault(); } else if (e.key === 'Backspace') { key('⌫'); e.preventDefault(); } });
@@ -428,6 +435,13 @@ TC.fxCalc = (root, base, opt = {}) => {
 };
 /* 창을 열 때 닫기 버튼에 굵은 테두리가 생기지 않게, 초점은 창 자체에 둬요 */
 TC.show = d => { d.tabIndex = -1; d.showModal(); d.focus({preventScroll: true}); d.scrollTop = 0; };
+/* 화면 아래에 잠깐 떴다 사라지는 알림 (복사했어요 등) */
+TC.toast = (msg, ms = 2600) => {
+  let t = document.querySelector('.tc-toast');
+  if (!t) { t = document.createElement('div'); t.className = 'tc-toast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); document.body.append(t); }
+  t.textContent = msg; t.classList.add('on'); t.setAttribute('aria-hidden', 'false');
+  clearTimeout(TC.toast._t); TC.toast._t = setTimeout(() => { t.classList.remove('on'); t.setAttribute('aria-hidden', 'true'); }, ms);
+};
 /* 환전계산기: 맨 위 아이콘과 [data-fx] 버튼 어디서나 */
 TC.openFx = start => { if (!window.HTMLDialogElement) { location.href = BASE + 'exchange'; return; }
   document.querySelector('dialog.fxc')?.remove();
@@ -584,7 +598,8 @@ TC.share = () => {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'btn-ghost shr'; b.textContent = '친구에게 보내기';
   if (cost) at.after(' ', b); else { const w = document.createElement('p'); w.className = 'shr-p'; w.append(b); at.after(w); }
   b.addEventListener('click', async () => {
-    const c = document.querySelector('link[rel=canonical]'), url = c ? c.href : location.href, title = document.title.split(' | ')[0];
+    /* 조건 쿼리(?p=3&n=4…)가 붙어 있으면 그 조건 그대로 공유해요 */
+    const c = document.querySelector('link[rel=canonical]'), url = location.search ? location.href : (c ? c.href : location.href), title = document.title.split(' | ')[0];
     if (navigator.share) { try { await navigator.share({title, url}); return; } catch (e) { if (e.name === 'AbortError') return; } }
     try { await navigator.clipboard.writeText(title + '\n' + url); b.textContent = '링크를 복사했어요'; } catch (e) { b.textContent = '복사가 막혔어요'; }
     setTimeout(() => b.textContent = '친구에게 보내기', 2200);
@@ -633,13 +648,15 @@ TC.next = () => {
   const p = location.pathname.replace(/\.html$/, ''), m = p.match(/\/([a-z]+)-cost$/) || p.match(/\/guide\/([a-z]+)$/), x = m && SR_CITY.find(c => c[1] === m[1]), foot = document.querySelector('footer');
   if (!foot) return;
   const st = TC.store.get('tc_trip', {}); let n;
-  if (x) { TC.store.set('tc_trip', {...st, c: x[1], s: st.c === x[1] ? st.s || 0 : 0});
+  /* family에서 조건을 들고 들어온 경비 글(?p=…&n=… 또는 ?from=family)은 둘러보는 것이지 고른 게 아니에요. 첫 화면 도시를 덮어쓰지 않아요 */
+  const Q = new URLSearchParams(location.search), cmp = Q.get('from') === 'family' || (Q.has('p') && Q.has('n'));
+  if (x) { if (!cmp) TC.store.set('tc_trip', {...st, c: x[1], s: st.c === x[1] ? st.s || 0 : 0});
     n = /-cost$/.test(p) && x[2] === 1 ? [`${x[0]} 코스`, '추천 일정을 보거나, 직접 골라 짜요', 'guide/' + x[1]] : [`${x[0]} 예약`, '항공권, 숙소, 입장권, eSIM', 'book?c=' + x[1]]; }
   else if (/\/book$/.test(p)) { const c = SR_CITY.find(c => c[1] === st.c); n = c ? [`${c[0]} 준비물`, '짐과 예약한 것을 하나씩 체크해요', `plan?to=${c[1]}&go=pack`] : ['여행 준비물', '짐과 예약한 것을 하나씩 체크해요', 'plan']; }
   else if (/\/flight$/.test(p)) { const c = SR_CITY.find(c => c[1] === st.c), k = c && SR_TALK[c[3]]; n = k ? [`${k[1]} 회화`, '발음 듣기와 크게 보여 주기', 'talk/' + k[0]] : ['오늘의 환율', '자주 가는 나라 돈을 한눈에', 'exchange']; }
   if (!n) return;
   const d = document.createElement('div'); d.className = 'wrap nx';
-  d.innerHTML = `<a href="${BASE}${n[2]}"><span><small>다음 순서</small><b>${TC.esc(n[0])}</b><small>${TC.esc(n[1])}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></a><p><a href="${BASE}">${x || st.c ? '내 여행 순서로 돌아가기' : '처음부터 순서대로 보기'}</a></p>`;
+  d.innerHTML = `<a href="${BASE}${n[2]}"><span><small>다음 순서</small><b>${TC.esc(n[0])}</b><small>${TC.esc(n[1])}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></a><p><a href="${BASE}">${(x && !cmp) || st.c ? '내 여행 순서로 돌아가기' : '처음부터 순서대로 보기'}</a></p>`;
   foot.before(d);
 };
 
