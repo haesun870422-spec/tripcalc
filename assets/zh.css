@@ -1,0 +1,58 @@
+/* 중국 사이트 전용 옷: 노을빛과 그림 아이콘. 다른 언어에는 쓰지 않아요 */
+:root{--jp:#D8392F;--jp-s:#FFE8DC}
+body.cnn{background:#FFFBF5}
+.cnn h1,.cnn h2,.cnn h3,.cnn .diet b,.cnn .l4 a,.cnn .sm-c button{font-family:"Yuanti SC","PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei",var(--sans)}
+.cnn .ji{display:block;flex:none;width:44px;height:44px}
+.cnn .l4 .wrap{gap:2px;justify-content:space-between}
+.cnn .l4 a{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:0;min-height:62px;padding:4px 0 6px;font-size:12.5px;line-height:1.2;letter-spacing:-.02em;flex:1 1 0}
+.cnn .l4 a .ji{width:32px;height:32px;transition:transform .18s}
+.cnn .links.l4 a[aria-current]{color:var(--jp)!important}
+.cnn .diet a{align-content:start}
+.cnn .links.l4{height:auto}
+.cnn .l4 a[aria-current] .ji{transform:translateY(-2px) scale(1.12)}
+.cnn .l4 a[aria-current]{background:none;border-color:transparent;box-shadow:none;text-decoration:none}
+.cnn .l4 a::after{display:none!important}
+.cnn .links.l4 a{font-size:12.5px;margin-bottom:4px}
+.cnn .hero{background:none}
+.cnn .go-hero h1{margin-top:0}
+.jp-sc{display:block;width:100%;height:auto;border-radius:24px;margin:0 0 18px}
+.cnn .hero:not(.go-hero) .wrap{position:relative;padding-right:112px;padding-bottom:26px}
+.cnn .hero:not(.go-hero) .jh{position:absolute;right:16px;top:50%;width:92px;height:92px;padding:12px;margin-top:-52px;border-radius:32px;background:var(--jb,#FFE3EA)}
+.cnn .hero:not(.go-hero) .jh .ji{width:68px;height:68px}
+.cnn main.g-body{margin-top:0;padding-top:0}
+.cnn main h2{display:flex;align-items:center;gap:10px}
+.cnn main h2 .ji{width:36px;height:36px}
+.cnn .bk h2{margin-bottom:6px}
+.cnn .diet{gap:12px}
+.cnn .diet a{display:grid;justify-items:center;text-align:center;gap:4px;padding:16px 8px 14px;border:0;border-radius:24px;background:var(--jb,#FFE3EA);box-shadow:none}
+.cnn .diet a .ji{width:64px;height:64px;margin-bottom:4px}
+.cnn .diet a b{font-size:17px}.cnn .diet a small{color:#6A5560}
+.cnn .ap-go{background:var(--jp)}.cnn .ap-go small{color:#FFE9DD}
+.cnn .ap-go .ji{width:46px;height:46px}
+.cnn .sm-c button[aria-pressed=true]{background:var(--jp);color:#fff}
+.cnn .sm-p button{background:var(--jp)}
+.cnn .sm-p button.on{background:#4A3540}
+.cnn .sp summary{align-items:center}
+.cnn .sp summary>i{background:var(--jp);width:22px;height:22px;font-size:12.5px;margin:0}
+.cnn .sp summary .ji{width:42px;height:42px;padding:5px;border-radius:14px;background:var(--jb,#FFE3EA);box-sizing:border-box}
+.cnn .pl li{position:relative;padding-left:76px}
+.cnn .pl li>.ji{position:absolute;left:14px;top:16px;width:50px;height:50px;padding:6px;box-sizing:border-box;border-radius:17px;background:var(--jb,#FFE3EA)}
+.cnn .pl li>b [lang=ko]{display:block;font-size:13.5px;font-weight:500;margin:0}
+.cnn .kbtn{background:var(--jp);border-color:var(--jp)}
+.cnn .stp li::before{background:var(--jp)}
+.cnn .bk li a{gap:12px}.cnn .bk li .ji{width:42px;height:42px;padding:5px;box-sizing:border-box;border-radius:14px;background:var(--jb,#FFE3EA)}
+.cnn .bk,.cnn .pl,.cnn .stp,.cnn .tip,.cnn .phr{border-color:#F6E2CE}
+.cnn .fr-go{background:#FFF0C2;border-color:transparent}
+.cnn .fr-go .ji{width:46px;height:46px;margin-right:4px}.cnn .fr-go>span{flex:1}
+.cnn .ph-ro{color:var(--jp)}
+@media(min-width:720px){.cnn .l4 a{font-size:14px}.cnn .hero:not(.go-hero) .jh{right:24px}}
+@media(prefers-reduced-motion:reduce){.cnn .l4 a .ji{transition:none}}
+body.cnn{font-family:Pretendard,"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei",var(--sans)}
+.cnn .mp button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--rule-2);background:var(--paper);color:var(--ink);font:600 15px/1.2 var(--sans);cursor:pointer}
+.cnn .links.l4 a{font-size:13.5px}
+.cnn .yl{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid #F6E2CE;border-radius:20px;overflow:hidden}
+.cnn .yl li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:15px 16px}
+.cnn .yl li+li{border-top:1px solid #F6E2CE}
+.cnn .yl b{font-size:17px}.cnn .yl p{grid-column:1/-1;margin:0;font-size:15px;line-height:1.55;color:var(--ink-2)}
+.cnn .yn{padding:5px 11px;border-radius:99px;font-size:14px;font-weight:700;white-space:nowrap}
+.cnn .yn.y{background:#DDF3E6;color:#17633F}.cnn .yn.n{background:#FFE1DC;color:#A8231A}.cnn .yn.m{background:#FFF0C2;color:#6B4A00}
