@@ -180,7 +180,7 @@
     /* 이 글의 정적 요약(.cost-sum)은 기본 조건 기준이라는 걸 밝혀 둬요 */
     const sum = art.querySelector('.cost-sum');
     if (sum && !art.querySelector('.myc-base')) {
-      const sp = sum.querySelector('span'), base = sp ? [].map.call(sp.childNodes, n => n.nodeType === 3 ? n.textContent.replace(/\s+/g, ' ').trim() : (n.nodeName === 'BR' ? ' · ' : '')).filter(Boolean).join(' ').replace(/( · )+/g, ' · ') : '';
+      const sp = sum.querySelector('span'), base = sp ? [].map.call(sp.childNodes, n => n.nodeType === 3 ? n.textContent.replace(/\s+/g, ' ').trim() : '').filter(Boolean).join(' · ') : '';
       const note = document.createElement('p'); note.className = 'note myc-base';
       note.textContent = '이 글의 항목별 금액은 기본 조건(' + base + ' 기준)이에요. 위 “내 조건” 결과와 달라요.';
       sum.after(note);
