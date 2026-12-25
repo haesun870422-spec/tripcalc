@@ -28,9 +28,9 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=202612260500">
-<script src="assets/config.js?v=202612260500"></script>
-<script src="assets/site.js?v=202612260500"></script>
+<link rel="stylesheet" href="assets/style.css?v=202612260530">
+<script src="assets/config.js?v=202612260530"></script>
+<script src="assets/site.js?v=202612260530"></script>
 </head>
 <body>
 <nav class="nav n2" aria-label="주요 메뉴"><div class="topbar"><div class="wrap">
@@ -48,14 +48,19 @@
 <main class="wrap lift">
 <nav class="seg" aria-label="경비"><a href="family">도시별 비교</a><a href="budget" aria-current="page">직접 계산</a></nav>
 <div class="grid2">
-<section class="card" aria-labelledby="h-in">
-<h2 id="h-in" style="margin-top:0">항목 입력</h2>
-<p class="note" style="margin:0">처음 들어 있는 금액은 예시예요. 내 일정에 맞게 바꿔 주세요.</p>
+<section class="card bk" aria-labelledby="h-in">
+<h2 id="h-in" style="margin-top:0">어디로 가세요?</h2>
+<label for="city">도시 하나만 고르면 대표 예상 금액이 바로 채워져요</label>
+<select id="city"><option value="osaka">오사카 · 일본</option><option value="tokyo">도쿄 · 일본</option><option value="fukuoka" selected>후쿠오카 · 일본</option><option value="sapporo">삿포로 · 일본</option><option value="miyakojima">미야코지마 · 일본</option><option value="ishigaki">이시가키 · 일본</option><option value="okinawa">오키나와 · 일본</option><option value="taipei">타이베이 · 대만</option><option value="bangkok">방콕 · 태국</option><option value="phuket">푸껫 · 태국</option><option value="danang">다낭 · 베트남</option><option value="nhatrang">나트랑 · 베트남</option><option value="singapore">싱가포르 · 싱가포르</option><option value="hongkong">홍콩 · 홍콩</option><option value="shanghai">상하이 · 중국</option><option value="qingdao">칭다오 · 중국</option><option value="cebu">세부 · 필리핀</option><option value="bohol">보홀 · 필리핀</option><option value="kualalumpur">쿠알라룸푸르 · 말레이시아</option><option value="bali">발리 · 인도네시아</option></select>
+<p class="note bk-note" id="bk-note" role="status"></p>
 <div class="row" style="grid-template-columns:1fr 1fr">
 <div><label for="n">인원</label><input class="inp" id="n" inputmode="numeric" value="2"></div>
 <div><label for="nights">몇 박</label><input class="inp" id="nights" inputmode="numeric" value="3"></div>
 </div>
+<details class="fold bk-more" id="bk-more"><summary><span>금액 바꾸기</span><small>항공권 · 숙소 · 식비 · 교통 · 관광 · 쇼핑 · eSIM · 예비비</small></summary><div>
+<p class="note" id="bk-more-n">도시 대표 경비로 채운 금액이에요. 내 일정에 맞게 고쳐 주세요.</p>
 <div id="items"></div>
+</div></details>
 </section>
 <section class="card" aria-labelledby="h-out">
 <h2 id="h-out" style="margin-top:0">총 경비</h2>
@@ -99,33 +104,50 @@ const DEF=[
  {k:'etc',name:'eSIM·보험 등',per:'1인 전체',amt:20000,cur:'KRW',mode:'person'},
  {k:'buf',name:'예비비',per:'일행 전체',amt:100000,cur:'KRW',mode:'once'}];
 const q=new URLSearchParams(location.search);
+const CT={};TC.CITY.forEach(c=>{if(TC.COST[c[1]])CT[c[1]]={name:c[0],country:c[3]}});
 let st=TC.store.get('tc_budget',null);
-if(!st||q.has('cur')){st={n:2,nights:3,items:[]};}
+const reset=!st||q.has('cur');
+if(reset){st={n:2,nights:3,items:[]};}
 /* 예전에 저장한 값은 항목 이름으로 맞춰서 살리고, 새 항목(예비비 금액)은 기본값으로 */
 {const old=st.items||[];st.items=DEF.map(d=>{const o=old.find(x=>x&&x.k===d.k);return o?{k:d.k,amt:o.amt,cur:o.cur}:{k:d.k,amt:d.amt,cur:d.cur};});}
 if(q.has('n'))st.n=TC.num(q.get('n'));if(q.has('nights'))st.nights=TC.num(q.get('nights'));
+
+/* 도시 하나만 고르면 그 도시 대표 예상 금액(TC.COST: 보통 등급, 2026년 12월 환율)으로 채워요 */
+const trip=(TC.store.get('tc_trip',{})||{}).c;
+let city=CT[q.get('city')]?q.get('city'):CT[st.city]?st.city:CT[trip]?trip:'fukuoka';
+const hasAmt=q.has('cur')||DEF.some(d=>q.has(d.k));
+function fillCity(id,n,nights){
+  const u=TC.COST[id]||TC.COST.fukuoka,rooms=Math.max(1,Math.ceil(n/2)),car=TC.CAR[id];
+  const v={air:u[0],hotel:Math.round(u[1]*rooms/10)*10,food:u[2],move:car?Math.round(u[3]*2*Math.ceil(n/4)/n/10)*10:u[3],fun:u[4],shop:u[5],etc:u[6],buf:u[7]*n};
+  DEF.forEach((d,i)=>{st.items[i].amt=v[d.k];st.items[i].cur='KRW';});
+}
+if(!hasAmt&&(reset||q.has('city')||!st.city))fillCity(city,Math.max(1,st.n),Math.max(0,st.nights));
 if(q.has('cur'))st.items.forEach(it=>{if(it.cur!=='KRW')it.cur=q.get('cur');});
 DEF.forEach((d,i)=>{if(q.has(d.k))st.items[i].amt=TC.num(q.get(d.k));});
+$('city').value=city;
 $('n').value=st.n;$('nights').value=st.nights;
 $('items').innerHTML=DEF.map((d,i)=>`<label for="a_${d.k}">${d.name} <span class="note">(${d.per})</span></label><div class="row"><input class="inp" id="a_${d.k}" inputmode="decimal" value="${TC.grp(st.items[i].amt)}"><select class="inp" id="c_${d.k}" aria-label="${d.name} 통화">${TC.currencyOptions(st.items[i].cur)}</select></div>`).join('');
-let R={rates:{...TC.FALLBACK}},last='';
+let R={rates:{...TC.FALLBACK}},last='',own=st.c||'';
 function calc(){
   const n=Math.max(1,TC.num($('n').value)),ni=Math.max(0,TC.num($('nights').value)),days=ni+1;
-  st={n,nights:ni,items:DEF.map(d=>({k:d.k,amt:TC.num($('a_'+d.k).value),cur:$('c_'+d.k).value}))};if(own)st.c=own;TC.store.set('tc_budget',st);
+  st={n,nights:ni,city,items:DEF.map(d=>({k:d.k,amt:TC.num($('a_'+d.k).value),cur:$('c_'+d.k).value}))};if(own)st.c=own;TC.store.set('tc_budget',st);
   const rows=DEF.map((d,i)=>{const it=st.items[i];const m=d.mode==='person'?n:d.mode==='night'?ni:d.mode==='personday'?n*days:1;return [d.name,it.amt*(R.rates[it.cur]||1)*m];});
-  const tot=rows.reduce((s,r)=>s+r[1],0),max=Math.max(1,...rows.map(r=>r[1]));
+  const tot=rows.reduce((s,r)=>s+r[1],0),max=Math.max(1,...rows.map(r=>r[1])),cn=CT[city].name;
   $('sum').textContent=TC.won(tot);$('h-out').textContent=`${n}명 총 경비`;
   $('per').textContent=`1인당 ${TC.won(tot/n)}`;
   $('day').textContent=`${ni}박 ${days}일, 1인 하루 평균 ${TC.won(tot/n/days)}`;
+  $('bk-note').textContent=`${cn} 보통 경비 · ${n}명 ${ni}박 ${days}일 기준`;
+  $('bk-more-n').textContent=`${cn} 보통 경비(2026년 12월 환율)로 채운 금액이에요. 내 일정에 맞게 고쳐 주세요.`;
   $('bars').innerHTML=rows.map(([k,v])=>`<div><span>${k}</span><span class="bar"><i style="width:${v/max*100}%"></i></span><span class="v">${TC.won(v)}</span></div>`).join('');
-  last=`[여행 예산] ${n}명 ${ni}박 ${days}일\n총 ${TC.won(tot)} (1인 ${TC.won(tot/n)})\n`+rows.map(([k,v])=>`- ${k}: ${TC.won(v)}`).join('\n');
+  last=`[여행 예산] ${cn} · ${n}명 ${ni}박 ${days}일\n총 ${TC.won(tot)} (1인 ${TC.won(tot/n)})\n`+rows.map(([k,v])=>`- ${k}: ${TC.won(v)}`).join('\n');
 }
-let own=st.c||'';document.querySelector('main').addEventListener('input',()=>{own=TC.store.get('tc_trip',{}).c||'';calc()});
+document.querySelector('main').addEventListener('input',()=>{own=TC.store.get('tc_trip',{}).c||'';calc()});
+$('city').addEventListener('change',()=>{city=$('city').value;const n=Math.max(1,TC.num($('n').value)),ni=Math.max(0,TC.num($('nights').value));fillCity(city,n,ni);DEF.forEach((d,i)=>{$('a_'+d.k).value=TC.grp(st.items[i].amt);$('c_'+d.k).value=st.items[i].cur});calc();});
 calc();TC.rates().then(r=>{R=r;calc();});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('copy').textContent='복사했어요';}catch(e){$('copy').textContent='복사가 막혔어요';}setTimeout(()=>$('copy').textContent='예산 복사하기',2000);});
 
-/* 결과가 화면 밖에 있을 때만 아래에 총액을 띄워요. 키보드가 올라오면 그 위로 */
-const sb=$('sumbar'),sbs=()=>{$('sb-sum').textContent=$('sum').textContent;$('sb-per').textContent=$('per').textContent};
+/* 결과가 화면 밖에 있을 때만 아래에 총액을 띄워요. 키보드가 올라가면 그 위로 */
+const sb=$('sumbar'),sbs=()=>{$('sb-sum').textContent=$('sum').textContent;$('sb-per').textContent=$('per').textContent;};
 new MutationObserver(sbs).observe($('sum'),{childList:true,characterData:true,subtree:true});new MutationObserver(sbs).observe($('per'),{childList:true,characterData:true,subtree:true});sbs();
 const sbv=()=>{const t=$('sum').getBoundingClientRect(),i=$('items').getBoundingClientRect(),v=window.visualViewport,b=v?v.offsetTop+v.height:innerHeight;
  sb.style.bottom=Math.max(0,innerHeight-b)+'px';sb.classList.toggle('on',t.bottom>b-10&&i.top<b-60)};

@@ -187,7 +187,7 @@ const allText=()=>{const[go,bk]=trip(),R=board(),c=cty(),o=[`✈️ ${head()}${S
  const y=R.filter(x=>x.done),z=R.filter(x=>!x.done);if(z.length)o.push('[아직 준비할 것]',...z.map(x=>`□ ${x.n}: ${x.d}`));if(y.length)o.push('\n[끝난 것]',...y.map(x=>`✓ ${x.n}: ${x.d}`));
  const med=y=>!/^매일 먹는 약|^알레르기 약/.test(y[0]),pk=pack().map(([t,x])=>[t,x.filter(med)]),no=pk.map(([t,x])=>[t,x.filter(y=>!tick[y[0]])]).filter(x=>x[1].length),ok=pk.flatMap(x=>x[1]).filter(y=>tick[y[0]]);if(no.length)o.push('\n[챙길 짐]',...no.map(([t,x])=>`${t}: ${x.map(y=>y[0]).join(' / ')}`));if(ok.length)o.push('\n[챙긴 짐]',ok.map(y=>y[0]).join(' / '));if(c)o.push(`\n[${c.n} 긴급 전화]\n${c.sos.map(x=>x.join(' ')).join(', ')}, 영사안전콜센터 +82-2-3210-0404`);o.push('\n여행계산소에서 만들었어요: https://tripcalc.kr/plan');return o.join('\n')};
 function drawText(){$('kd').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===kind));$('out').value=txt();$('txh').textContent=kind==='ai'?'AI에게 일정 맡기기':'일행에게 보내기';$('kdh').textContent=kind==='ai'?'복사해서 쓰던 AI에 붙여 넣으면 취향, 음식, 비행기 시간까지 맞춘 일정을 짜 줘요. 빼고 싶은 내용은 여기서 지우세요.':'공항 가는 시간, 준비 상태, 짐이 들어 있어요. 약, 알레르기, 예산은 넣지 않았어요.';$('go').hidden=kind!=='ai';$('cm').textContent=''}
-const pkN=()=>{const x=pack().flatMap(y=>y[1]);return[x.length,x.filter(y=>tick[y[0]]).length]},cnt=()=>{const[n,k]=pkN();return k===n?`${n}개 모두 챙겼어요`:k?`${n}개 중 ${k}개 챙김, ${n-k}개 남음`:`${n}개 중 0개 챙김`},
+const pkN=()=>{const x=pack().flatMap(y=>y[1]);return[x.length,x.filter(y=>tick[y[0]]).length]},pkS=()=>{const[n,k]=pkN();return`(나머지 ${n}개 · ${k}개 챙김)`},updPk=()=>{const e=$('pks');if(e)e.textContent=pkS()},cnt=()=>{const[n,k]=pkN();return k===n?`${n}개 모두 챙겼어요`:k?`${n}개 중 ${k}개 챙김, ${n-k}개 남음`:`${n}개 중 0개 챙김`},
  gc=x=>`${x.filter(y=>tick[y[0]]).length}/${x.length}`;
 const packH=()=>{const cp=Object.values(PT.coupang||{}).some(hs),[n,k]=pkN(),G=pack(),first=G.findIndex(([,x])=>x.some(y=>!tick[y[0]]));if(opG===null)opG=new Set([first<0?0:first]);
  return`<h3 class="bh" id="pkd">짐 싸기<small id="pkc" aria-live="polite">${k}/${n}</small></h3><div class="ch pf"><button type="button" data-only="0" aria-pressed="${!onlyNo}">전체</button><button type="button" data-only="1" aria-pressed="${onlyNo}">안 챙긴 것만</button></div>
@@ -197,7 +197,7 @@ function result(){const a=alerts().filter(x=>!/^여권/.test(x[0])),c=cty(),d=ds
  $('res').innerHTML=`<div id="tp">${topH()}</div>
  ${a.length?`<ul class="al">${a.map(([b,t])=>`<li><b>${E(b)}</b> ${E(t)}</li>`).join('')}</ul>`:''}
  <div id="bd">${boardH()}</div>
- <div id="pkb">${packH()}</div>
+ <details class="fold pl-x" id="pkbx"><summary><span class="pl-xs"><b>더 챙기기</b> <small id="pks">${pkS()}</small></span></summary><div id="pkb">${packH()}</div></details>
  ${d&&!ex?`<a class="go-all" href="trip"><span><b>내 여행 계획표</b><small>일정, 경비, 준비물을 표 하나로. 엑셀로도 저장돼요</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></a>`:''}
  <div class="mo"><h3>더 필요하면</h3>
  <details class="fold"><summary>일정 짜기, 일행에게 보내기</summary><div>${courseH()}
@@ -220,7 +220,7 @@ $('pl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
  else if(d.s!==undefined){rs=0;go(+d.s);draw();top_()}
  else if(d.op){const cur=b.getAttribute('aria-expanded')==='true';opB=cur?'':d.op;$('bd').innerHTML=boardH();$('bd').querySelector(`[data-op="${d.op}"]`)?.focus({preventScroll:true})}
  else if(d.only){onlyNo=d.only==='1';if(onlyNo)opG=new Set(pack().map((_,i)=>i));$('pkb').innerHTML=packH();$('pkb').querySelector('[data-only][aria-pressed=true]').focus({preventScroll:true})}
- else if(d.del){S.my=S.my.filter(x=>x!==d.del);delete tick[d.del];save();$('pkb').innerHTML=packH();$('tp').innerHTML=topH();drawText()}
+ else if(d.del){S.my=S.my.filter(x=>x!==d.del);delete tick[d.del];save();$('pkb').innerHTML=packH();updPk();$('tp').innerHTML=topH();drawText()}
  else if(d.b){S.b={...S.b,[d.b]:!d.on};save();$('bd').innerHTML=boardH();$('tp').innerHTML=topH();drawText();$('bd').querySelector(`[data-b="${d.b}"]`)?.focus({preventScroll:true})}
  else if(d.pm){const m=$('qk-px');moreP=m.hidden;m.hidden=!moreP;b.setAttribute('aria-expanded',String(moreP));b.textContent=moreP?'접기 ▴':'더 선택 ▾'}
  else if(d.p!==undefined){const q=$('sw').querySelector('[data-q="p"]');if(q){q.value=d.p;q.dispatchEvent(new Event('change',{bubbles:true}));$('sw').querySelector(`[data-p="${d.p}"]`)?.focus({preventScroll:true})}}
@@ -234,14 +234,14 @@ $('pl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
  else if(b.id==='copy'){const o=$('out'),ok=()=>{$('cm').textContent=kind==='ai'?'복사했어요. 쓰던 AI를 열고 붙여 넣으세요.':'복사했어요. 카톡에 붙여 넣으세요.'};const old=()=>{o.focus();o.select();let y=false;try{y=document.execCommand('copy')}catch{}y?ok():$('cm').textContent='글을 길게 눌러 직접 복사해 주세요.'};navigator.clipboard?navigator.clipboard.writeText(o.value).then(ok,old):old()}
  else if(b.id==='share')navigator.share({text:$('out').value}).catch(()=>{})});
 $('pl').addEventListener('toggle',e=>{const g=e.target.dataset?.g;if(g!==undefined&&opG)e.target.open?opG.add(+g):opG.delete(+g)},true);
-$('pl').addEventListener('submit',e=>{e.preventDefault();const v=$('myi').value.trim();if(!v)return;if(!pack().some(([,x])=>x.some(y=>y[0]===v)))S.my=[...(S.my||[]),v];save();$('pkb').innerHTML=packH();$('tp').innerHTML=topH();drawText();$('myi').focus({preventScroll:true})});
+$('pl').addEventListener('submit',e=>{e.preventDefault();const v=$('myi').value.trim();if(!v)return;if(!pack().some(([,x])=>x.some(y=>y[0]===v)))S.my=[...(S.my||[]),v];save();$('pkb').innerHTML=packH();updPk();$('tp').innerHTML=topH();drawText();$('myi').focus({preventScroll:true})});
 /* 위쪽 네 칸: 고르는 즉시 목록이 바뀌고, 첫 화면과 계획표에도 같이 들어가요 */
 const sig=()=>JSON.stringify([S.to,S.d1,S.d2,S.len,S.who,S.n]),sync=()=>{if(ex||!S.to||S.to==='etc')return;const t=TC.store.get('tc_trip',{}),w=S.who==='solo'?1:S.who==='kid'&&(S.n??3)===3?'kid':S.n;TC.store.set('tc_trip',{...t,c:S.to,...(nn()?{n:nn()}:{}),...(w?{p:w}:{}),d:S.d1||''})};
 let sg=sig();const chk=()=>{const x=sig();if(x!==sg){sg=x;sync()}};['click','input','change'].forEach(v=>$('pl').addEventListener(v,()=>setTimeout(chk)));
 $('pl').addEventListener('change',e=>{const k=e.target.dataset.q,v=e.target.value;if(!k)return;const n=nn();if(ex){fresh();step=Q.length}
  if(k==='to'){S.to=v;opB=null}if(k==='p'){if(v==='kid'){S.who='kid';S.n=3}else if(v==='1')S.who='solo';else{S.n=+v||undefined;if(S.who==='solo'||S.who==='kid')delete S.who}}
  if(k==='d1')S.d1=v;const m=k==='n'?+v:n;if(m){S.len=`${m}박 ${m+1+red()}일`;if(S.d1)S.d2=TC.addDay(S.d1,m+red())}if(!S.d1||!m)delete S.d2;rs=0;opG=null;draw();$('sw').querySelector(`[data-q="${k}"]`).focus({preventScroll:true})});
-$('pl').addEventListener('input',e=>{const t=e.target;if(t.dataset.i){S[t.dataset.i]=t.value;if(t.dataset.i==='d1'&&t.value&&!S.d2&&lenD()){const d=L(t.value);d.setDate(d.getDate()+lenD()-1);S.d2=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;const o=$('form').querySelector('[data-i=d2]');if(o)o.value=S.d2}pass();est();save()}if(t.dataset.c!==undefined){tick[t.dataset.c]=t.checked;save();$('tp').innerHTML=topH();pack().forEach(([,x],i)=>{$('pg'+i).textContent=gc(x)});{const[n,k]=pkN();$('pkc').textContent=`${k}/${n}`}$('out').value=txt()}});
+$('pl').addEventListener('input',e=>{const t=e.target;if(t.dataset.i){S[t.dataset.i]=t.value;if(t.dataset.i==='d1'&&t.value&&!S.d2&&lenD()){const d=L(t.value);d.setDate(d.getDate()+lenD()-1);S.d2=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;const o=$('form').querySelector('[data-i=d2]');if(o)o.value=S.d2}pass();est();save()}if(t.dataset.c!==undefined){tick[t.dataset.c]=t.checked;save();$('tp').innerHTML=topH();pack().forEach(([,x],i)=>{$('pg'+i).textContent=gc(x)});{const[n,k]=pkN();$('pkc').textContent=`${k}/${n}`}updPk();$('out').value=txt()}});
 $('pl').addEventListener('change',e=>{if(e.target.dataset.i==='to')draw()});
 const old=TC.store.get('tc_plan',null);if(old&&old.S){S=old.S;ex=!!old.ex;tick=old.tick||{};pre=old.pre||{}}
 const qs=new URLSearchParams(location.search),want=qs.get('to'),wh=qs.get('who');let jump=false;
