@@ -1652,3 +1652,81 @@ body{background:#fff}
 .gbook a{display:grid;place-items:center;min-height:50px;padding:0 6px;border-radius:14px;background:var(--tint);color:var(--ink);font-size:16px;font-weight:700;text-decoration:none;white-space:nowrap}
 .gbook a.on{background:var(--signal);color:var(--signal-ink)}
 .g-hero .wrap p.gbook-n{font-size:13px;line-height:1.5;color:var(--mute);margin:0 0 14px}
+
+/* ══ 2026-12-26: 답부터 보여 주고, 바꾸고 싶은 사람만 열기 — /family · /plan · /budget ══ */
+
+/* /family: 인원·며칠만 위에 두고 나머지 선택지는 "더 맞추기" 안으로 */
+.fm .fm-opt{margin:14px 0 0;padding:0;border:1.5px solid var(--rule-2);border-radius:16px;background:var(--paper)}
+.fm .fm-opt>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;padding:8px 14px 8px 16px;font-size:16px;font-weight:700;color:var(--ink);list-style:none;cursor:pointer}
+.fm .fm-opt>summary::-webkit-details-marker{display:none}
+.fm .fm-opt>summary b{flex:none;white-space:nowrap;font-size:16px;font-weight:700}
+.fm .fm-opt>summary small{display:block;font-weight:500;font-size:13.5px;color:var(--mute);text-align:right;line-height:1.35;word-break:keep-all}
+.fm .fm-opt>summary::after{content:"";flex:none;width:9px;height:9px;margin:0 4px 3px 0;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform 160ms var(--ease-out)}
+.fm .fm-opt[open]>summary::after{transform:rotate(225deg);margin:3px 4px 0 0}
+.fm .fm-opt[open]>summary{border-bottom:1px solid var(--rule)}
+.fm .fm-opt>div{padding:2px 16px 16px}
+.fm .fm-opt .fm-c:first-child{margin-top:14px}
+.fm .fm-sub{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--rule)}
+.fm .fm-subh{margin:0 0 2px;font-size:16px;font-weight:700;color:var(--ink)}
+.fm .fm-i{margin-top:16px}
+@media(max-width:560px){
+  body:has(#fm) .hero{padding:24px 0 14px}
+  .fm{padding:16px}
+  .fm .fm-c{margin-top:14px}
+  .fm .fm-p{margin-bottom:8px}
+  .fm-c button{padding:8px 11px;font-size:15px}
+  .fm-c>div{gap:6px}
+  .fm .fm-opt{margin-top:10px}
+  #fm-h{margin-top:12px;margin-bottom:6px}
+  .fm-r a{padding:11px 0}
+  .fm .fm-opt>summary{padding:8px 12px}
+  .fm .fm-opt>div{padding:2px 12px 14px}
+}
+
+/* /plan: 핵심 7개(먼저 할 일)는 펼쳐 두고 짐 싸기는 "더 챙기기" 안으로 */
+#pl .pl-x{margin:30px 0 0;padding:0;border:1.5px solid var(--rule-2);border-radius:16px;background:var(--paper)}
+#pl .pl-x>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:8px 14px 8px 16px;list-style:none;cursor:pointer}
+#pl .pl-x>summary::-webkit-details-marker{display:none}
+#pl .pl-x>summary::after{content:"";flex:none;width:9px;height:9px;margin:0 4px 3px 0;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform 160ms var(--ease-out)}
+#pl .pl-x[open]>summary::after{transform:rotate(225deg);margin:3px 4px 0 0}
+#pl .pl-x[open]>summary{border-bottom:1px solid var(--rule)}
+#pl .pl-xs{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+#pl .pl-xs b{font-size:17px}
+#pl .pl-xs small{font-size:14px;font-weight:600;color:var(--mute)}
+#pl .pl-x>div{padding:0 14px 12px}
+#pl .pl-x .bh{margin-top:10px}
+#pl #sw{margin:14px 18px 0}
+#pl .qk{gap:8px}
+@media(max-width:560px){
+  body:has(#pl) .hero{padding:16px 0 4px}
+  #pl:has(#res:not([hidden])){padding:14px 16px 18px}
+  body:has(#pl) .seg{margin-bottom:10px}
+  #pl #sw{margin:6px 2px 0}
+  #pl .qk{gap:6px}
+  #pl #sw .qk-pg .qk-md{min-height:42px}
+  #pl .pt{margin-bottom:4px}
+  #pl .bh{margin-top:8px}
+}
+
+/* /budget: 도시 하나만 고르면 금액을 채우고, 세부 칸은 "금액 바꾸기" 안으로 */
+.bk #city{width:100%;min-height:52px;margin:0;border:1.5px solid var(--rule);border-radius:12px;padding:0 38px 0 14px;background-color:var(--ground);color:var(--ink);font-size:17px;font-weight:700;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2366728a' stroke-width='2.4'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;background-size:18px}
+.bk .bk-note{margin:8px 0 0}
+.bk .bk-more{margin:18px 0 0;padding:0;border:1.5px solid var(--rule-2);border-radius:16px;background:var(--paper)}
+.bk .bk-more>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;padding:8px 14px 8px 16px;font-size:16px;font-weight:700;color:var(--ink);list-style:none;cursor:pointer}
+.bk .bk-more>summary::-webkit-details-marker{display:none}
+.bk .bk-more>summary small{display:block;font-weight:500;font-size:13px;color:var(--mute);text-align:right;line-height:1.35;word-break:keep-all}
+.bk .bk-more>summary::after{content:"";flex:none;width:9px;height:9px;margin:0 4px 3px 0;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform 160ms var(--ease-out)}
+.bk .bk-more[open]>summary::after{transform:rotate(225deg);margin:3px 4px 0 0}
+.bk .bk-more[open]>summary{border-bottom:1px solid var(--rule)}
+.bk .bk-more>div{padding:0 16px 16px}
+.bk .bk-more #items label{margin-top:14px}
+@media(max-width:560px){
+  body:has(#city) .hero{padding:24px 0 12px}
+  .bk.card{padding:16px}
+  .bk #h-in{margin-bottom:10px}
+  .bk .bk-more{margin-top:14px}
+  .bk .bk-more>summary{padding:8px 12px}
+  .bk .bk-more>div{padding:0 12px 14px}
+  .bk .bk-more>summary small{display:none}
+  .bk .seg{margin-bottom:10px}
+}
