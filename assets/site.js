@@ -214,10 +214,10 @@ TC.rmap = root => {
       d.pts.forEach(p => { const e = document.querySelector('#' + p.id + ' .no'); if (e) e.textContent = p.n; }); }); };
   const esc = x => x.replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
   /* 구글 지도 화면(gv)이 기본이고, 번호 지도로 바꿔 볼 수 있어요. 구글 지도는 구간을 고를 때마다 그 경로를 보여 줘요 */
-  const gm = root.querySelector('.rm-gm'), vw = root.querySelector('.rm-view'); let gv = true, leg = 0, ls = [];
+  const gm = root.querySelector('.rm-gm'), vw = root.querySelector('.rm-view'); const NG = document.documentElement.lang === 'zh-Hans'; /* 중국 본토에서는 구글 지도가 안 열려서 번호 지도만 */ let gv = !NG, leg = 0, ls = [];
   const url = l => `https://maps.google.com/maps?saddr=${encodeURIComponent(l[0].q)}&daddr=${encodeURIComponent(l[1].q)}&dirflg=r&hl=${L.hl}&output=embed`;
   const show = () => { if (!L) return; const g = gv && cur > 0 && ls.length > 0;
-    gm.hidden = !g; box.hidden = g; vw.hidden = !cur || !ls.length;
+    gm.hidden = !g; box.hidden = g; vw.hidden = NG || !cur || !ls.length;
     vw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.v === 'g') === g)));
     legs.querySelectorAll('.lg').forEach((b, i) => b.setAttribute('aria-pressed', String(g && i === leg)));
     if (g) { const u = url(ls[leg]); if (gm.dataset.u !== u) { gm.dataset.u = u; const w = gm.contentWindow; try { w.location.replace(u); } catch (_) { gm.src = u; } } } else render(); };
@@ -228,7 +228,7 @@ TC.rmap = root => {
     legs.hidden = !ls.length; show(); };
   if (L) {
     vw.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { gv = b.dataset.v === 'g'; show(); } });
-    legs.addEventListener('click', e => { const b = e.target.closest('.lg'); if (!b) return; leg = [...legs.querySelectorAll('.lg')].indexOf(b); gv = true; show();
+    legs.addEventListener('click', e => { const b = e.target.closest('.lg'); if (!b || NG) return; leg = [...legs.querySelectorAll('.lg')].indexOf(b); gv = true; show();
       if (innerWidth < 1000) root.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); });
   }
   const render = () => {
