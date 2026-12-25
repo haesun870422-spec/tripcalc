@@ -1414,3 +1414,19 @@ html:has(.n2){scroll-padding-top:70px}@media(min-width:861px){.g-map{top:70px!im
 .wy p{margin:5px 0 0!important;font:400 15px/1.5 var(--sans)!important;color:var(--ink-2)!important}.wy .wy-m{margin-top:0!important;color:var(--mute)!important}.wy .mp{margin-top:12px}
 .fdp .bk{margin-top:14px}.fdp form label{display:block;margin:16px 0 6px;font-weight:600}.fdp .kinds label{display:inline-block;margin:0}
 @media(min-width:760px){.wy{grid-template-columns:1fr 1fr}}
+
+/* ══ 2026-12-26: 첫 화면 바로 가는 도구 · 404 ══ */
+.go-k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.go-k a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 8px;border-radius:14px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:600 15px/1.2 var(--sans);letter-spacing:-.025em;text-decoration:none;white-space:nowrap;box-shadow:var(--shadow-lo)}
+.go-k a:active{transform:scale(.97)}
+.go-k svg{flex:none;width:19px;height:19px;fill:none;stroke:var(--gold-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:560px){.go-k{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
+.nf-code{margin:0 0 6px;font:800 15px/1 var(--sans);letter-spacing:.14em;color:var(--gold-ink)}
+.nf-a{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nf-a a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:56px;padding:0 8px;border-radius:16px;border:1px solid var(--rule-2);background:var(--paper);color:var(--ink);font:700 16px/1.2 var(--sans);letter-spacing:-.03em;text-align:center;text-decoration:none}
+.nf-a a:first-child{grid-column:1/-1;min-height:60px;border-color:var(--night);background:var(--night);color:#fff}
+.nf-a a:active{transform:scale(.98)}
+.nf-a svg{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nf-note{margin:14px 0 0}
+@media(min-width:760px){.nf-a{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:340px){.nf-a{grid-template-columns:1fr}}
