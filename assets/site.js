@@ -394,7 +394,7 @@ TC.fxCalc = (root, base, opt = {}) => {
     + `<div class="fc-d"><div class="fc-l fc-in"><p><small>넣을 금액</small><b class="fc-f"></b></p><p class="fc-v"><output class="fc-a"></output><i></i></p></div>`
     + `<div class="fc-g"><p class="fc-u"></p><button type="button" class="fc-s" data-k="⇄"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M4.5 15.5 8 19l3.5-3.5M16 20V5M12.5 8.5 16 5l3.5 3.5"/></svg><span></span></button></div>`
     + `<div class="fc-l fc-out"><p><small>바꾼 금액</small><b class="fc-to"></b></p><p class="fc-v"><output class="fc-r" aria-live="polite">…</output><i></i></p></div></div>`
-    + `<p class="fc-dcc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8 22 20.2H2z"/><path d="M12 10v4.4M12 17.3v.2"/></svg><span>해외 카드 결제는 꼭 <b>'현지 통화'</b>로! '원화'를 고르면 3~5% 더 내요</span></p>`
+    + `<p class="fc-dcc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8 22 20.2H2z"/><path d="M12 10v4.4M12 17.3v.2"/></svg><span>해외 카드 결제는 꼭 <b>'현지 통화'</b>로! '원화'를 고르면 3~8% 더 내요</span></p>`
     + `<a class="fc-t" href="${base}japan-tax-refund"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"/><path d="M9.5 14.5l5-5"/></svg><b>일본 면세, 얼마 돌려받을까?</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></a>`
     + (opt.fee ? '<div class="fc-c" role="group" aria-label="수수료"><button type="button" data-fee="0">기준 환율</button><button type="button" data-fee="1.5">카드 +1.5%</button><button type="button" data-fee="3">현금 +3%</button></div>' : '')
     + `<div class="fc-qv" role="group" aria-label="빠른 금액" hidden></div>`
