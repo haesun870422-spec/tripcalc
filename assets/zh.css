@@ -39,6 +39,7 @@ body.cnn{background:#fff;font-family:Pretendard,"PingFang SC","HarmonyOS Sans SC
 .cnn .fr-go{background:#F4F5F7;border-color:transparent}
 .cnn main.g-body{margin-top:0;padding-top:0}.cnn .hero:not(.go-hero) .wrap{padding-bottom:22px}
 .zhp{margin:0 0 18px}.zhp img{display:block;width:100%;height:210px;object-fit:cover;border-radius:14px;background:#eceff2}.zhp.np{display:none}
+.plp img{display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;margin:0 0 11px}
 .crd{margin:28px 0 0;font-size:14px;color:var(--ink-2)}.crd summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.crd li{margin:0 0 7px;line-height:1.5;overflow-wrap:anywhere}.crd a{color:inherit}
 .cnn .yl{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid var(--rule-2);border-radius:14px;overflow:hidden}
 .cnn .yl li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:15px 16px}.cnn .yl li+li{border-top:1px solid var(--rule-2)}
