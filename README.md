@@ -234,3 +234,12 @@ Claude에게 **"여행계산소 다음 글 써줘: (키워드)"** 라고 하면,
 - 카드 모양: `.go-c` 카드는 인기 4곳과 전체 목록이 같은 흰 카드(16:10, 둥근 모서리 14px, `object-fit:cover`)예요. 전체 목록은 2열(휴대폰)/4열(640px+)로 인기 도시와 같은 칸 수를 써요.
 - `?v=` 캐시버스트를 `202612260255` → `202612260320`으로 올렸어요(117개 HTML, 598곳 + 새 이미지 참조).
 - 아직 타원인 것: 영어 페이지의 DMZ·남이섬·수원(`assets/ill/dmz.svg`, `nami.svg`, `suwon.svg`)은 대응하는 직사각형 그림이 없어 그대로 뒀어요.
+
+## UX TOP 3: family 조건 유지 · 환율 DCC · N빵 빈 화면 (2026-12-26)
+- `assets/family.js` 신규: `family.html`의 계산 데이터(C·TX·CR·GR)와 계산식(calc·move·who)을 옮겨 family와 12개 `*-cost.html`이 같이 써요. 결과 카드 링크에 `?p=3&n=4&t=알뜰&m=0&v=&u=1` 조건이 붙어요. `FAMILY.queryFor(S)` / `FAMILY.stateFromQuery(search)`.
+- 12개 `*-cost.html`(tokyo·osaka·fukuoka·sapporo·danang·nhatrang·bangkok·taipei·miyakojima·okinawa·ishigaki·singapore): 조건 쿼리가 있으면 글 맨 위에 "내 조건" 패널(총액·1인당·항목별·이 조건으로 친구에게 보내기·이 조건으로 항공권·숙소 보기 `book?c=도시`). "내 일정으로 바꿔 계산하기"(budget) 링크에 인원·박 수·항공권을 이어 담아요. 쿼리가 없으면 기존 화면 그대로(캐노니컬 불변).
+- `assets/site.js`: `TC.share`는 쿼리가 있으면 `location.href`를 공유, `TC.next`는 조건 쿼리(`p`·`n` 또는 `from=family`)로 들어온 경비 글에서 `tc_trip.c`를 덮어쓰지 않아요. `TC.fxCalc`에 통화별 빠른 금액 칩(JPY 1,000/5,000/10,000 등)과 모달 DCC 한 줄, `TC.toast` 추가.
+- `exchange.html`: 환율판 아래 DCC 경고 콜아웃(100달러 4% 예시는 실시간 환율로 계산)·DCC FAQ("해외 카드 결제, '원화'로 하면 왜 비싸요?")·오늘 환율 복사/공유 버튼. 접혀 있던 `data-aff="esim,flight"` 제휴 블록을 환율판 아래로 꺼냄.
+- `settle.html`: 지출 0건이면 "3. 이렇게 보내면 끝"에 빈 상태 카드+`예시로 채워 보기`, 지출 추가 시 토스트·결과 카드로 부드럽게 스크롤, 회원 칩 × 버튼 44px, 복사 문구 끝에 `tripcalc.kr/settle`.
+- 첫 화면·`/yt`: "아직 못 정했어요"를 검색 막대 바로 아래로 올려 375px 첫 화면에 노출.
+- `?v=` 캐시버스트 202612260320 → 202612260415 (117개 HTML, 625곳).
