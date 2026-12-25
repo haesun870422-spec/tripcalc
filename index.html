@@ -32,19 +32,19 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#142133" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F6FA" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#142133" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=202612260530">
+<link rel="stylesheet" href="assets/style.css?v=202612260640">
 <script src="assets/config.js?v=202612260530"></script>
 <script src="assets/site.js?v=202612260530"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"여행계산소","alternateName":["TripCalc","tripcalc.kr"],"url":"https://tripcalc.kr/","inLanguage":"ko"}</script>
 </head>
-<body>
+<body class="home-ko">
 <nav class="nav n2" aria-label="주요 메뉴"><div class="topbar"><div class="wrap">
 <a class="mnbtn" href="courses" aria-label="전체 메뉴"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a>
 <a class="logo" href="./"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4fb8"/><path d="M14 40 C24 18 40 18 50 28" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 5" stroke-linecap="round"/><g transform="translate(47 25) rotate(35)"><path d="M0-9 L2-2 L9 1 L9 3 L2 1 L1 7 L4 9 L4 10 L0 9 L-4 10 L-4 9 L-1 7 L-2 1 L-9 3 L-9 1 L-2-2Z" fill="#fff"/></g><rect x="12" y="44" width="40" height="8" rx="4" fill="#ff5a36"/></svg>여행계산소</a>
@@ -92,7 +92,7 @@
 const RED=TC.RED;
 const $=i=>document.getElementById(i),pick=$('pick'),trip=$('trip'),U={JPY:100,VND:10000,IDR:10000,THB:100,TWD:100,PHP:100},CC={일본:'JPY',대만:'TWD',태국:'THB',베트남:'VND',싱가포르:'SGD',홍콩:'HKD',중국:'CNY',필리핀:'PHP',말레이시아:'MYR',인도네시아:'IDR'},PG={JPY:'yen',VND:'dong',THB:'baht',TWD:'twd'};
 const load=()=>{const o={c:'',n:3,s:0,p:2,...TC.store.get('tc_trip',{})},r=TC.trip();return o.c?{...o,n:Math.min(5,Math.max(2,r.n)),p:r.p}:o};
-let RT=null,S=load();
+let RT=null,S=load(),moreP=false;
 const save=()=>TC.store.set('tc_trip',{...TC.store.get('tc_trip',{}),...S});
 const kidOn=()=>S.p==='kid',cost=()=>{if(!TC.COST[S.c])return null;const v=TC.costOf(S.c,+S.n,S.p).reduce((a,r)=>a+r[2],0);return Math.round(v/(kidOn()?1:+S.p)/1e4)};
 const steps=()=>{const [nm,s,h,ct]=TC.CITY.find(x=>x[1]===S.c),kid=kidOn(),v=cost(),cur=CC[ct],x=RED[s]||0,u=U[cur]||1;
@@ -102,16 +102,23 @@ const steps=()=>{const [nm,s,h,ct]=TC.CITY.find(x=>x[1]===S.c),kid=kidOn(),v=cos
     ['준비물','짐과 빠진 것 체크','plan?'+(kid?'who=kid&':S.p==1?'who=solo&':'')+'to='+s+'&len='+S.n+'-'+(+S.n+1+x)+'&go=pack',''],
     ['환율','오늘 '+(u>=1e4?u/1e4+'만 ':u)+TC.NAME[cur],PG[cur]||'exchange?from='+cur+'&amt='+u,RT?Math.round(RT[cur]*u).toLocaleString()+'원':''],
     ['N빵 정산','같이 쓴 돈, 누가 얼마 보낼지','settle','']].filter(Boolean);};
-const draw=()=>{const on=!!TC.CITY.find(x=>x[1]===S.c);pick.hidden=on;trip.hidden=!on;if(!on)return;
-  const nm=TC.CITY.find(x=>x[1]===S.c)[0],x=RED[S.c]||0,L=steps(),ct=TC.CITY.find(x=>x[1]===S.c)[3],tk=TC.TALK[ct],sel=(id,l,o,v)=>`<label class="go-s"><span class="sr">${l}</span><select id="${id}">${o.map(([k,t])=>`<option value="${k}"${String(k)===String(v)?' selected':''}>${t}</option>`).join('')}</select></label>`;
-  trip.innerHTML=`<div class="go-t"><h1>${nm} 여행</h1><button type="button" id="chg">도시 바꾸기</button></div>`
-  +`<div class="go-o">${sel('o-w','몇 명',TC.WHO,S.p)}${sel('o-n','며칠',[2,3,4,5].map(n=>[n,`${n}박 ${n+1+x}일`]),S.n)}</div>`
+const P4=[1,2,3,4],PN=[2,3,4,5];
+const draw=()=>{const on=!!TC.CITY.find(x=>x[1]===S.c);document.body.classList.toggle('trip-on',on);pick.hidden=on;trip.hidden=!on;if(!on)return;
+  const nm=TC.CITY.find(x=>x[1]===S.c)[0],x=RED[S.c]||0,L=steps(),ct=TC.CITY.find(x=>x[1]===S.c)[3],tk=TC.TALK[ct],pw=String(S.p),more=moreP||!P4.map(String).includes(pw);
+  const pb=(k,t)=>`<button type="button" data-p="${k}" aria-pressed="${pw===String(k)}">${t}</button>`;
+  trip.innerHTML=`<div class="go-ban"><div class="go-bi"><img src="assets/cities/${S.c}.webp?v=202612260500" alt="${nm} 여행 일러스트" width="640" height="400" loading="eager" decoding="async"></div><div class="go-bt"><span class="go-bk">${ct} · ${S.n}박 ${+S.n+1+x}일</span><h1>${nm} 여행</h1><button type="button" id="chg">도시 바꾸기</button></div></div>`
+  +`<div class="go-o"><div class="go-pk"><span class="go-pl" id="go-pl">몇 명</span><div class="go-pg" role="group" aria-labelledby="go-pl">${P4.map(k=>pb(k,k+'명')).join('')}<button type="button" class="go-md" data-pm="1" aria-expanded="${more}" aria-controls="go-px">${more?'접기 ▴':'더 선택 ▾'}</button></div><div class="go-px" id="go-px"${more?'':' hidden'}>${[5,6,7,8].map(k=>pb(k,k+'명')).join('')}${pb('kid','어른 2명, 아이 1명')}</div></div>`
+  +`<div class="go-pk"><span class="go-pl" id="go-nl">며칠</span><div class="go-pg go-pn" role="group" aria-labelledby="go-nl">${PN.map(k=>`<button type="button" data-n="${k}" aria-pressed="${+S.n===k}">${k}박 ${k+1+x}일</button>`).join('')}</div></div></div>`
   +`<ol class="go-l">${L.map(([t,d,u,r],i)=>`<li><a href="${u}"><i>${i+1}</i><span><b>${t}</b><small>${d}</small></span>${r?`<strong>${r}</strong>`:''}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></a></li>`).join('')}</ol>`
   +`<a class="go-all" href="trip"><span><b>내 여행 계획표</b><small>일정, 경비, 준비물을 표 하나로. 엑셀로도 저장돼요</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></a>`
   +`<div class="go-x"><p>현지에서 쓸 것</p><a href="talk/${tk[0]}">${tk[1]} 회화</a><a href="flight">비행기 타는 순서</a><a href="apps#${tk[0]}">필수 앱</a>${ct==='일본'?'<a href="japan-tax-refund">면세 환급</a>':''}</div>`;};
-const go=c=>{S.c=c;save();S=load();draw();scrollTo(0,0);const h=trip.querySelector('h1');if(c&&h){h.tabIndex=-1;h.focus({preventScroll:true});}};
-pick.addEventListener('click',e=>{const a=e.target.closest('[data-c]');if(a&&!(e.ctrlKey||e.metaKey||e.shiftKey)){e.preventDefault();go(a.dataset.c);}});trip.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='chg'){go('');pick.querySelector('[data-c]').focus({preventScroll:true});}});
-trip.addEventListener('change',e=>{const id=e.target.id;if(id==='o-w')S.p=e.target.value;if(id==='o-n')S.n=+e.target.value;save();TC.setTrip(id==='o-w'?{p:S.p==='kid'?'kid':+S.p}:{n:S.n});draw();$(id).focus({preventScroll:true});});
+const go=c=>{moreP=false;S.c=c;save();S=load();draw();scrollTo(0,0);const h=trip.querySelector('h1');if(c&&h){h.tabIndex=-1;h.focus({preventScroll:true});}};
+pick.addEventListener('click',e=>{const a=e.target.closest('[data-c]');if(a&&!(e.ctrlKey||e.metaKey||e.shiftKey)){e.preventDefault();go(a.dataset.c);}});
+trip.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='chg'){moreP=false;go('');pick.querySelector('[data-c]').focus({preventScroll:true});return;}
+  if(b.dataset.pm){moreP=!moreP;draw();const f=trip.querySelector('[data-pm]');if(f)f.focus({preventScroll:true});return;}
+  if(b.dataset.p){const k=b.dataset.p;S.p=k==='kid'?'kid':+k;save();TC.setTrip({p:S.p});draw();const f=trip.querySelector(`[data-p="${k}"]`);if(f)f.focus({preventScroll:true});return;}
+  if(b.dataset.n){S.n=+b.dataset.n;save();TC.setTrip({n:S.n});draw();const f=trip.querySelector(`[data-n="${S.n}"]`);if(f)f.focus({preventScroll:true});}});
 draw();TC.rates().then(r=>{RT=r.rates;draw();});addEventListener('pageshow',e=>{if(e.persisted){S=load();draw();}});
 /* 인기 도시 카드의 1인당 경비와 나라 이름을 site.js 데이터에서 채워요 */
 document.querySelectorAll('.go-c.go-top a[data-c]').forEach(a=>{const c=a.dataset.c,t=TC.CITY.find(x=>x[1]===c),b=a.querySelector('.go-ct b'),i=a.querySelector('.go-ct i');if(!t||!TC.COST[c])return;if(b)b.textContent='1인당 '+Math.round(TC.costOf(c,3,2).reduce((s,r)=>s+r[2],0)/2/1e4).toLocaleString()+'만 원';if(i)i.textContent=t[3];});
