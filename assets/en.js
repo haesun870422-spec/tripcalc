@@ -1,24 +1,26 @@
-/* 영어 페이지 전용: 원화 계산기, 서울 지도, 한국어 보여 주기 */
+/* 영어와 해외 언어 페이지: 원화 계산기, 서울 지도, 한국어 보여 주기. 언어별 말은 w-*.js(window.TCW) */
 (() => {
 const T = window.TC, D = document, el = (t, c, h) => { const e = D.createElement(t); if (c) e.className = c; if (h) e.innerHTML = h; return e; };
 const N = {USD: 'US dollar', EUR: 'Euro', GBP: 'UK pound', AUD: 'Australia $', SGD: 'Singapore $', JPY: 'Japan yen', TWD: 'Taiwan $', HKD: 'Hong Kong $', CNY: 'Chinese yuan', THB: 'Thai baht', VND: 'Vietnam dong', MYR: 'Malaysia ringgit', PHP: 'Philippine peso', IDR: 'Indonesia rupiah', KRW: 'Korean won'};
-const TOP = ['USD', 'EUR', 'GBP', 'AUD', 'SGD', 'JPY', 'TWD'], KEYS = ['7','8','9','⌫','4','5','6','C','1','2','3','0','00','000','.'], Z = ['KRW', 'JPY', 'VND', 'IDR'];
-const nf = (v, c) => v.toLocaleString('en-US', {maximumFractionDigits: Z.includes(c) ? 0 : 2, minimumFractionDigits: Z.includes(c) || v >= 1e6 ? 0 : 2});
-const get = () => { const s = T.store.get('tc_en_won', {c: 'USD', w: 1, a: '10000'}); return N[s.c] && s.c !== 'KRW' ? s : {c: 'USD', w: 1, a: '10000'}; };
+const W = window.TCW, t = s => W?.t[s] || s, KEY = W ? 'tc_won_' + W.loc : 'tc_en_won', C0 = W?.cur || 'USD', dot = s => W?.dot ? s.replace(/[.,]/g, x => x === '.' ? ',' : '.') : s;
+if (W) try { const d = new Intl.DisplayNames([W.loc], {type: 'currency'}); Object.keys(N).forEach(c => { N[c] = d.of(c) || N[c]; }); } catch (e) {}
+const TOP = [...new Set([C0, 'USD', 'EUR', 'GBP', 'AUD', 'SGD', 'JPY', 'TWD'])].slice(0, 7), KEYS = ['7','8','9','⌫','4','5','6','C','1','2','3','0','00','000','.'], Z = ['KRW', 'JPY', 'VND', 'IDR'];
+const nf = (v, c) => dot(v.toLocaleString('en-US', {maximumFractionDigits: Z.includes(c) ? 0 : 2, minimumFractionDigits: Z.includes(c) || v >= 1e6 ? 0 : 2}));
+const get = () => { const s = T.store.get(KEY, {c: C0, w: 1, a: '10000'}); return N[s.c] && s.c !== 'KRW' ? s : {c: C0, w: 1, a: '10000'}; };
 /* w=1이면 원화를 넣어 내 돈으로, 0이면 반대로 */
 const calc = (root, keys) => {
   const st = get(); let fresh = true, R = null; const more = Object.keys(N).filter(c => c !== 'KRW' && !TOP.includes(c));
   root.className = 'fc';
-  root.innerHTML = `<p class="fc-h" id="wc-h">Your money</p><div class="fc-c fc-q" role="group" aria-labelledby="wc-h">${TOP.map(c => `<button type="button" data-q="${c}" title="${N[c]}">${c}</button>`).join('')}<select class="fc-m" aria-label="Other currency"><option value="" hidden>Other</option>${more.map(c => `<option value="${c}">${c} ${N[c]}</option>`).join('')}</select></div>`
-  + `<div class="fc-d"><div class="fc-l fc-in"><p><small>Price</small><b class="fc-f"></b></p><p class="fc-v"><output class="fc-a"></output></p></div><div class="fc-g"><p class="fc-u"></p><button type="button" class="fc-s" data-k="⇄"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M4.5 15.5 8 19l3.5-3.5M16 20V5M12.5 8.5 16 5l3.5 3.5"/></svg><span>Swap</span></button></div><div class="fc-l fc-out"><p><small>Is about</small><b class="fc-to"></b></p><p class="fc-v"><output class="fc-r" aria-live="polite">…</output></p></div></div>`
-  + `<div class="fc-k">${KEYS.map(k => `<button type="button" data-k="${k}"${k === '⌫' ? ' class="o" aria-label="Delete"' : k === 'C' ? ' class="o" aria-label="Clear"' : ''}>${k === 'C' ? 'Clear' : k}</button>`).join('')}</div><p class="rate-c"></p>`;
+  root.innerHTML = `<p class="fc-h" id="wc-h">${t('Your money')}</p><div class="fc-c fc-q" role="group" aria-labelledby="wc-h">${TOP.map(c => `<button type="button" data-q="${c}" title="${N[c]}">${c}</button>`).join('')}<select class="fc-m" aria-label="${t('Other currency')}"><option value="" hidden>${t('Other')}</option>${more.map(c => `<option value="${c}">${c} ${N[c]}</option>`).join('')}</select></div>`
+  + `<div class="fc-d"><div class="fc-l fc-in"><p><small>${t('Price')}</small><b class="fc-f"></b></p><p class="fc-v"><output class="fc-a"></output></p></div><div class="fc-g"><p class="fc-u"></p><button type="button" class="fc-s" data-k="⇄"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M4.5 15.5 8 19l3.5-3.5M16 20V5M12.5 8.5 16 5l3.5 3.5"/></svg><span>${t('Swap')}</span></button></div><div class="fc-l fc-out"><p><small>${t('Is about')}</small><b class="fc-to"></b></p><p class="fc-v"><output class="fc-r" aria-live="polite">…</output></p></div></div>`
+  + `<div class="fc-k">${KEYS.map(k => `<button type="button" data-k="${k}"${k === '⌫' ? ` class="o" aria-label="${t('Delete')}"` : k === 'C' ? ` class="o" aria-label="${t('Clear')}"` : ''}>${k === 'C' ? t('Clear') : k === '.' ? dot('.') : k}</button>`).join('')}</div><p class="rate-c"></p>`;
   const $ = s => root.querySelector(s), M = $('.fc-m');
   const draw = () => { const F = st.w ? 'KRW' : st.c, O = st.w ? st.c : 'KRW';
-    $('.fc-a').textContent = T.groupStr(st.a) || '0'; $('.fc-f').textContent = N[F]; $('.fc-to').textContent = N[O]; M.value = more.includes(st.c) ? st.c : ''; M.classList.toggle('on', more.includes(st.c));
+    $('.fc-a').textContent = dot(T.groupStr(st.a)) || '0'; $('.fc-f').textContent = N[F]; $('.fc-to').textContent = N[O]; M.value = more.includes(st.c) ? st.c : ''; M.classList.toggle('on', more.includes(st.c));
     root.querySelectorAll('[data-q]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.q === st.c)));
-    $('.fc-a').classList.toggle('s', $('.fc-a').textContent.length > 11); T.store.set('tc_en_won', st); if (!R) return;
+    $('.fc-a').classList.toggle('s', $('.fc-a').textContent.length > 11); T.store.set(KEY, st); if (!R) return;
     const v = T.num(st.a) * R.rates[F] / R.rates[O], o = $('.fc-r'); o.textContent = nf(v, O); o.classList.toggle('s', o.textContent.length > 10);
-    const n = {JPY: 100, VND: 10000, IDR: 10000}[st.c] || 1; $('.fc-u').textContent = `${n.toLocaleString('en-US')} ${st.c} = ₩${Math.round(R.rates[st.c] * n).toLocaleString('en-US')}`; paint(); };
+    const n = {JPY: 100, VND: 10000, IDR: 10000}[st.c] || 1; $('.fc-u').textContent = `${dot(n.toLocaleString('en-US'))} ${st.c} = ₩${dot(Math.round(R.rates[st.c] * n).toLocaleString('en-US'))}`; paint(); };
   const key = k => { let a = st.a;
     if (k === '⇄') { const F = st.w ? 'KRW' : st.c, O = st.w ? st.c : 'KRW'; if (R) { const v = T.num(a) * R.rates[F] / R.rates[O]; a = String(Z.includes(O) ? Math.round(v) : Math.round(v * 100) / 100); } st.w = st.w ? 0 : 1; fresh = true; }
     else if (k === 'C') { a = '0'; fresh = false; } else if (k === '⌫') { a = a.slice(0, -1) || '0'; fresh = false; }
@@ -29,18 +31,18 @@ const calc = (root, keys) => {
   keys.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || e.target.tagName === 'SELECT') return; if (/^[\d.]$/.test(e.key)) { key(e.key); e.preventDefault(); } else if (e.key === 'Backspace') { key('⌫'); e.preventDefault(); } });
   draw(); T.rates().then(r => { R = r; draw(); $('.rate-c').innerHTML = T.creditHTML(r); });
 };
-const open = () => { D.querySelector('dialog.fxw')?.remove(); const d = el('dialog', 'fxd fxw', '<div class="fxd-h"><h2 id="wc-t">Won calculator</h2><button type="button" aria-label="Close">✕</button></div><div></div>'); d.setAttribute('aria-labelledby', 'wc-t'); D.body.append(d); calc(d.lastElementChild, d);
+const open = () => { D.querySelector('dialog.fxw')?.remove(); const d = el('dialog', 'fxd fxw', `<div class="fxd-h"><h2 id="wc-t">${t('Won calculator')}</h2><button type="button" aria-label="${t('Close')}">✕</button></div><div></div>`); d.setAttribute('aria-labelledby', 'wc-t'); D.body.append(d); calc(d.lastElementChild, d);
   d.addEventListener('click', e => { if (e.target === d || e.target.closest('.fxd-h button')) d.close(); }); T.show(d); };
 /* 물가표와 버튼에 내 돈으로 얼마인지 보여 줘요 */
 const paint = () => { const L = D.querySelectorAll('[data-krw]'), r1 = D.querySelector('[data-r1]'); if (!L.length && !r1) return;
-  T.rates().then(R => { const c = get().c, f = v => (Z.includes(c) ? '' : '') + nf(v / R.rates[c], c) + ' ' + c; L.forEach(e => { e.textContent = '≈ ' + f(+e.dataset.krw); }); if (r1) r1.textContent = '₩10,000 is about ' + f(10000); }); };
+  T.rates().then(R => { const c = get().c, f = v => (Z.includes(c) ? '' : '') + nf(v / R.rates[c], c) + ' ' + c; L.forEach(e => { e.textContent = '≈ ' + f(+e.dataset.krw); }); if (r1) r1.textContent = t('₩10,000 is about ') + f(10000); }); };
 D.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey || !window.HTMLDialogElement) return; if (e.target.closest('.wonbtn,[data-won]')) { e.preventDefault(); open(); } });
 paint();
 /* 왼쪽 위 전체 메뉴: 여행 순서대로 */
 const MN = [['Before you fly', [['book', 'Book your trip'], ['apps', 'Apps to install'], ['help#entry', 'Entry rules'], ['korean', 'Learn Korean']]], ['When you land', [['airport', 'Airport to Seoul'], ['airport#late', 'Landing late'], ['subway', 'Ride the subway'], ['subway#card', 'Which card?']]],
   ['In Seoul', [['./', 'Seoul map'], ['food', 'Food and diets'], ['culture', 'Culture'], ['#won', 'Won calculator']]], ['Beyond Seoul', [['trips#dmz', 'The DMZ'], ['trips#nami', 'Nami Island'], ['trips', 'All day trips'], ['korea', 'Routes across Korea']]], ['Need help?', [['help', 'Emergency numbers'], ['help#wrong', 'Lost, sick, overcharged'], ['help#pay', 'Card problems'], ['contact', 'Contact us']]]];
 let mn; D.querySelector('.enmn')?.addEventListener('click', e => { if (!window.HTMLDialogElement || e.ctrlKey || e.metaKey) return; e.preventDefault();
-  if (!mn) { mn = el('dialog', 'fxd mnd', `<div class="fxd-h"><h2 id="mn-t">Menu</h2><button type="button" aria-label="Close">✕</button></div><div class="mn-b">${MN.map(([h, l]) => `<h3>${h}</h3><div>${l.map(([u, n]) => u === '#won' ? `<a href="./#rate" class="wonbtn2">${n}</a>` : `<a href="${u}">${n}</a>`).join('')}</div>`).join('')}</div>`); mn.setAttribute('aria-labelledby', 'mn-t'); D.body.append(mn);
+  if (!mn) { mn = el('dialog', 'fxd mnd', `<div class="fxd-h"><h2 id="mn-t">${t('Menu')}</h2><button type="button" aria-label="${t('Close')}">✕</button></div><div class="mn-b">${(W?.menu || MN).map(([h, l]) => `<h3>${t(h)}</h3><div>${l.map(([u, n]) => u === '#won' ? `<a href="./#rate" class="wonbtn2">${t(n)}</a>` : `<a href="${u}">${t(n)}</a>`).join('')}</div>`).join('')}</div>`); mn.setAttribute('aria-labelledby', 'mn-t'); D.body.append(mn);
     mn.addEventListener('click', x => { const w = x.target.closest('.wonbtn2'); if (w) { x.preventDefault(); mn.close(); open(); } else if (x.target === mn || x.target.closest('.fxd-h button,a')) mn.close(); }); }
   T.show(mn); });
 /* 서울 지도 */
