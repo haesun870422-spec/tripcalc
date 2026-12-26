@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일본 숙박세 계산기 | 교토·도쿄·오사카·후쿠오카 숙박세 원화 환산</title>
+<meta name="claude:search" content="일본 숙박세(숙박세)를 도시별 세율로 계산해 주는 도구입니다. 교토·도쿄·오사카·후쿠오카 중 도시를 고르고 1인 1박 숙박료(엔)와 인원, 박수를 넣으면 1인 1박 세액과 총 숙박세를 엔화와 원화로 보여 줍니다. 교토 2026년 3월 개정 세율, 도쿄 2027년 4월 3% 정률 개정도 계산해 볼 수 있습니다. 호텔 숙박세, 일본 여행 세금 계산기로도 불립니다.">
+<meta name="description" content="일본 숙박세는 1인 1박 기준이에요. 교토·도쿄·오사카·후쿠오카 중 도시를 고르고 숙박료만 넣으면 숙박세 총액을 엔화와 원화로 바로 계산해 드려요.">
+<meta name="google-site-verification" content="VFyyolhoSCupWNGEcjWWYwacSzwXll5iwLVGc_TvC58">
+<meta name="naver-site-verification" content="b27b344687d45c4e3d80324ebed1c85371059670">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7153192834132393" crossorigin="anonymous"></script>
+<link rel="alternate" type="application/rss+xml" title="여행계산소" href="https://tripcalc.kr/rss.xml">
+<link rel="canonical" href="https://tripcalc.kr/japan-hotel-tax">
+<meta property="og:type" content="website">
+<meta property="og:title" content="일본 숙박세 계산기 | 교토·도쿄·오사카·후쿠오카 숙박세 원화 환산">
+<meta property="og:description" content="일본 숙박세는 1인 1박 기준이에요. 교토·도쿄·오사카·후쿠오카 중 도시를 고르고 숙박료만 넣으면 숙박세 총액을 엔화와 원화로 바로 계산해 드려요.">
+<meta property="og:url" content="https://tripcalc.kr/japan-hotel-tax">
+<meta property="og:locale" content="ko_KR">
+
+<meta property="og:image" content="https://tripcalc.kr/assets/og/japan-hotel-tax.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#142133" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "1실 요금이면 어떻게 넣어요?", "acceptedAnswer": {"@type": "Answer", "text": "숙박세는 1인 1박 기준이에요. 1실 요금은 인원수로 나눠 1인당 숙박료를 넣어 주세요. 예를 들어 트윈룸 20,000엔을 2명이 쓰면 1인 10,000엔이에요."}}, {"@type": "Question", "name": "도쿄는 2027년 4월부터 어떻게 바뀌어요?", "acceptedAnswer": {"@type": "Answer", "text": "지금(2027년 3월 31일까지)은 10,000~15,000엔 미만 100엔, 15,000엔 이상 200엔의 정액제예요. 2027년 4월 1일 이후 숙박분부터는 숙박료의 3% 정률제로 바뀌고, 1인 1박 13,000엔 미만은 면제돼요."}}, {"@type": "Question", "name": "예약 사이트에서 이미 결제했는데 또 내나요?", "acceptedAnswer": {"@type": "Answer", "text": "숙박세가 예약 금액에 포함된 경우도, 빠진 경우도 있어요. 오사카부는 사전 결제 요금에 숙박세가 포함되지 않은 경우가 있다고, 도쿄도는 프런트에서 여행 대금과 별도로 지불하는 경우가 있다고 안내해요. 예약 확인 메일에서 숙박세 포함 여부를 확인해 보세요."}}, {"@type": "Question", "name": "아이도 숙박세를 내나요?", "acceptedAnswer": {"@type": "Answer", "text": "숙박료가 발생하면 나이와 상관없이 과세 대상이라고 교토시·오사카부·후쿠오카시가 안내해요."}}]}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css?v=202612261500">
+<script src="assets/config.js?v=202612260530"></script>
+<script src="assets/site.js?v=202612261500"></script>
+</head>
+<body>
+<nav class="nav n2" aria-label="주요 메뉴"><div class="topbar"><div class="wrap">
+<a class="mnbtn" href="courses" aria-label="전체 메뉴"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a>
+<a class="logo" href="./"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4fb8"/><path d="M14 40 C24 18 40 18 50 28" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 5" stroke-linecap="round"/><g transform="translate(47 25) rotate(35)"><path d="M0-9 L2-2 L9 1 L9 3 L2 1 L1 7 L4 9 L4 10 L0 9 L-4 10 L-4 9 L-1 7 L-2 1 L-9 3 L-9 1 L-2-2Z" fill="#fff"/></g><rect x="12" y="44" width="40" height="8" rx="4" fill="#ff5a36"/></svg>여행계산소</a>
+<a class="fxbtn" href="exchange" aria-label="환전계산기 열기"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M23.6 11.2A10 10 0 0 0 5.4 9M4.4 16.8A10 10 0 0 0 22.6 19"/><path d="M5 4.6V9.4h4.8M23 23.4v-4.8h-4.8"/><path class="w" d="m9.6 10.4 2.1 7.2 2.3-7.2 2.3 7.2 2.1-7.2M8.8 13.6h10.4"/></svg></a>
+<a class="srbtn" href="courses" aria-label="사이트에서 찾기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.9 4.9"/></svg></a>
+<details class="lang"><summary aria-label="언어 고르기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5S9.6 5.8 12 3.5z"/></svg><span>한국어</span></summary><ul><li><a href="./" hreflang="ko" lang="ko" aria-current="true">한국어</a></li><li><a href="en/" hreflang="en" lang="en">English</a></li><li><a href="ja/" hreflang="ja" lang="ja">日本語</a></li><li><a href="zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a></li><li><a href="zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="th/" hreflang="th" lang="th">ไทย</a></li><li><a href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li><li><a href="ms/" hreflang="ms" lang="ms">Bahasa Melayu</a></li><li><a href="id/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="fil/" hreflang="fil" lang="fil">Filipino</a></li></ul></details>
+</div></div>
+<div class="links l4"><div class="wrap"><a href="family">경비</a><a href="courses">코스</a><a href="book">예약</a><a href="plan">준비물</a><a href="exchange" aria-current="page">환율</a><a href="settle">N빵 정산</a></div></div></nav>
+<header class="hero"><div class="wrap">
+<h1>일본 숙박세 계산기</h1>
+<p>도시와 1인 1박 숙박료만 넣으면 숙박세가 얼마인지 바로 나와요. 숙박세는 1인 1박 기준으로, 예약 사이트 결제와 별도로 현장에서 내는 경우가 있어요.</p>
+</div></header>
+<main class="wrap lift">
+<nav class="seg" aria-label="환율"><a href="exchange">오늘의 환율</a><a href="japan-tax-refund">일본 면세</a><a href="japan-hotel-tax" aria-current="page">일본 숙박세</a></nav>
+<div class="grid2">
+<section class="card ht" aria-labelledby="h-in">
+<h2 id="h-in">어느 도시인가요?</h2>
+<span class="ht-t" id="ht-cl">도시 · 지자체</span>
+<div class="ht-city ht-pills" role="group" aria-labelledby="ht-cl" id="ht-city">
+<button type="button" data-city="kyoto" aria-pressed="true">교토</button>
+<button type="button" data-city="tokyo" aria-pressed="false">도쿄</button>
+<button type="button" data-city="osaka" aria-pressed="false">오사카</button>
+<button type="button" data-city="fukuoka" aria-pressed="false">후쿠오카</button>
+</div>
+<label for="base">1인 1박 숙박료 (엔)</label>
+<div class="ht-amt"><input class="inp" id="base" inputmode="numeric" value="30,000" autocomplete="off"><span>엔</span></div>
+<div class="ht-q ht-pills" role="group" aria-label="빠른 금액" id="ht-quick">
+<button type="button" data-base="10000" aria-pressed="false">1만엔</button>
+<button type="button" data-base="20000" aria-pressed="false">2만엔</button>
+<button type="button" data-base="30000" aria-pressed="true">3만엔</button>
+<button type="button" data-base="50000" aria-pressed="false">5만엔</button>
+<button type="button" data-base="100000" aria-pressed="false">10만엔</button>
+</div>
+<p class="note" style="margin:8px 0 0">식사·소비세를 뺀 순수 객실료를 <b>1인 기준</b>으로 넣어요. 1실 요금이면 인원수로 나눠 주세요.</p>
+<div class="ht-o">
+<span class="ht-t" id="ht-pl">몇 명</span>
+<div class="ht-pills" role="group" aria-labelledby="ht-pl" id="ht-pp">
+<button type="button" data-p="1" aria-pressed="false">1명</button>
+<button type="button" data-p="2" aria-pressed="true">2명</button>
+<button type="button" data-p="3" aria-pressed="false">3명</button>
+<button type="button" data-p="4" aria-pressed="false">4명</button>
+<button type="button" class="ht-md" id="ht-pmore" aria-expanded="false" aria-controls="ht-px">더 ▾</button>
+</div>
+<div class="ht-px ht-pills" role="group" aria-labelledby="ht-pl" id="ht-px" hidden>
+<button type="button" data-p="5" aria-pressed="false">5명</button>
+<button type="button" data-p="6" aria-pressed="false">6명</button>
+<button type="button" data-p="7" aria-pressed="false">7명</button>
+<button type="button" data-p="8" aria-pressed="false">8명</button>
+</div>
+<span class="ht-t" id="ht-nl">몇 박</span>
+<div class="ht-pills ht-tight" role="group" aria-labelledby="ht-nl" id="ht-nn">
+<button type="button" data-n="1" aria-pressed="false">1박</button>
+<button type="button" data-n="2" aria-pressed="false">2박</button>
+<button type="button" data-n="3" aria-pressed="true">3박</button>
+<button type="button" data-n="4" aria-pressed="false">4박</button>
+<button type="button" data-n="5" aria-pressed="false">5박</button>
+<button type="button" class="ht-md" id="ht-nmore" aria-expanded="false" aria-controls="ht-nx">더 ▾</button>
+</div>
+<div class="ht-px ht-pills" role="group" aria-labelledby="ht-nl" id="ht-nx" hidden>
+<button type="button" data-n="6" aria-pressed="false">6박</button>
+<button type="button" data-n="7" aria-pressed="false">7박</button>
+<button type="button" data-n="8" aria-pressed="false">8박</button>
+<button type="button" data-n="9" aria-pressed="false">9박</button>
+<button type="button" data-n="10" aria-pressed="false">10박</button>
+<label class="ht-x" for="nightsX">긴 여행 직접 넣기 <input id="nightsX" inputmode="numeric" value="" autocomplete="off"> 박</label>
+</div>
+</div>
+</section>
+<section class="card ht-r" aria-labelledby="h-out">
+<h2 id="h-out">숙박세</h2>
+<p class="ht-who" id="who">교토시 · 2명 · 3박</p>
+<p class="big" id="tax" aria-live="polite">¥6,000</p>
+<p class="ht-krw" id="krw">약 49,607원</p>
+<dl class="ht-bd">
+<div><dt>1인 1박 세액</dt><dd id="bd-per">1,000엔</dd></div>
+<div><dt>1인 1박 숙박료</dt><dd id="bd-base">30,000엔</dd></div>
+<div><dt>인원 × 박수</dt><dd id="bd-mm">2명 × 3박</dd></div>
+</dl>
+<p class="note ht-rule" id="rule">교토시 · 2026년 3월 1일 이후 숙박 기준</p>
+<div class="ht-2027" id="t2027" hidden>
+<b>도쿄도는 2027년 4월 1일부터 숙박료의 3%로 바뀌어요</b>
+<p>지금은 10,000~15,000엔 미만 100엔, 15,000엔 이상 200엔이에요. 2027년 4월 1일 이후 숙박분부터는 <b>숙박료의 3%</b> 정률제로 바뀌고, 1인 1박 <b>13,000엔 미만은 면제</b>돼요. 간이숙소·민박도 대상에 추가돼요.</p>
+<div class="ht-pills" role="group" aria-label="도쿄도 숙박세 기준 시점" id="t2027sel">
+<button type="button" data-y="0" aria-pressed="true">지금 기준</button>
+<button type="button" data-y="1" aria-pressed="false">2027년 4월 1일 이후</button>
+</div>
+</div>
+<div class="ht-fx">
+<label for="fx">환율 100엔 =</label>
+<input class="inp" id="fx" inputmode="decimal" value="826.79" aria-label="100엔당 원화 환율">
+<span class="ht-u">원</span>
+<button type="button" class="btn-ghost" id="fxNow">오늘 환율</button>
+</div>
+<p class="note ht-fxn" id="fxNote">한국수출입은행 2026-12-24 고시 100엔 = 826.79원 기준이에요. 위 칸에서 환율을 바꿀 수 있어요.</p>
+<div data-aff="hotel,esim" class="aff"></div>
+</section>
+</div>
+<div class="ad"></div>
+<article class="article">
+<h2>숙박세란? 결제를 끝냈는데 또 내는 이유</h2>
+<p>일본 지자체가 호텔·여관 등에 머문 사람에게 <b>1인 1박 기준</b>으로 매기는 세금이에요. 예약 사이트에서 숙박비를 미리 결제해도 숙박세는 포함되지 않은 경우가 있어요. 오사카부는 “예약 사이트 등에서 사전 결제한 요금에 숙박세가 포함되지 않은 경우가 있다”, 도쿄도는 “프런트에서 여행 대금과 별도로 지불하는 경우가 있다”고 공식 안내해요. 교토시는 예약 사이트·여행사에 지급한 금액에 포함돼 있을 수 있으니 시설에 확인하라고 안내해요.</p>
+<p>그래서 <b>숙박세가 든 경우도, 빠진 경우도 있어요</b>. 예약 확인 메일에 “숙박세 포함” 여부를 한 번 확인해 두면 체크인할 때 놀랄 일이 없어요.</p>
+<h2>도시별 숙박세 한눈에 보기</h2>
+<p class="note">2026년 12월 기준 · 1인 1박 숙박료(식사·소비세 제외) 기준 · 지금 고른 도시가 파랗게 표시돼요.</p>
+<div class="ht-tabs">
+<section class="ht-tab on" data-tab="kyoto">
+<h3>교토시 <small>2026년 3월 1일부터</small><span class="ht-on">계산 중</span></h3>
+<table><thead><tr><th>1인 1박 숙박료</th><th class="n">숙박세</th></tr></thead><tbody>
+<tr><td>6,000엔 미만</td><td class="n">200엔</td></tr>
+<tr><td>6,000~20,000엔 미만</td><td class="n">400엔</td></tr>
+<tr><td>20,000~50,000엔 미만</td><td class="n">1,000엔</td></tr>
+<tr><td>50,000~100,000엔 미만</td><td class="n">4,000엔</td></tr>
+<tr><td>100,000엔 이상</td><td class="n">10,000엔</td></tr>
+</tbody></table>
+<p class="note">2026년 2월까지는 6,000~20,000엔 미만 200엔, 20,000~50,000엔 미만 500엔, 50,000엔 이상 1,000엔이었어요.</p>
+</section>
+<section class="ht-tab" data-tab="tokyo">
+<h3>도쿄도 <small>지금 ~ 2027년 3월 31일</small><span class="ht-on" hidden>계산 중</span></h3>
+<table><thead><tr><th>1인 1박 숙박료</th><th class="n">숙박세</th></tr></thead><tbody>
+<tr><td>10,000엔 미만</td><td class="n">면제</td></tr>
+<tr><td>10,000~15,000엔 미만</td><td class="n">100엔</td></tr>
+<tr><td>15,000엔 이상</td><td class="n">200엔</td></tr>
+</tbody></table>
+<p class="note"><b>2027년 4월 1일부터(예정):</b> 1인 1박 13,000엔 미만 면제, 13,000엔 이상은 숙박료의 3%. 간이숙소·민박(신법·특구)도 대상에 추가돼요.</p>
+</section>
+<section class="ht-tab" data-tab="osaka">
+<h3>오사카부 <small>2025년 9월 1일부터</small><span class="ht-on" hidden>계산 중</span></h3>
+<table><thead><tr><th>1인 1박 숙박료</th><th class="n">숙박세</th></tr></thead><tbody>
+<tr><td>5,000엔 미만</td><td class="n">면제</td></tr>
+<tr><td>5,000~15,000엔 미만</td><td class="n">200엔</td></tr>
+<tr><td>15,000~20,000엔 미만</td><td class="n">400엔</td></tr>
+<tr><td>20,000엔 이상</td><td class="n">500엔</td></tr>
+</tbody></table>
+<p class="note">2025년 8월 31일까지는 7,000엔 미만 면제, 7,000~15,000엔 미만 100엔, 15,000~20,000엔 미만 200엔, 20,000엔 이상 300엔이었어요.</p>
+</section>
+<section class="ht-tab" data-tab="fukuoka">
+<h3>후쿠오카시 <small>2020년 4월 1일부터 · 변동 없음</small><span class="ht-on" hidden>계산 중</span></h3>
+<table><thead><tr><th>1인 1박 숙박료</th><th class="n">숙박세</th></tr></thead><tbody>
+<tr><td>20,000엔 미만</td><td class="n">200엔<small>시세 150 + 현세 50</small></td></tr>
+<tr><td>20,000엔 이상</td><td class="n">500엔<small>시세 450 + 현세 50</small></td></tr>
+</tbody></table>
+<p class="note">후쿠오카현에서 후쿠오카시·기타큐슈시를 뺀 지역은 금액과 상관없이 1인 1박 200엔(현세)이에요. 기타큐슈시도 200엔(현 50 + 시 150)이에요.</p>
+</section>
+</div>
+<div class="warn ht-warn">
+<h3>체크인 때 놓치지 말 것 3가지</h3>
+<ol>
+<li><b>예약 사이트에서 미리 결제해도 숙박세는 현장에서 따로 내는 경우가 있어요.</b> 도쿄도는 프런트에서 여행 대금과 별도로 지불하는 경우가 있다고 안내해요.</li>
+<li><b>숙박세는 1인 1박 기준이고, 숙박료(세금·식사 제외)로 구간을 판단해요.</b> 1실 요금제(예: 트윈룸 20,000엔)는 인원수로 나눠 1인당으로 계산해요(2명이면 1인 10,000엔).</li>
+<li><b>교토시는 숙박일 기준이에요.</b> 예약·선결제를 먼저 했어도 2026년 3월 1일 이후 숙박이면 새 세율이고, 2월과 3월에 걸친 숙박은 날짜마다 따로 계산해요.</li>
+</ol>
+</div>
+<details class="fold"><summary>더 알아보기: 숙박세 계산할 때 헷갈리는 것</summary><div>
+<ul>
+<li><b>세금·식사는 빼고 봐요.</b> 숙박료는 소비세를 뺀 금액이에요. 식사가 따로 붙은 요금제라면 식사 요금도 빼요. 예약 사이트에 세금 포함 가격만 보이면 세금을 뺀 금액으로 구간을 판단해요.</li>
+<li><b>1실 요금제는 인원수로 나눠요.</b> 2명이 20,000엔짜리 트윈룸을 쓰면 1인 10,000엔 기준이에요. 같은 1인 10,000엔이라도 교토시는 400엔, 오사카부는 200엔으로 도시마다 달라요.</li>
+<li><b>연박은 숙박 수만큼 붙어요.</b> 1인 1박 세액 × 인원 × 박수예요. 후쿠오카시는 200엔 × 3박처럼 숙박 수만큼 부과돼요.</li>
+<li><b>나이와 상관없어요.</b> 숙박료가 발생하면 나이와 상관없이 과세 대상이라고 교토시·오사카부·후쿠오카시가 안내해요.</li>
+<li><b>교토시는 2026년 3월 개정으로 크게 올랐어요.</b> 개정 전에는 20,000~50,000엔 미만 500엔이었는데 지금은 1,000엔, 50,000~100,000엔 미만은 1,000엔에서 4,000엔, 100,000엔 이상은 1,000엔에서 10,000엔이 됐어요.</li>
+<li><b>도쿄도는 2027년 4월 1일부터 정률제예요.</b> 숙박료의 3%, 1인 1박 13,000엔 미만 면제로 바뀌고 간이숙소·민박(신법·특구)도 대상에 추가돼요. 2026년 3월 27일 도의회 가결, 2026년 6월 30일 총무대신 동의를 거쳤어요. 위 도쿄 상자에서 “2027년 4월 1일 이후”를 누르면 3% 기준으로도 계산해 볼 수 있어요(1엔 미만은 반올림한 예상값).</li>
+<li><b>후쿠오카시 밖 후쿠오카현은 금액과 상관없이 200엔.</b> 후쿠오카시·기타큐슈시를 뺀 후쿠오카현 지역은 1인 1박 200엔(현세)이에요.</li>
+</ul>
+</div></details>
+<details><summary>1실 요금이면 어떻게 넣어요?</summary><p>숙박세는 1인 1박 기준이에요. 1실 요금은 인원수로 나눠 1인당 숙박료를 넣어 주세요. 예를 들어 트윈룸 20,000엔을 2명이 쓰면 1인 10,000엔이에요.</p></details>
+<details><summary>도쿄는 2027년 4월부터 어떻게 바뀌어요?</summary><p>지금(2027년 3월 31일까지)은 10,000~15,000엔 미만 100엔, 15,000엔 이상 200엔의 정액제예요. 2027년 4월 1일 이후 숙박분부터는 숙박료의 3% 정률제로 바뀌고, 1인 1박 13,000엔 미만은 면제돼요.</p></details>
+<details><summary>예약 사이트에서 이미 결제했는데 또 내나요?</summary><p>숙박세가 예약 금액에 포함된 경우도, 빠진 경우도 있어요. 오사카부는 사전 결제 요금에 숙박세가 포함되지 않은 경우가 있다고, 도쿄도는 프런트에서 여행 대금과 별도로 지불하는 경우가 있다고 안내해요. 예약 확인 메일에서 숙박세 포함 여부를 확인해 보세요.</p></details>
+<details><summary>아이도 숙박세를 내나요?</summary><p>숙박료가 발생하면 나이와 상관없이 과세 대상이라고 교토시·오사카부·후쿠오카시가 안내해요.</p></details>
+<h2>공식 출처</h2>
+<ul class="ht-src">
+<li><a href="https://www.city.kyoto.lg.jp/gyozai/page/0000236942.html" target="_blank" rel="noopener">교토시 숙박세</a><small>city.kyoto.lg.jp</small></li>
+<li><a href="https://www.city.kyoto.lg.jp/gyozai/page/0000346705.html" target="_blank" rel="noopener">교토시 숙박세 FAQ(2026년 3월 개정)</a><small>city.kyoto.lg.jp</small></li>
+<li><a href="https://www.tax.metro.tokyo.lg.jp/kazei/leisure/shuk/" target="_blank" rel="noopener">도쿄도 주세국 숙박세</a><small>tax.metro.tokyo.lg.jp</small></li>
+<li><a href="https://www.tax.metro.tokyo.lg.jp/kazei/leisure/shuk/shuk_minaoshi" target="_blank" rel="noopener">도쿄도 숙박세 제도 변경(2027년 4월 1일)</a><small>tax.metro.tokyo.lg.jp</small></li>
+<li><a href="https://www.pref.osaka.lg.jp/o050040/zei/alacarte/shukuhakuzei-kaisei.html" target="_blank" rel="noopener">오사카부 숙박세 제도 변경</a><small>pref.osaka.lg.jp</small></li>
+<li><a href="https://www.pref.osaka.lg.jp/o050040/zei/alacarte/osakafunoshukuhakushisetsunishukuhakusuruminasama.html" target="_blank" rel="noopener">오사카부 숙박객 안내</a><small>pref.osaka.lg.jp</small></li>
+<li><a href="https://www.pref.fukuoka.lg.jp/contents/syukuhakuzei.html" target="_blank" rel="noopener">후쿠오카현 숙박세</a><small>pref.fukuoka.lg.jp</small></li>
+<li><a href="https://www.city.fukuoka.lg.jp/zaisei/zeisei/life/syuku001.html" target="_blank" rel="noopener">후쿠오카시 숙박세</a><small>city.fukuoka.lg.jp</small></li>
+<li><a href="https://www.city.fukuoka.lg.jp/zaisei/zeisei/life/syukuqa.html" target="_blank" rel="noopener">후쿠오카시 숙박세 FAQ</a><small>city.fukuoka.lg.jp</small></li>
+</ul>
+<div class="go-x"><p>같이 쓰는 계산기</p><a href="japan-tax-refund">일본 면세 환급 계산기</a><a href="budget">여행 경비 계산기</a><a href="exchange">오늘의 환율</a></div>
+<p class="note">이 페이지는 2026년 12월 기준 각 지자체 공식 안내를 바탕으로 정리했어요. 세율과 제도는 바뀔 수 있으니 여행 전 최신 안내를 확인하세요. 계산 결과는 참고용이에요.</p>
+</article>
+</main>
+<a class="sumbar" id="sumbar" href="#h-out"><span><small id="sb-sub">교토시 · 2명 × 3박</small><b id="sb-sum">¥6,000 · 약 49,607원</b></span><span>자세히 보기</span></a>
+<footer><div class="wrap">
+<p class="f-l"><a href="luck">오늘의 여행운</a><a href="culture">한국 문화와 예절</a><a href="contact">문의하기</a><a href="privacy">개인정보처리방침</a></p>
+<p>계산 결과는 참고용이에요. 일부 링크는 제휴 링크라 예약하면 운영자가 수수료를 받지만, 내는 가격은 같아요.</p>
+<p><a href="contact?from=japan-hotel-tax.html">틀린 정보 알려 주기</a> <a href="mailto:hello@tripcalc.kr">hello@tripcalc.kr</a></p>
+<p>© <span id="year">2026</span> 여행계산소</p>
+</div></footer>
+<script>
+{
+const $ = id => document.getElementById(id);
+/* 도시별 세율 (2026년 12월 기준, 각 지자체 공식 안내) — b는 1인 1박 숙박료(엔), f는 도쿄 2027-04-01 이후 기준 */
+const CT = {
+  kyoto:   { name:'교토시',     rule:'2026년 3월 1일 이후 숙박 기준',   fn:b => b < 6000 ? 200 : b < 20000 ? 400 : b < 50000 ? 1000 : b < 100000 ? 4000 : 10000 },
+  tokyo:   { name:'도쿄도',     rule:'2027년 3월 31일까지 숙박 기준', fn:(b,f) => f ? (b < 13000 ? 0 : Math.round(b * 0.03)) : (b < 10000 ? 0 : b < 15000 ? 100 : 200) },
+  osaka:   { name:'오사카부',   rule:'2025년 9월 1일 이후 숙박 기준',   fn:b => b < 5000 ? 0 : b < 15000 ? 200 : b < 20000 ? 400 : 500 },
+  fukuoka: { name:'후쿠오카시', rule:'2020년 4월 1일 이후 숙박 기준',   fn:b => b < 20000 ? 200 : 500 }
+};
+const DEF = { city:'kyoto', base:30000, people:2, nights:3, fx:826.79, fxlive:0, t2027:0 };
+const saved = TC.store.get('tc_hotel_tax', null);
+let S = {...DEF, ...(saved && typeof saved === 'object' ? saved : {})};
+if (!CT[S.city]) S.city = 'kyoto';
+S.base = Math.max(0, Math.round(TC.num(S.base)));
+S.people = Math.min(30, Math.max(1, Math.round(TC.num(S.people)) || 1));
+S.nights = Math.min(60, Math.max(1, Math.round(TC.num(S.nights)) || 1));
+S.fx = TC.num(S.fx) > 0 ? TC.num(S.fx) : DEF.fx;
+S.t2027 = S.t2027 ? 1 : 0; S.fxlive = S.fxlive ? 1 : 0;
+let R = null;
+const save = () => TC.store.set('tc_hotel_tax', S);
+const num = n => Math.round(n).toLocaleString('ko-KR');
+const won = n => '약 ' + num(n) + '원';
+
+function sync(){
+  document.querySelectorAll('#ht-city [data-city]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.city === S.city)));
+  document.querySelectorAll('#ht-quick [data-base]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.base === S.base)));
+  document.querySelectorAll('#ht-pp [data-p], #ht-px [data-p]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.p === S.people)));
+  document.querySelectorAll('#ht-nn [data-n], #ht-nx [data-n]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.n === S.nights)));
+  document.querySelectorAll('.ht-tab').forEach(t => { const on = t.dataset.tab === S.city; t.classList.toggle('on', on); t.querySelector('.ht-on').hidden = !on; });
+  $('t2027').hidden = S.city !== 'tokyo';
+  document.querySelectorAll('#t2027sel [data-y]').forEach(b => b.setAttribute('aria-pressed', String((+b.dataset.y === 1) === !!S.t2027)));
+  if (document.activeElement !== $('nightsX')) $('nightsX').value = S.nights > 10 ? S.nights : '';
+}
+function more(which, open){
+  const box = $(which === 'p' ? 'ht-px' : 'ht-nx'), btn = $(which === 'p' ? 'ht-pmore' : 'ht-nmore');
+  box.hidden = !open; btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? '접기 ▴' : '더 ▾';
+}
+function calc(){
+  const c = CT[S.city], fut = S.city === 'tokyo' && !!S.t2027, has = S.base > 0;
+  const per = has ? c.fn(S.base, fut) : 0, total = per * S.people * S.nights;
+  $('who').textContent = c.name + ' · ' + S.people + '명 · ' + S.nights + '박';
+  $('tax').textContent = has ? '¥' + num(total) : '—';
+  $('krw').textContent = !has ? '숙박료를 넣으면 바로 계산돼요' : total > 0 ? (S.fx > 0 ? won(total * S.fx / 100) : '환율을 넣어 주세요') : '이 숙박료에는 숙박세가 붙지 않아요';
+  $('bd-per').textContent = !has ? '—' : per > 0 ? (fut ? num(per) + '엔 (' + num(S.base) + '엔의 3%)' : num(per) + '엔') : '면제';
+  $('bd-base').textContent = has ? num(S.base) + '엔' : '—';
+  $('bd-mm').textContent = S.people + '명 × ' + S.nights + '박';
+  $('rule').textContent = c.name + ' · ' + (fut ? '2027년 4월 1일 이후 숙박 기준(예정) · 1엔 미만 반올림' : c.rule);
+  $('sb-sub').textContent = c.name + ' · ' + S.people + '명 × ' + S.nights + '박';
+  $('sb-sum').textContent = has ? '¥' + num(total) + (total > 0 && S.fx > 0 ? ' · ' + won(total * S.fx / 100) : '') : '—';
+}
+function fxNote(){
+  $('fxNote').innerHTML = (S.fxlive && R) ? TC.creditHTML(R) : '한국수출입은행 2026-12-24 고시 100엔 = 826.79원 기준이에요. 위 칸에서 환율을 바꿀 수 있어요.';
+}
+
+$('base').value = S.base ? TC.grp(S.base) : '';
+$('fx').value = TC.grp(S.fx);
+more('p', S.people > 4); more('n', S.nights > 5 || S.nights > 10);
+if (S.fxlive) TC.rates().then(r => { R = r; fxNote(); });
+
+$('ht-city').addEventListener('click', e => { const b = e.target.closest('[data-city]'); if (!b) return; S.city = b.dataset.city; if (S.city !== 'tokyo') S.t2027 = 0; save(); sync(); calc(); });
+$('ht-quick').addEventListener('click', e => { const b = e.target.closest('[data-base]'); if (!b) return; S.base = +b.dataset.base; $('base').value = TC.grp(S.base); save(); sync(); calc(); });
+$('base').addEventListener('input', () => { S.base = Math.max(0, Math.round(TC.num($('base').value))); save(); sync(); calc(); });
+$('ht-pp').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) { S.people = +b.dataset.p; save(); sync(); calc(); } });
+$('ht-px').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) { S.people = +b.dataset.p; save(); sync(); calc(); } });
+$('ht-nn').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) { S.nights = +b.dataset.n; save(); sync(); calc(); } });
+$('ht-nx').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) { S.nights = +b.dataset.n; save(); sync(); calc(); } });
+$('ht-pmore').addEventListener('click', () => more('p', $('ht-px').hidden));
+$('ht-nmore').addEventListener('click', () => more('n', $('ht-nx').hidden));
+$('nightsX').addEventListener('input', () => { const v = Math.round(TC.num($('nightsX').value)); if (v >= 1) { S.nights = Math.min(60, v); save(); sync(); calc(); } });
+$('t2027sel').addEventListener('click', e => { const b = e.target.closest('[data-y]'); if (!b) return; S.t2027 = +b.dataset.y ? 1 : 0; save(); sync(); calc(); });
+$('fx').addEventListener('input', () => { S.fx = TC.num($('fx').value); S.fxlive = 0; save(); fxNote(); calc(); });
+$('fxNow').addEventListener('click', () => {
+  const bt = $('fxNow'); bt.disabled = true;
+  TC.rates().then(r => { R = r; const v = Math.round(r.rates.JPY * 100 * 100) / 100; S.fx = v > 0 ? v : DEF.fx; S.fxlive = 1; $('fx').value = TC.grp(S.fx); save(); fxNote(); calc(); bt.disabled = false; });
+});
+
+/* 결과가 화면 밖(아래)에 있을 때만 아래에 총액을 띄워요. 키보드가 올라가면 그 위로 */
+const sb = $('sumbar');
+const sbv = () => { const t = $('tax').getBoundingClientRect(), v = window.visualViewport, b = v ? v.offsetTop + v.height : innerHeight; sb.style.bottom = Math.max(0, innerHeight - b) + 'px'; sb.classList.toggle('on', t.top > b - 24); };
+addEventListener('scroll', sbv, {passive:true}); addEventListener('resize', sbv);
+if (window.visualViewport) { visualViewport.addEventListener('resize', sbv); visualViewport.addEventListener('scroll', sbv); }
+
+sync(); calc(); fxNote(); sbv();
+}
+</script>
+</body>
+</html>
