@@ -1794,3 +1794,70 @@ body.home-ko .go-px button[data-p=kid]{flex:1 0 100%}
 @media(min-width:640px){
 body.home-ko .go-o{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:14px 18px;align-items:start}
 }
+
+/* ══ 2026-12-26: 일본 숙박세 계산기 (/japan-hotel-tax) ══ */
+.ht h2,.ht-r h2{margin-top:0}
+.ht-t{display:block;margin:18px 0 8px;font-size:14px;font-weight:600;line-height:1.3;color:var(--mute);letter-spacing:-.01em}
+.ht h2+.ht-t{margin-top:8px}
+.ht-o .ht-t{margin-top:16px}
+.ht-pills{display:flex;flex-wrap:wrap;gap:6px}
+.ht-pills button{flex:1 1 auto;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid #E5E8EB;background:#fff;color:var(--ink-2);font:600 15px/1.2 var(--sans);letter-spacing:-.03em;white-space:nowrap;box-shadow:0 1px 2px rgba(15,23,42,.03);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ht-pills button:active{transform:scale(.97)}
+.ht-pills button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700;box-shadow:0 6px 14px -8px rgba(37,99,235,.7)}
+.ht-pills .ht-md{flex:0 1 auto;border-style:dashed;border-color:var(--rule-2);background:transparent;color:var(--ink-2);box-shadow:none}
+.ht-city{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ht-city button{padding:0 4px}
+.ht-tight button{padding:0 8px}
+.ht-px{margin-top:8px;padding-top:10px;border-top:1px dashed var(--rule-2)}
+.ht-px[hidden]{display:none!important}
+.ht-x{flex:1 1 100%;display:flex;align-items:center;gap:6px;margin:2px 0 0;font-size:13px;font-weight:600;color:var(--mute)}
+.ht-x input{width:72px;min-height:40px;padding:0 8px;border:1.5px solid var(--rule);border-radius:10px;background:var(--ground);color:var(--ink);text-align:center;font-weight:700}
+.ht-amt{position:relative}
+.ht-amt .inp{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;min-height:54px;padding:8px 44px 8px 14px}
+.ht-amt span{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--mute);font-weight:700;pointer-events:none}
+.ht-q{margin-top:8px}
+.ht-q button{padding:0 8px;font-size:14px}
+.ht-who{margin:0 0 4px;font-size:15px;font-weight:700;color:var(--ink-2)}
+.ht-r .big{margin:0;font-size:clamp(38px,7vw,52px);line-height:1.05;letter-spacing:-.01em}
+.ht-krw{margin:8px 0 0;font-size:21px;font-weight:800;color:var(--blue);letter-spacing:-.02em}
+.ht-krw:empty{display:none}
+.ht-bd{margin:16px 0 0;border-top:1px solid var(--rule)}
+.ht-bd div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.ht-bd dt{font-size:14px;font-weight:600;color:var(--mute)}
+.ht-bd dd{flex:none;margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:end}
+.ht-rule{margin:10px 0 0}
+.ht-2027{margin:16px 0 0;padding:14px 16px 16px;border-radius:16px;background:var(--blue-soft);border:1px solid var(--blue-line)}
+.ht-2027[hidden]{display:none!important}
+.ht-2027>b{display:block;font-size:15.5px;color:var(--blue);letter-spacing:-.02em}
+.ht-2027 p{margin:6px 0 10px;font-size:14px;line-height:1.55;color:var(--ink-2)}
+.ht-2027 .ht-pills button{padding:0 8px;font-size:14px}
+.ht-fx{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 0;padding-top:14px;border-top:1px dashed var(--rule-2)}
+.ht-fx label{flex:none;margin:0;font-size:14px;font-weight:600;color:var(--ink-2)}
+.ht-fx .inp{flex:1 1 90px;min-width:90px;min-height:44px;padding:6px 10px;text-align:end;font-weight:700;font-variant-numeric:tabular-nums}
+.ht-fx .ht-u{flex:none;color:var(--mute);font-weight:700;font-size:14px}
+.ht-fx button{flex:none;min-height:44px;padding:0 12px;border-radius:999px;font-size:14px}
+.ht-fxn{margin:8px 0 0;font-size:13px;line-height:1.5}
+.ht-tabs{display:grid;gap:12px;margin:14px 0 18px}
+.ht-tab{border:1px solid var(--rule);border-radius:16px;padding:0 16px 14px;background:var(--paper)}
+.ht-tab.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.ht-tab h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:14px 0 4px;font-size:17px}
+.ht-tab h3 small{font-size:12.5px;font-weight:600;color:var(--mute);letter-spacing:-.01em}
+.ht-tab h3 .ht-on{margin-left:auto;padding:3px 9px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:700;line-height:1.4}
+.ht-tab h3 .ht-on[hidden]{display:none}
+.ht-tab table{font-size:14.5px}
+.ht-tab th,.ht-tab td{padding:8px 4px;font-size:14.5px}
+.ht-tab tr:last-child td{border-bottom:0}
+.ht-tab td.n{font-size:15.5px}
+.ht-tab td.n small{display:block;font-size:11.5px;font-weight:500;color:var(--mute);letter-spacing:0}
+.ht-tab .note{margin:8px 0 0;font-size:13px;line-height:1.55}
+.ht-tab .note b{color:var(--caution-ink)}
+.ht-warn{margin:1.2em 0}
+.ht-warn h3{margin-top:0}
+.ht-warn ol{margin:0;padding-left:1.25em}
+.ht-warn li{margin-bottom:.4em}
+.ht-src{list-style:none;margin:10px 0 14px;padding:0}
+.ht-src li{margin:0;padding:8px 0;border-top:1px solid var(--rule);font-size:15px;line-height:1.45}
+.ht-src li:last-child{border-bottom:1px solid var(--rule)}
+.ht-src small{display:inline-block;margin-left:6px;color:var(--mute);font-size:12.5px}
+.ht-src a{font-weight:600}
+@media(min-width:760px){.ht-tabs{grid-template-columns:1fr 1fr}}
