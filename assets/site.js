@@ -701,3 +701,23 @@ document.addEventListener('DOMContentLoaded', () => {
     try { sessionStorage.setItem(K, at()); } catch (_) {} location.replace(a.href); });
   document.querySelectorAll('.fr-s a').forEach(a => a.addEventListener('click', () => { try { sessionStorage.setItem(K, at()); } catch (_) {} }));
 });
+
+/* 예약 버튼 누른 횟수 세기. 회사 이름과 누른 쪽만 세고, 누가 눌렀는지는 남기지 않아요. 제휴 번호가 없는 링크는 이름 뒤에 -free 가 붙어요 */
+TC.clickPath = (href, page) => {
+  let u; try { u = new URL(href); } catch (_) { return ''; }
+  const M = [['klook.com', 'klook', () => u.searchParams.get('aid')], ['trip.com', 'tripcom', () => /[?&]allianceid=\d/i.test(u.search)], ['coupang.com', 'coupang', () => u.hostname === 'link.coupang.com'],
+    ['agoda.com', 'agoda', () => u.searchParams.get('cid')], ['kkday.com', 'kkday', () => u.searchParams.get('cid')], ['booking.com', 'booking', () => u.searchParams.get('aid')],
+    ['skyscanner.co.kr', 'skyscanner', () => 0], ['skyscanner.net', 'skyscanner', () => 0], ['myrealtrip.com', 'myrealtrip', () => 0], ['hotelscombined.co.kr', 'hotelscombined', () => 0]];
+  const m = M.find(([h]) => u.hostname === h || u.hostname.endsWith('.' + h)); if (!m) return '';
+  const p = page.replace(/\.html$/, '').replace(/^\/+|\/+$/g, '').toLowerCase().replace(/[^a-z0-9_\-/]/g, '') || 'home';
+  return '/c/' + m[1] + (m[2]() ? '' : '-free') + '/' + p.slice(0, 80);
+};
+{ let last = '', at = 0;
+  const count = e => { try {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    const a = e.target.closest && e.target.closest('a[href]'), p = a && TC.clickPath(a.href, location.pathname); if (!p) return;
+    const k = p + a.href, now = Date.now(); if (k === last && now - at < 3000) return; last = k; at = now;
+    const f = document.createElement('iframe'); f.src = p; f.title = ''; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); f.style.cssText = 'position:absolute;width:1px;height:1px;left:-9999px;border:0';
+    document.body.appendChild(f); setTimeout(() => f.remove(), 20000);
+  } catch (_) {} };
+  addEventListener('click', count, true); addEventListener('auxclick', count, true); }
