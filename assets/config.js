@@ -13,8 +13,8 @@ window.SITE = {
 
   // 제휴 링크: 각 제휴 사이트에서 받은 "내 추적 링크"를 통째로 붙여넣기
   affiliate: {
-    flight:  { label: "항공권 최저가 비교", url: "" },   // 예: 스카이스캐너·트립닷컴 제휴 링크
-    hotel:   { label: "숙소 최저가 보기",   url: "" },   // 예: 아고다·트립닷컴 제휴 링크
+    flight:  { label: "트립닷컴 항공권", url: "https://kr.trip.com/flights/?Allianceid=11812046&SID=338953119&trip_sub1=&trip_sub3=D22539778" },   // 승인된 트립닷컴 항공권 제휴 링크(partners.tripcomFlight 와 같은 주소)
+    hotel:   { label: "트립닷컴 호텔",   url: "https://kr.trip.com/hotels/?Allianceid=11812046&SID=338953119&trip_sub1=&trip_sub3=D22539778" },   // 승인된 트립닷컴 호텔 제휴 링크(partners.tripcomHotel 과 같은 주소)
     rentcar: { label: "렌터카 예약",        url: "" },   // 예: 마이리얼트립·클룩 제휴 링크
     esim:    { label: "일본 eSIM (클룩)",   url: "https://www.klook.com/ko/activity/109393-japan-esim-high-speed-internet-qr-code-voucher/?aid=149452" },
     tour:    { label: "현지 투어·입장권 (클룩)", url: "https://www.klook.com/ko/?aid=149452" }
@@ -24,6 +24,6 @@ window.SITE = {
   partners: {
     skyscanner: "", tripcomFlight: "https://kr.trip.com/flights/?Allianceid=11812046&SID=338953119&trip_sub1=&trip_sub3=D22539778", tripcomHotel: "https://kr.trip.com/hotels/?Allianceid=11812046&SID=338953119&trip_sub1=&trip_sub3=D22539778", agoda: "", kkday: "", maaltalk: "",
     // 쿠팡 파트너스: 물건별 링크 (https://link.coupang.com/... )
-    coupang: { "보조배터리": "https://link.coupang.com/a/jGQ4RTIGiW", "여행용 어댑터": "https://link.coupang.com/a/jGQ8N2axrg", "멀티 충전기": "https://link.coupang.com/a/jGRenB3cLQ", "세면도구": "https://link.coupang.com/a/jGRgIygiCi", "소분 용기": "", "일회용품": "", "자외선 차단제": "", "목베개": "https://link.coupang.com/a/jGRk7Dpd1M", "압축팩": "https://link.coupang.com/a/jGRiYn0Heu", "손저울": "https://link.coupang.com/a/jGRm5R79OK", "보조 가방": "https://link.coupang.com/a/jGRpzb2J1E", "우산": "", "방수팩": "", "자물쇠": "", "슬리퍼": "https://link.coupang.com/a/jGRrF7FhQG", "안대와 귀마개": "", "동전 지갑": "", "모기 기피제": "", "샤워기 필터": "", "핫팩": "", "휴대용 선풍기": "", "삼각대": "", "압박 양말": "", "여행용 세제": "", "미끄럼 방지 덧신": "", "접이식 의자": "", "캐리어": "https://link.coupang.com/a/jGQA3WUwwK" }
+    coupang: { "충전 케이블": "", "볼펜": "", "이어폰": "", "수영복": "", "모자와 선글라스": "", "면도기": "", "고데기": "", "지퍼백": "", "보조배터리": "https://link.coupang.com/a/jGQ4RTIGiW", "여행용 어댑터": "https://link.coupang.com/a/jGQ8N2axrg", "멀티 충전기": "https://link.coupang.com/a/jGRenB3cLQ", "세면도구": "https://link.coupang.com/a/jGRgIygiCi", "소분 용기": "", "일회용품": "", "자외선 차단제": "", "목베개": "https://link.coupang.com/a/jGRk7Dpd1M", "압축팩": "https://link.coupang.com/a/jGRiYn0Heu", "손저울": "https://link.coupang.com/a/jGRm5R79OK", "보조 가방": "https://link.coupang.com/a/jGRpzb2J1E", "우산": "", "방수팩": "", "자물쇠": "", "슬리퍼": "https://link.coupang.com/a/jGRrF7FhQG", "안대와 귀마개": "", "동전 지갑": "", "모기 기피제": "", "샤워기 필터": "", "핫팩": "", "휴대용 선풍기": "", "삼각대": "", "압박 양말": "", "여행용 세제": "", "미끄럼 방지 덧신": "", "접이식 의자": "", "캐리어": "https://link.coupang.com/a/jGQA3WUwwK" }
   }
 };
