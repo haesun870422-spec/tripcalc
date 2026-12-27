@@ -707,7 +707,7 @@ TC.clickPath = (href, page) => {
   let u; try { u = new URL(href); } catch (_) { return ''; }
   const M = [['klook.com', 'klook', () => u.searchParams.get('aid')], ['trip.com', 'tripcom', () => /[?&]allianceid=\d/i.test(u.search)], ['coupang.com', 'coupang', () => u.hostname === 'link.coupang.com'],
     ['agoda.com', 'agoda', () => u.searchParams.get('cid')], ['kkday.com', 'kkday', () => u.searchParams.get('cid')], ['booking.com', 'booking', () => u.searchParams.get('aid')],
-    ['skyscanner.co.kr', 'skyscanner', () => 0], ['skyscanner.net', 'skyscanner', () => 0], ['myrealtrip.com', 'myrealtrip', () => 0], ['hotelscombined.co.kr', 'hotelscombined', () => 0]];
+    ['flight.naver.com', 'naver', () => 0], ['hotels.naver.com', 'naver', () => 0], ['skyscanner.co.kr', 'skyscanner', () => 0], ['skyscanner.net', 'skyscanner', () => 0], ['myrealtrip.com', 'myrealtrip', () => 0], ['hotelscombined.co.kr', 'hotelscombined', () => 0]];
   const m = M.find(([h]) => u.hostname === h || u.hostname.endsWith('.' + h)); if (!m) return '';
   const p = page.replace(/\.html$/, '').replace(/^\/+|\/+$/g, '').toLowerCase().replace(/[^a-z0-9_\-/]/g, '') || 'home';
   return '/c/' + m[1] + (m[2]() ? '' : '-free') + '/' + p.slice(0, 80);
