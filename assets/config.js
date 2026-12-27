@@ -16,8 +16,8 @@ window.SITE = {
     flight:  { label: "트립닷컴 항공권", url: "https://kr.trip.com/flights/?Allianceid=11812046&SID=338953119&trip_sub1=&trip_sub3=D22539778" },   // 승인된 트립닷컴 항공권 제휴 링크(partners.tripcomFlight 와 같은 주소)
     hotel:   { label: "트립닷컴 호텔",   url: "https://kr.trip.com/hotels/?Allianceid=11812046&SID=338953119&trip_sub1=&trip_sub3=D22539778" },   // 승인된 트립닷컴 호텔 제휴 링크(partners.tripcomHotel 과 같은 주소)
     rentcar: { label: "렌터카 예약",        url: "" },   // 예: 마이리얼트립·클룩 제휴 링크
-    esim:    { label: "일본 eSIM (클룩)",   url: "https://www.klook.com/ko/activity/109393-japan-esim-high-speed-internet-qr-code-voucher/?aid=149452" },
-    tour:    { label: "현지 투어·입장권 (클룩)", url: "https://www.klook.com/ko/?aid=149452" }
+    esim:    { label: "일본 eSIM (클룩)",   url: "https://www.klook.com/ko/activity/109393-japan-esim-high-speed-internet-qr-code-voucher/?aid=150510" },
+    tour:    { label: "현지 투어·입장권 (클룩)", url: "https://www.klook.com/ko/?aid=150510" }
   },
 
   // 맞춤 여행 짜기의 준비판 링크: 승인받은 제휴 링크를 따옴표 안에 넣으면 '제휴' 표시와 함께 바뀌어요. 비워 두면 그냥 그 사이트가 열려요
