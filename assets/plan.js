@@ -197,7 +197,7 @@ function result(){const a=alerts().filter(x=>!/^여권/.test(x[0])),c=cty(),d=ds
  $('res').innerHTML=`<div id="tp">${topH()}</div>
  ${a.length?`<ul class="al">${a.map(([b,t])=>`<li><b>${E(b)}</b> ${E(t)}</li>`).join('')}</ul>`:''}
  <div id="bd">${boardH()}</div>
- <details class="fold pl-x" id="pkbx"><summary><span class="pl-xs"><b>더 챙기기</b> <small id="pks">${pkS()}</small></span></summary><div id="pkb">${packH()}</div></details>
+ <details class="fold pl-x" id="pkbx" open><summary><span class="pl-xs"><b>더 챙기기</b> <small id="pks">${pkS()}</small></span></summary><div id="pkb">${packH()}</div></details>
  ${d&&!ex?`<a class="go-all" href="trip"><span><b>내 여행 계획표</b><small>일정, 경비, 준비물을 표 하나로. 엑셀로도 저장돼요</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></a>`:''}
  <div class="mo"><h3>더 필요하면</h3>
  <details class="fold"><summary>일정 짜기, 일행에게 보내기</summary><div>${courseH()}
