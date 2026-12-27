@@ -360,6 +360,11 @@ body.en-cb.cb-tab .tpx-ph img{display:block;width:100%;height:100%;object-fit:co
 body.en-cb.cb-tab .tpx-ph .cb-chip{left:10px;top:10px;font-size:10.5px;padding:6px 8px}
 body.en-cb.cb-tab .tpx-b{padding:15px 16px 18px}
 body.en-cb.cb-tab .tpx-b h2{font:800 25px/1.12 var(--cb-head);letter-spacing:-.025em;margin:0;color:var(--cb-ink)}
+/* Trips: 사이트 안 가이드로 이어지는 버튼 (.fr-go·.tpx-ico와 같은 소프트 인디고 톤, Klook 제휴 버튼과 구분) */
+body.en-cb.cb-tab .cb-sheet p.mp a.gbtn{display:inline-flex;align-items:center;gap:3px;padding:0 10px 0 14px;background:#EEF2FF;border:1px solid var(--cb-blue);color:#173AA8;font-weight:700}
+body.en-cb.cb-tab .cb-sheet p.mp a.gbtn svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--cb-blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){body.en-cb.cb-tab .cb-sheet p.mp a.gbtn:hover{background:#E3EAFF;border-color:#173AA8}}
+body.en-cb.cb-tab .cb-sheet p.mp a.gbtn:active{transform:scale(.98)}
 body.en-cb.cb-tab .tpx-lead{margin:5px 0 0;font:500 14.5px/1.5 var(--cb-body);color:var(--cb-sub)}
 body.en-cb.cb-tab .tpx-facts{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:12px 0 4px;padding:0}
 body.en-cb.cb-tab .tpx-facts li{display:flex;align-items:baseline;gap:5px;padding:6px 9px;border-radius:9px;background:var(--cb-sheet);border:1px solid var(--cb-line)}
