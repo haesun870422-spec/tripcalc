@@ -1877,5 +1877,5 @@ body.home-ko .go-o{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:14px
 .go-cs .btn,.go-cs .btn-ghost{display:flex;justify-content:center;width:100%;margin:8px 0 0}
 .go-cn,.tab-n{margin:0 0 12px;color:var(--mute)}
 .go-my{display:block;text-align:center;padding:14px 0 2px}
-.go-pn{flex-wrap:nowrap!important;gap:6px!important}
-.go-pn button{flex:1 1 0;min-width:0;padding-inline:2px!important;font-size:.875rem;white-space:nowrap}
+.go-pk .go-pg.go-pn{flex-wrap:nowrap!important;gap:6px!important}
+.go-pk .go-pg.go-pn button{flex:1 1 0;min-width:0;padding-inline:2px!important;font-size:.875rem!important;white-space:nowrap}
