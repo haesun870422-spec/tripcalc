@@ -173,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
   reg(TC.store.get(KEY, {}).own);
   const by = q => PL.find(p => p.q === q), ico = k => `<span class="pk pk-${k}" aria-hidden="true"><svg><use href="#pk-${k}"/></svg></span>`;
   const okDays = d => Array.isArray(d) && d.length > 0 && d.length <= 7 && d.every(Array.isArray) ? d.map(x => x.map(String).filter(by)) : null;
-  const n0 = Math.max(1, Math.min(5, base[0] ? base[0].D.filter(d => d.pts.length).length : 3));
+  const n0 = Math.max(1, Math.min(5, base[0] ? (base.find(b => !b.pl.hidden) || base[0]).D.filter(d => d.pts.length).length : 3));
   let M = {n: n0, sel: [], days: null, ...TC.store.get(KEY, {})}, view = 'pick', f = '', shared = false; M.sel = M.sel.filter(by); M.days = okDays(M.days);
   /* 공항과 호텔: 하루의 시작과 끝. 공항은 안 고르면 첫 번째 공항, '' 이면 빼기 */
   const okHt = h => h && typeof h.name === 'string' && Array.isArray(h.ll) && h.ll.length === 2 && h.ll.every(Number.isFinite) && Math.abs(h.ll[0]) < 85 && Math.abs(h.ll[1]) <= 180 ? {name: h.name.slice(0, 60), ll: h.ll} : null; M.ht = okHt(M.ht);
@@ -313,10 +313,10 @@ ${M.days.map(dayV).join('')}
   box.addEventListener('change', e => { const ap = e.target.closest('[data-ap]'); if (ap) { const y = scrollY, v = ap.value; if (!own()) return draw(); M.ap = v; save(); draw(); scrollTo(0, y); box.querySelector('[data-ap]').focus({preventScroll: true}); return; } const s = e.target.closest('select[data-to]'); if (!s) return; const y = scrollY, [i, j] = s.dataset.to.split(',').map(Number), to = +s.value; if (to === i) return; if (!own()) { s.value = i; return; }
     const was = JSON.stringify(M.days), q = M.days[i].splice(j, 1)[0]; fit(q, to); save(); draw(to + 1); scrollTo(0, y); const now = JSON.stringify(M.days);
     toast(`${to + 1}일차로 옮겼어요`, () => { if (JSON.stringify(M.days) !== now) return; const y2 = scrollY; M.days = JSON.parse(was); save(); if (view === 'plan') { draw(i + 1); scrollTo(0, y2); } }); });
-  base.forEach((b, i) => { const at = b.pl.querySelector('.plan-intro') || b.pl.querySelector('h2'), n = document.createElement('p'); n.className = 'cm-e'; n.innerHTML = '<button type="button" class="btn-ghost">이 코스에서 빼고 더하기</button>'; n.firstChild.addEventListener('click', () => start(i)); at.after(n); });
+  base.forEach((b, i) => { const at = b.pl.querySelector('.plan-intro') || b.pl.querySelector('h2'), n = document.createElement('p'); n.className = 'cm-e'; n.innerHTML = '<button type="button" class="btn">이 코스 내 마음대로 고치기</button>'; n.firstChild.addEventListener('click', () => start(i)); at.after(n); });
   const h = location.hash; let m = 0;
   if (h === '#pick') m = 1; else if (h === '#my' && M.days) { m = 1; view = 'plan'; }
   else if (h.startsWith('#my=')) try { const x = dec(h.slice(4)), pk = !Array.isArray(x) && x; if (pk) { const mine = new Set(PL.map(p => p.q)); reg(Object.fromEntries(Object.entries(pk.o || {}).filter(([q]) => !mine.has(q)))); } const d = okDays(pk ? pk.d : x); if (d && d.flat().length) { shared = true; M = {n: Math.min(5, d.length), sel: d.flat(), days: d}; view = 'plan'; m = 1; } } catch (_) {}
-  setTimeout(() => mode(m));
+  setTimeout(() => { mode(m); if (h === '#edit') { history.replaceState(null, '', location.pathname + location.search); start(Math.max(0, base.findIndex(b => b.pl.id === tabOn()))); } });
 });
 }

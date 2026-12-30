@@ -39,9 +39,10 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=202612302230">
+<link rel="stylesheet" href="assets/style.css?v=202612310400">
 <script src="assets/config.js?v=202612302230"></script>
 <script src="assets/site.js?v=202612302230"></script>
+<script src="assets/days.js?v=202612310400"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"여행계산소","alternateName":["TripCalc","tripcalc.kr"],"url":"https://tripcalc.kr/","inLanguage":"ko"}</script>
 </head>
 <body class="home-ko">
@@ -91,24 +92,27 @@
 /* 도시를 고르면 가기 전 → 여행 중 → 다녀와서 순서로 할 일만 보여 줘요. 고른 건 이 기기에만 저장돼요 */
 const RED=TC.RED;
 const $=i=>document.getElementById(i),pick=$('pick'),trip=$('trip'),U={JPY:100,VND:10000,IDR:10000,THB:100,TWD:100,PHP:100},CC={일본:'JPY',대만:'TWD',태국:'THB',베트남:'VND',싱가포르:'SGD',홍콩:'HKD',중국:'CNY',필리핀:'PHP',말레이시아:'MYR',인도네시아:'IDR'},PG={JPY:'yen',VND:'dong',THB:'baht',TWD:'twd'};
-const load=()=>{const o={c:'',n:3,s:0,p:2,...TC.store.get('tc_trip',{})},r=TC.trip();return o.c?{...o,n:Math.min(5,Math.max(2,r.n)),p:r.p}:o};
+const load=()=>{const o={c:'',n:3,s:0,p:2,...TC.store.get('tc_trip',{})},r=TC.trip();return o.c?{...o,n:Math.min(5,Math.max(1,r.n)),p:r.p}:o};
 let RT=null,S=load(),moreP=false;
 const save=()=>TC.store.set('tc_trip',{...TC.store.get('tc_trip',{}),...S});
 const kidOn=()=>S.p==='kid',cost=()=>{if(!TC.COST[S.c])return null;const v=TC.costOf(S.c,+S.n,S.p).reduce((a,r)=>a+r[2],0);return Math.round(v/(kidOn()?1:+S.p)/1e4)};
 const steps=()=>{const [nm,s,h,ct]=TC.CITY.find(x=>x[1]===S.c),kid=kidOn(),v=cost(),cur=CC[ct],x=RED[s]||0,u=U[cur]||1;
   return [['경비',v?(kid?'세 식구 총액':S.p==1?'혼자 갈 때':S.p+'명이 갈 때 1인당'):'금액을 넣어 계산해요',h?(kid&&v?'family':s+'-cost'):v?'trip#s-cost':'budget',v?v.toLocaleString()+'만 원':''],
-    h<2&&(TC.store.get('tc_my_'+s,{}).days?['코스','내가 고른 코스 이어 보기','guide/'+s+'#my','']:['코스','추천 일정을 보거나, 직접 골라 짜기','guide/'+s,'']),
     ['예약','항공권, 숙소, 입장권, eSIM','book?c='+s,''],
     ['준비물','짐과 빠진 것 체크','plan?'+(kid?'who=kid&':S.p==1?'who=solo&':'')+'to='+s+'&len='+S.n+'-'+(+S.n+1+x)+'&go=pack',''],
     ['환율','오늘 '+(u>=1e4?u/1e4+'만 ':u)+TC.NAME[cur],PG[cur]||'exchange?from='+cur+'&amt='+u,RT?Math.round(RT[cur]*u).toLocaleString()+'원':''],
     ['N빵 정산','같이 쓴 돈, 누가 얼마 보낼지','settle','']].filter(Boolean);};
-const P4=[1,2,3,4],PN=[2,3,4,5];
+/* 고른 박수에 맞는 기본 코스. 사람 수가 달라도 코스는 같아요. 4박부터는 가장 긴 코스를 보여 줘요 */
+const crs=(nm,x)=>{const C=window.DAYS&&DAYS[S.c];if(!C)return'';const k=C[S.n]?+S.n:Math.max(...Object.keys(C)),l=n=>`${n}박 ${n+1+x}일`,my=TC.store.get('tc_my_'+S.c,{}).days,u='guide/'+S.c+'?n='+S.n;
+  return `<section class="go-cs" aria-labelledby="go-ch"><h2 id="go-ch">${nm} ${l(k)} 기본 코스</h2>${k<S.n?`<p class="go-cn">${l(+S.n)}이면 이 코스에 남은 날을 채워 보세요.</p>`:''}<ol>${C[k].map((t,i)=>`<li><b>${i+1}일차</b><span>${t}</span></li>`).join('')}</ol><a class="btn" href="${u}">상세하게 확인하기</a><a class="btn-ghost" href="${u}#edit">내 마음대로 고치기</a>${my?`<a class="go-my" href="guide/${S.c}#my">전에 고친 내 코스 이어 보기</a>`:''}</section>`;};
+const P4=[1,2,3,4],PN=[1,2,3,4,5];
 const draw=()=>{const on=!!TC.CITY.find(x=>x[1]===S.c);document.body.classList.toggle('trip-on',on);pick.hidden=on;trip.hidden=!on;if(!on)return;
   const nm=TC.CITY.find(x=>x[1]===S.c)[0],x=RED[S.c]||0,L=steps(),ct=TC.CITY.find(x=>x[1]===S.c)[3],tk=TC.TALK[ct],pw=String(S.p),more=moreP||!P4.map(String).includes(pw);
   const pb=(k,t)=>`<button type="button" data-p="${k}" aria-pressed="${pw===String(k)}">${t}</button>`;
   trip.innerHTML=`<div class="go-ban"><div class="go-bi"><img src="assets/cities/${S.c}.webp?v=202612260500" alt="${nm} 여행 일러스트" width="640" height="400" loading="eager" decoding="async"></div><div class="go-bt"><span class="go-bk">${ct} · ${S.n}박 ${+S.n+1+x}일</span><h1>${nm} 여행</h1><button type="button" id="chg">도시 바꾸기</button></div></div>`
   +`<div class="go-o"><div class="go-pk"><span class="go-pl" id="go-pl">몇 명</span><div class="go-pg" role="group" aria-labelledby="go-pl">${P4.map(k=>pb(k,k+'명')).join('')}<button type="button" class="go-md" data-pm="1" aria-expanded="${more}" aria-controls="go-px">${more?'접기 ▴':'더 선택 ▾'}</button></div><div class="go-px" id="go-px"${more?'':' hidden'}>${[5,6,7,8].map(k=>pb(k,k+'명')).join('')}${pb('kid','어른 2명, 아이 1명')}</div></div>`
   +`<div class="go-pk"><span class="go-pl" id="go-nl">며칠</span><div class="go-pg go-pn" role="group" aria-labelledby="go-nl">${PN.map(k=>`<button type="button" data-n="${k}" aria-pressed="${+S.n===k}">${k}박 ${k+1+x}일</button>`).join('')}</div></div></div>`
+  +crs(nm,x)
   +`<ol class="go-l">${L.map(([t,d,u,r],i)=>`<li><a href="${u}"><i>${i+1}</i><span><b>${t}</b><small>${d}</small></span>${r?`<strong>${r}</strong>`:''}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></a></li>`).join('')}</ol>`
   +`<a class="go-all" href="trip"><span><b>내 여행 계획표</b><small>일정, 경비, 준비물을 표 하나로. 엑셀로도 저장돼요</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></a>`
   +`<div class="go-x"><p>현지에서 쓸 것</p><a href="talk/${tk[0]}">${tk[1]} 회화</a><a href="flight">비행기 타는 순서</a><a href="apps#${tk[0]}">필수 앱</a>${ct==='일본'?'<a href="japan-tax-refund">면세 환급</a>':''}</div>`;};
