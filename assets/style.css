@@ -1805,7 +1805,7 @@ body.home-ko .go-o{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:14px
 .ht-pills button:active{transform:scale(.97)}
 .ht-pills button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700;box-shadow:0 6px 14px -8px rgba(37,99,235,.7)}
 .ht-pills .ht-md{flex:0 1 auto;border-style:dashed;border-color:var(--rule-2);background:transparent;color:var(--ink-2);box-shadow:none}
-.ht-city{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ht-city{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .ht-city button{padding:0 4px}
 .ht-tight button{padding:0 8px}
 .ht-px{margin-top:8px;padding-top:10px;border-top:1px dashed var(--rule-2)}
