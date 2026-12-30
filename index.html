@@ -42,7 +42,7 @@
 <link rel="stylesheet" href="assets/style.css?v=202612310400">
 <script src="assets/config.js?v=202612302230"></script>
 <script src="assets/site.js?v=202612302230"></script>
-<script src="assets/days.js?v=202612310400"></script>
+<script src="assets/days.js?v=202612310640"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"여행계산소","alternateName":["TripCalc","tripcalc.kr"],"url":"https://tripcalc.kr/","inLanguage":"ko"}</script>
 </head>
 <body class="home-ko">
@@ -105,13 +105,13 @@ const steps=()=>{const [nm,s,h,ct]=TC.CITY.find(x=>x[1]===S.c),kid=kidOn(),v=cos
 /* 고른 박수에 맞는 기본 코스. 사람 수가 달라도 코스는 같아요. 4박부터는 가장 긴 코스를 보여 줘요 */
 const crs=(nm,x)=>{const C=window.DAYS&&DAYS[S.c];if(!C)return'';const k=C[S.n]?+S.n:Math.max(...Object.keys(C)),l=n=>`${n}박 ${n+1+x}일`,my=TC.store.get('tc_my_'+S.c,{}).days,u='guide/'+S.c+'?n='+S.n;
   return `<section class="go-cs" aria-labelledby="go-ch"><h2 id="go-ch">${nm} ${l(k)} 기본 코스</h2>${k<S.n?`<p class="go-cn">${l(+S.n)}이면 이 코스에 남은 날을 채워 보세요.</p>`:''}<ol>${C[k].map((t,i)=>`<li><b>${i+1}일차</b><span>${t}</span></li>`).join('')}</ol><a class="btn" href="${u}">상세하게 확인하기</a><a class="btn-ghost" href="${u}#edit">내 마음대로 고치기</a>${my?`<a class="go-my" href="guide/${S.c}#my">전에 고친 내 코스 이어 보기</a>`:''}</section>`;};
-const P4=[1,2,3,4],PN=[1,2,3,4,5];
-const draw=()=>{const on=!!TC.CITY.find(x=>x[1]===S.c);document.body.classList.toggle('trip-on',on);pick.hidden=on;trip.hidden=!on;if(!on)return;
+const P4=[1,2,3,4],pn=()=>[1,2,3,4,5].filter(k=>k>1||!window.DAYS||!DAYS[S.c]||DAYS[S.c][1]);
+const draw=()=>{const on=!!TC.CITY.find(x=>x[1]===S.c);if(on&&!pn().includes(+S.n)){S.n=pn()[0];save();TC.setTrip({n:S.n});}document.body.classList.toggle('trip-on',on);pick.hidden=on;trip.hidden=!on;if(!on)return;
   const nm=TC.CITY.find(x=>x[1]===S.c)[0],x=RED[S.c]||0,L=steps(),ct=TC.CITY.find(x=>x[1]===S.c)[3],tk=TC.TALK[ct],pw=String(S.p),more=moreP||!P4.map(String).includes(pw);
   const pb=(k,t)=>`<button type="button" data-p="${k}" aria-pressed="${pw===String(k)}">${t}</button>`;
   trip.innerHTML=`<div class="go-ban"><div class="go-bi"><img src="assets/cities/${S.c}.webp?v=202612260500" alt="${nm} 여행 일러스트" width="640" height="400" loading="eager" decoding="async"></div><div class="go-bt"><span class="go-bk">${ct} · ${S.n}박 ${+S.n+1+x}일</span><h1>${nm} 여행</h1><button type="button" id="chg">도시 바꾸기</button></div></div>`
   +`<div class="go-o"><div class="go-pk"><span class="go-pl" id="go-pl">몇 명</span><div class="go-pg" role="group" aria-labelledby="go-pl">${P4.map(k=>pb(k,k+'명')).join('')}<button type="button" class="go-md" data-pm="1" aria-expanded="${more}" aria-controls="go-px">${more?'접기 ▴':'더 선택 ▾'}</button></div><div class="go-px" id="go-px"${more?'':' hidden'}>${[5,6,7,8].map(k=>pb(k,k+'명')).join('')}${pb('kid','어른 2명, 아이 1명')}</div></div>`
-  +`<div class="go-pk"><span class="go-pl" id="go-nl">며칠</span><div class="go-pg go-pn" role="group" aria-labelledby="go-nl">${PN.map(k=>`<button type="button" data-n="${k}" aria-pressed="${+S.n===k}">${k}박 ${k+1+x}일</button>`).join('')}</div></div></div>`
+  +`<div class="go-pk"><span class="go-pl" id="go-nl">며칠</span><div class="go-pg go-pn" role="group" aria-labelledby="go-nl">${pn().map(k=>`<button type="button" data-n="${k}" aria-pressed="${+S.n===k}">${k}박 ${k+1+x}일</button>`).join('')}</div></div></div>`
   +crs(nm,x)
   +`<ol class="go-l">${L.map(([t,d,u,r],i)=>`<li><a href="${u}"><i>${i+1}</i><span><b>${t}</b><small>${d}</small></span>${r?`<strong>${r}</strong>`:''}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></a></li>`).join('')}</ol>`
   +`<a class="go-all" href="trip"><span><b>내 여행 계획표</b><small>일정, 경비, 준비물을 표 하나로. 엑셀로도 저장돼요</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></a>`

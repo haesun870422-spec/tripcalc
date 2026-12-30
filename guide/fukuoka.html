@@ -101,7 +101,7 @@ const show=id=>tabs.forEach(b=>{const on=b.getAttribute('aria-controls')===id;b.
 tabs.forEach((b,i)=>{b.addEventListener('click',()=>show(b.getAttribute('aria-controls')));
   b.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();show(n.getAttribute('aria-controls'));});});
 box.hidden=false;
-const m=w>0&&(tabs.find(b=>+b.dataset.n===w)||(w>3&&tabs[tabs.length-1]));
+const m=w>0&&(tabs.find(b=>+b.dataset.n===w)||tabs[w<+tabs[0].dataset.n?0:tabs.length-1]);
 show((m||tabs.find(b=>b.getAttribute('aria-selected')==='true')).getAttribute('aria-controls'));
 if(m&&+m.dataset.n<w){const p=document.createElement('p');p.className='tab-n';p.textContent=w+'박이면 '+m.textContent+' 코스로 시작해서, 아래 버튼으로 남은 날을 채워 보세요.';box.after(p);}
 }
