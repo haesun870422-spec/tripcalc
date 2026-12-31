@@ -9,6 +9,14 @@ osaka: `오사카 해유관|34.6545|135.4290|theme|Osaka Aquarium Kaiyukan|고�
 스미요시 대사|34.6124|135.4929|temple|Sumiyoshi Taisha|둥근 붉은 다리가 예쁜 오래된 신사예요
 나라 공원|34.6851|135.8430|park|Nara Park|사슴이 돌아다니는 공원이에요. 전철로 한 시간쯤
 고베 하버랜드|34.6795|135.1835|night|Kobe Harborland|바다 옆 쇼핑몰과 항구 야경이 좋아요`,
+kyoto: `료안지|35.0345|135.7183|temple|Ryoan-ji|돌 열다섯 개를 놓은 모래 정원이 유명해요
+도지|34.9804|135.7477|temple|To-ji Kyoto|교토역에서 가까운 높은 오층탑이 있어요
+헤이안 신궁|35.0160|135.7824|temple|Heian Shrine|커다란 붉은 도리이와 넓은 마당이 있어요
+교토 철도박물관|34.9872|135.7425|museum|Kyoto Railway Museum|옛 기관차와 신칸센을 가까이서 봐요
+우지 뵤도인|34.8893|135.8077|temple|Byodoin Temple|10엔 동전에 나오는 절이에요. 녹차 거리와 같이 봐요
+기후네 신사|35.1218|135.7629|temple|Kifune Shrine|붉은 등이 늘어선 숲속 돌계단이 예뻐요
+교토 고쇼|35.0254|135.7621|palace|Kyoto Imperial Palace|옛 왕궁과 넓은 공원이에요
+나라 공원|34.6851|135.8430|park|Nara Park|사슴이 돌아다니는 공원이에요. 전철로 한 시간쯤`,
 tokyo: `우에노 공원|35.7156|139.7745|park|Ueno Park|박물관과 동물원이 모인 큰 공원이에요
 도쿄 디즈니랜드|35.6329|139.8804|theme|Tokyo Disneyland|하루를 통째로 쓰는 테마파크예요
 신주쿠 교엔|35.6852|139.7101|park|Shinjuku Gyoen|잔디밭과 온실이 있는 넓은 정원이에요
@@ -152,7 +160,7 @@ TC.arrange = (P, D) => { D = Math.max(1, D); const o = line(P), n = o.length; if
   /* 밤에 갈 곳은 그날 마지막으로 */
   const night = p => p.k === 'night' ? 1 : 0; R.forEach(r => r.sort((a, b) => night(a) - night(b))); while (R.length < D) R.push([]); return R; };
 /* 도시마다 한국에서 가는 공항. [코드, 이름, 위도, 경도, 구글 지도 이름] */
-const AP = {tokyo: [['NRT', '나리타공항', 35.772, 140.3929, 'Narita International Airport'], ['HND', '하네다공항', 35.5494, 139.7798, 'Haneda Airport']], osaka: [['KIX', '간사이공항', 34.432, 135.2304, 'Kansai International Airport']], fukuoka: [['FUK', '후쿠오카공항', 33.5859, 130.4507, 'Fukuoka Airport']],
+const AP = {tokyo: [['NRT', '나리타공항', 35.772, 140.3929, 'Narita International Airport'], ['HND', '하네다공항', 35.5494, 139.7798, 'Haneda Airport']], osaka: [['KIX', '간사이공항', 34.432, 135.2304, 'Kansai International Airport']], kyoto: [['KIX', '간사이공항', 34.432, 135.2304, 'Kansai International Airport']], fukuoka: [['FUK', '후쿠오카공항', 33.5859, 130.4507, 'Fukuoka Airport']],
   sapporo: [['CTS', '신치토세공항', 42.7752, 141.6923, 'New Chitose Airport']], ishigaki: [['ISG', '신이시가키공항', 24.3964, 124.245, 'New Ishigaki Airport']], miyakojima: [['SHI', '시모지시마공항', 24.8267, 125.1447, 'Shimojishima Airport'], ['MMY', '미야코공항', 24.7828, 125.295, 'Miyako Airport']], okinawa: [['OKA', '나하공항', 26.1958, 127.6459, 'Naha Airport']],
   shanghai: [['PVG', '푸둥공항', 31.1443, 121.8083, 'Shanghai Pudong International Airport'], ['SHA', '훙차오공항', 31.1979, 121.3363, 'Shanghai Hongqiao International Airport']], qingdao: [['TAO', '칭다오공항', 36.3619, 120.0883, 'Qingdao Jiaodong International Airport']], hongkong: [['HKG', '홍콩공항', 22.308, 113.9185, 'Hong Kong International Airport']],
   taipei: [['TPE', '타오위안공항', 25.0797, 121.2342, 'Taoyuan International Airport'], ['TSA', '쑹산공항', 25.0697, 121.5525, 'Taipei Songshan Airport']], singapore: [['SIN', '창이공항', 1.3644, 103.9915, 'Singapore Changi Airport']], kualalumpur: [['KUL', '쿠알라룸푸르공항', 2.7456, 101.7099, 'Kuala Lumpur International Airport']],
