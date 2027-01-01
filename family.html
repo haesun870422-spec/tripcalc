@@ -74,7 +74,7 @@
 </section>
 <section class="card sl" id="seol" aria-labelledby="sl-h">
 <h2 id="sl-h">설 연휴에 가면 얼마예요?</h2>
-<p class="sl-p">2월 6일(토)~9일(화), 연차 없이 3박 4일. <b id="sl-w">2명</b> 총액이에요.</p>
+<p class="sl-p">2월 6일(토)~9일(화), 연차 없이 3박 4일. <b id="sl-w">2명</b> 총경비를 어림한 값이고, 실시간 견적이 아니에요.</p>
 <div id="sl-r"></div>
 <button type="button" class="btn-ghost" id="sl-go">모든 도시를 설 연휴 조건으로 보기</button>
 <p class="note">1.5배는 연휴에 표가 비싸질 때를 어림한 예시예요. 실제 항공권 가격을 먼저 확인하세요. 클룩 버튼은 제휴 링크라 예약하면 운영자가 수수료를 받지만, 내는 가격은 같아요.</p>
@@ -107,6 +107,8 @@
 <script>
 {
 const $=i=>document.getElementById(i),F=window.FAMILY,w=F.won,man=F.man,L={a:[1,9],k:[0,6],b:[0,3],r:[1,6]},S={a:2,k:0,b:0,r:1,n:3,t:'보통',u:1,m:0,v:''};
+/* 주소에 조건이 있으면 그 조건으로 시작해요. 예: family?p=4&k=2&n=3#seol (4인 가족 영상용) */
+const Q=F.stateFromQuery(location.search);if(Q){for(const k in S)S[k]=Q[k];$('f-shop').checked=Q.shop}
 let R=[];
 const who=()=>F.who(S),shop=()=>$('f-shop').checked,cond=()=>({...S,shop:shop()});
 /* 금액 범위: 그 등급에서 가장 싼 도시~가장 비싼 도시 */
@@ -128,7 +130,7 @@ $('fm-i').innerHTML=`<p><b>고른 것</b> ${on.join(', ')}</p><p><b>기본으로
 const SL={fukuoka:'c5209-fukuoka',osaka:'c29-osaka',danang:'c74-da-nang'};
 const seol=st=>{$('sl-w').textContent=who().replace(/, \d+박 \d+일$/,'');
 $('sl-r').innerHTML=Object.keys(SL).map(c=>{const a=F.calc(c,{...st,n:3,u:1}),b=F.calc(c,{...st,n:3,u:1.5}),k='https://www.klook.com/ko/destination/'+SL[c]+'/',x=' rel="sponsored noopener" target="_blank">';
-return`<div class="sl-c"><h3>${a.name}</h3><dl><div><dt>평소 항공권</dt><dd>${w(a.t)}</dd></div><div><dt>항공권 1.5배면</dt><dd>${w(b.t)}</dd></div></dl>${c==='danang'?'<p>베트남도 이때 음력설이라 문 닫는 가게가 있어요.</p>':''}<p class="sl-b"><a href="${k}3-hotel/?aid=150510"${x}${a.name} 숙소 <small>클룩</small></a><a href="${k}1-things-to-do/?aid=150510"${x}입장권·투어 <small>클룩</small></a></p></div>`}).join('')};
+return`<div class="sl-c"><h3>${a.name}</h3><dl><div><dt>평소 항공권 기준<br>총경비</dt><dd>${w(a.t)}</dd></div><div><dt>항공권 1.5배 가정<br>총경비</dt><dd>${w(b.t)}</dd></div></dl>${c==='danang'?'<p>베트남도 이때 음력설이라 문 닫는 가게가 있어요.</p>':''}<p class="sl-b"><a href="${k}3-hotel/?aid=150510"${x}${a.name} 숙소 <small>클룩</small></a><a href="${k}1-things-to-do/?aid=150510"${x}입장권·투어 <small>클룩</small></a></p></div>`}).join('')};
 $('sl-go').addEventListener('click',()=>{S.n=3;S.u=1.5;draw();$('fm-h').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})});
 const draw=()=>{
 const st=cond(),q=F.queryFor(st);
