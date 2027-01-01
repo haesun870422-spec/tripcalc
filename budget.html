@@ -31,6 +31,12 @@
 <link rel="stylesheet" href="assets/style.css?v=202612310400">
 <script src="assets/config.js?v=202612302230"></script>
 <script src="assets/site.js?v=202701011845"></script>
+<style>
+#bgt-bk>a small{color:inherit;opacity:.85;font-weight:500;font-size:13px}
+#bgt-bk .bgt-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+#bgt-bk a.t{justify-content:center;text-align:center;background:var(--paper);color:var(--ink);border:1.5px solid var(--rule-2);box-shadow:none;font-size:15px;padding:10px}
+#bgt-bk a.t:hover{border-color:var(--ink-2)}
+</style>
 </head>
 <body>
 <nav class="nav n2" aria-label="주요 메뉴"><div class="topbar"><div class="wrap">
@@ -70,7 +76,14 @@
 <div class="bars" id="bars"></div>
 <p class="note rate-credit"></p>
 <button class="btn-ghost" id="copy" type="button" style="width:100%;margin-top:8px">예산 복사하기</button>
-<div data-aff="flight,hotel" class="aff"></div>
+<div class="aff" id="bgt-bk">
+<h3 id="bgt-h" style="margin:6px 0 0;font-size:17px">예약하러 가기</h3>
+<small>아래는 모두 제휴 링크예요. 예약하면 운영자가 수수료를 받지만, 내는 가격은 같아요.</small>
+<a data-b="bed" href="https://www.klook.com/ko/?aid=150510" rel="sponsored noopener" target="_blank"><span>숙소</span><small>클룩</small></a>
+<a data-b="fun" href="https://www.klook.com/ko/?aid=150510" rel="sponsored noopener" target="_blank"><span>입장권·투어</span><small>클룩</small></a>
+<a data-b="esim" href="https://www.klook.com/ko/wifi-sim-card/?aid=150510" rel="sponsored noopener" target="_blank"><span>eSIM</span><small>클룩</small></a>
+<p class="bgt-2"><a class="t" data-b="trip" href="https://kr.trip.com/hotels/?Allianceid=11812046&amp;SID=338953119&amp;trip_sub1=&amp;trip_sub3=D22539778" rel="sponsored noopener" target="_blank">트립닷컴 숙소</a><a class="t" href="https://kr.trip.com/flights/?Allianceid=11812046&amp;SID=338953119&amp;trip_sub1=&amp;trip_sub3=D22539778" rel="sponsored noopener" target="_blank">트립닷컴 항공권</a></p>
+</div>
 </section>
 </div>
 <div class="ad"></div>
@@ -128,6 +141,16 @@ $('city').value=city;
 $('n').value=st.n;$('nights').value=st.nights;
 $('items').innerHTML=DEF.map((d,i)=>`<label for="a_${d.k}">${d.name} <span class="note">(${d.per})</span></label><div class="row"><input class="inp" id="a_${d.k}" inputmode="decimal" value="${TC.grp(st.items[i].amt)}"><select class="inp" id="c_${d.k}" aria-label="${d.name} 통화">${TC.currencyOptions(st.items[i].cur)}</select></div>`).join('');
 let R={rates:{...TC.FALLBACK}},last='',own=st.c||'';
+/* 고른 도시의 예약 쪽으로 바로 보내요. 주소는 book.html 과 같은 값이에요. k: 클룩 숙소·할 거리, f: 할 거리만, t: 트립닷컴 숙소, j: 일본 */
+const BK={fukuoka:{k:'c5209-fukuoka',j:1,t:'fukuoka-hotels-list-248'},osaka:{k:'c29-osaka',j:1,t:'osaka-hotels-list-219'},kyoto:{k:'c30-kyoto',j:1,t:'kyoto-hotels-list-734'},tokyo:{k:'c28-tokyo',j:1,t:'tokyo-hotels-list-228'},sapporo:{k:'c133938-sapporo',j:1,t:'sapporo-hotels-list-641'},okinawa:{k:'c6484-okinawa',j:1,t:'naha-hotels-list-92573'},ishigaki:{k:'p60271840-ishigaki-island',j:1,t:'ishigaki-hotels-list-1174'},miyakojima:{k:'c24144-miyako-island',b:'p60271206-miyakojima-island',j:1,t:'miyakojima-hotels-list-50334'},taipei:{k:'c19-taipei',t:'taipei-hotels-list-617'},bangkok:{k:'c4-bangkok',t:'bangkok-hotels-list-359'},nhatrang:{k:'c208-nha-trang',t:'nha-trang-hotels-list-1777'},danang:{k:'c74-da-nang',t:'da-nang-hotels-list-1356'},singapore:{k:'c6-singapore',t:'singapore-hotels-list-73'},hongkong:{f:'c2-hong-kong',t:'hong-kong-hotels-list-58'},kualalumpur:{f:'c49-kuala-lumpur',t:'kuala-lumpur-hotels-list-315'},shanghai:{t:'shanghai-hotels-list-2'},qingdao:{t:'qingdao-hotels-list-7'},cebu:{t:'cebu-hotels-list-1239'},bohol:{t:'bohol-island-hotels-list-4257'},phuket:{t:'phuket-hotels-list-725'},bali:{t:'bali-hotels-list-723'}};
+function book(){
+  const d=BK[city]||{},cn=CT[city].name,A='?aid=150510',K='https://www.klook.com/ko/',find=w=>K+'search/result/?query='+encodeURIComponent(cn+w)+'&aid=150510';
+  const u={bed:d.k?K+'destination/'+(d.b||d.k)+'/3-hotel/'+A:'',fun:d.k||d.f?K+'destination/'+(d.k||d.f)+'/1-things-to-do/'+A:find(''),
+    esim:d.j?K+'activity/109393-japan-esim-high-speed-internet-qr-code-voucher/'+A:find(' eSIM'),trip:d.t?'https://kr.trip.com/hotels/'+d.t+'/?Allianceid=11812046&SID=338953119&trip_sub1=&trip_sub3=D22539778':''};
+  const nm={bed:cn+' 숙소',fun:cn+' 입장권·투어',esim:(d.j?'일본':cn)+' eSIM'};
+  $('bgt-h').textContent=cn+' 예약하러 가기';
+  document.querySelectorAll('#bgt-bk [data-b]').forEach(a=>{const k=a.dataset.b;a.hidden=!u[k];a.style.display=u[k]?'':'none';if(u[k])a.href=u[k];if(nm[k])a.firstElementChild.textContent=nm[k];});
+}
 function calc(){
   const n=Math.max(1,TC.num($('n').value)),ni=Math.max(0,TC.num($('nights').value)),days=ni+1;
   st={n,nights:ni,city,items:DEF.map(d=>({k:d.k,amt:TC.num($('a_'+d.k).value),cur:$('c_'+d.k).value}))};if(own)st.c=own;TC.store.set('tc_budget',st);
@@ -142,8 +165,8 @@ function calc(){
   last=`[여행 예산] ${cn} · ${n}명 ${ni}박 ${days}일\n총 ${TC.won(tot)} (1인 ${TC.won(tot/n)})\n`+rows.map(([k,v])=>`- ${k}: ${TC.won(v)}`).join('\n');
 }
 document.querySelector('main').addEventListener('input',()=>{own=TC.store.get('tc_trip',{}).c||'';calc()});
-$('city').addEventListener('change',()=>{city=$('city').value;const n=Math.max(1,TC.num($('n').value)),ni=Math.max(0,TC.num($('nights').value));fillCity(city,n,ni);DEF.forEach((d,i)=>{$('a_'+d.k).value=TC.grp(st.items[i].amt);$('c_'+d.k).value=st.items[i].cur});calc();});
-calc();TC.rates().then(r=>{R=r;calc();});
+$('city').addEventListener('change',()=>{city=$('city').value;const n=Math.max(1,TC.num($('n').value)),ni=Math.max(0,TC.num($('nights').value));fillCity(city,n,ni);DEF.forEach((d,i)=>{$('a_'+d.k).value=TC.grp(st.items[i].amt);$('c_'+d.k).value=st.items[i].cur});calc();book();});
+calc();book();TC.rates().then(r=>{R=r;calc();});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('copy').textContent='복사했어요';}catch(e){$('copy').textContent='복사가 막혔어요';}setTimeout(()=>$('copy').textContent='예산 복사하기',2000);});
 
 /* 결과가 화면 밖에 있을 때만 아래에 총액을 띄워요. 키보드가 올라가면 그 위로 */
