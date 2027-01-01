@@ -82,7 +82,7 @@
 <a data-b="bed" href="https://www.klook.com/ko/?aid=150510" rel="sponsored noopener" target="_blank"><span>숙소</span><small>클룩</small></a>
 <a data-b="fun" href="https://www.klook.com/ko/?aid=150510" rel="sponsored noopener" target="_blank"><span>입장권·투어</span><small>클룩</small></a>
 <a data-b="esim" href="https://www.klook.com/ko/wifi-sim-card/?aid=150510" rel="sponsored noopener" target="_blank"><span>eSIM</span><small>클룩</small></a>
-<p class="bgt-2"><a class="t" data-b="trip" href="https://kr.trip.com/hotels/?Allianceid=11812046&amp;SID=338953119&amp;trip_sub1=&amp;trip_sub3=D22539778" rel="sponsored noopener" target="_blank">트립닷컴 숙소</a><a class="t" href="https://kr.trip.com/flights/?Allianceid=11812046&amp;SID=338953119&amp;trip_sub1=&amp;trip_sub3=D22539778" rel="sponsored noopener" target="_blank">트립닷컴 항공권</a></p>
+<p class="bgt-2"><a class="t" data-b="trip" href="https://kr.trip.com/hotels/?Allianceid=11812046&amp;SID=338953119&amp;trip_sub1=&amp;trip_sub3=D22539778" rel="sponsored noopener" target="_blank">트립닷컴 숙소</a><a class="t" href="https://kr.trip.com/flights/?Allianceid=11812046&amp;SID=338953119&amp;trip_sub1=&amp;trip_sub3=D22539778" rel="sponsored noopener" target="_blank">트립닷컴 항공권 검색</a></p>
 </div>
 </section>
 </div>
@@ -149,7 +149,7 @@ function book(){
     esim:d.j?K+'activity/109393-japan-esim-high-speed-internet-qr-code-voucher/'+A:find(' eSIM'),trip:d.t?'https://kr.trip.com/hotels/'+d.t+'/?Allianceid=11812046&SID=338953119&trip_sub1=&trip_sub3=D22539778':''};
   const nm={bed:cn+' 숙소',fun:cn+' 입장권·투어',esim:(d.j?'일본':cn)+' eSIM'};
   $('bgt-h').textContent=cn+' 예약하러 가기';
-  document.querySelectorAll('#bgt-bk [data-b]').forEach(a=>{const k=a.dataset.b;a.hidden=!u[k];a.style.display=u[k]?'':'none';if(u[k])a.href=u[k];if(nm[k])a.firstElementChild.textContent=nm[k];});
+  document.querySelectorAll('#bgt-bk [data-b]').forEach(a=>{const k=a.dataset.b;a.hidden=!u[k];a.style.display=u[k]?'':'none';if(u[k])a.href=u[k];else a.removeAttribute('href');if(nm[k])a.firstElementChild.textContent=nm[k];});
 }
 function calc(){
   const n=Math.max(1,TC.num($('n').value)),ni=Math.max(0,TC.num($('nights').value)),days=ni+1;
