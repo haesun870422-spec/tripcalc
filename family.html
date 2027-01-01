@@ -32,6 +32,14 @@
 <script src="assets/config.js?v=202612302230"></script>
 <script src="assets/site.js?v=202701011845"></script>
 <script src="assets/family.js?v=202701011650"></script>
+<style>
+.sl{margin-top:18px}.sl h2{margin:0}.sl-p{margin:6px 0 4px}
+.sl-c{padding:16px 0;border-top:1px solid var(--rule)}.sl-c h3{margin:0 0 8px;font-size:19px}
+.sl-c dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}.sl-c dt{color:var(--mute);font-size:15px}.sl-c dd{margin:0;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.sl-c>p{margin:8px 0 0;font-size:15px;color:var(--mute)}
+.sl .sl-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.sl-b a{display:flex;justify-content:center;align-items:center;gap:5px;min-height:48px;border-radius:999px;background:var(--signal);color:var(--signal-ink);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}.sl-b small{font-size:12px;font-weight:500;opacity:.85}
+#sl-go{width:100%;margin:4px 0 10px}
+</style>
 </head>
 <body>
 <nav class="nav n2" aria-label="주요 메뉴"><div class="topbar"><div class="wrap">
@@ -64,10 +72,17 @@
 <div class="cta-row"><button type="button" class="btn" id="fm-cp">단톡방에 보낼 글 복사</button><a class="btn-ghost" href="plan">준비물과 일정 정리하기</a></div>
 <p class="note" id="fm-m" role="status"></p>
 </section>
+<section class="card sl" id="seol" aria-labelledby="sl-h">
+<h2 id="sl-h">설 연휴에 가면 얼마예요?</h2>
+<p class="sl-p">2월 6일(토)~9일(화), 연차 없이 3박 4일. <b id="sl-w">2명</b> 총액이에요.</p>
+<div id="sl-r"></div>
+<button type="button" class="btn-ghost" id="sl-go">모든 도시를 설 연휴 조건으로 보기</button>
+<p class="note">1.5배는 연휴에 표가 비싸질 때를 어림한 예시예요. 실제 항공권 가격을 먼저 확인하세요. 클룩 버튼은 제휴 링크라 예약하면 운영자가 수수료를 받지만, 내는 가격은 같아요.</p>
+</section>
 <div data-aff="flight,hotel,tour,esim" class="aff"></div>
 <article class="article">
 <h2>더 알아보기</h2>
-<details class="fold"><summary>2027년 설 연휴에 간다면</summary><div><p>설 연휴는 2월 6일(토)부터 9일(화)까지 나흘이에요. 연차를 안 써도 3박 4일이 돼요. 10~12일 사흘을 쉬면 14일까지 아흐레를 이어 쉴 수 있어요.</p>
+<details class="fold"><summary>설 연휴에 알아 둘 것</summary><div><p>10~12일 사흘을 쉬면 14일까지 아흐레를 이어 쉴 수 있어요.</p>
 <ul><li><b>많이 예약한 곳:</b> 모두투어가 집계한 설 연휴 상품은 일본 32.6%, 동남아 31.7%, 중국 13.8% 순이에요(<a href="http://www.ttlnews.com/news/articleView.html?idxno=3167527" rel="noopener">기사</a>).</li>
 <li><b>항공권부터 확인:</b> 위 계산은 평소 가격이라 연휴 표는 더 비쌀 수 있어요. 실제로 본 가격에 맞춰 1.5배나 2배를 눌러 보세요. 인원이 많을수록 항공권 차이가 총액을 크게 바꿔요.</li>
 <li><b>현지 휴무:</b> 베트남, 대만, 중국도 음력설을 쇠어요. 문 닫는 식당과 가게가 있으니 숙소 근처에서 먹을 곳을 미리 봐 두세요.</li></ul></div></details>
@@ -109,12 +124,19 @@ $('fm-i').innerHTML=`<p><b>고른 것</b> ${on.join(', ')}</p><p><b>기본으로
 +T(!sh,'쇼핑',sh?`어른 1인 ${rg(u=>u[5])}`:'뺐어요',sh?'위 “더 맞추기”에서 뺄 수 있어요':'')
 +T(0,'eSIM·보험',`1인 ${rg(u=>u[6])}`)+T(0,'예비비',`1인 ${rg(u=>u[7])}`,'갑자기 쓸 돈')
 +`</table><p class="note">안 들어간 돈: 집에서 인천공항까지 오가는 값, 여권 만드는 값, 면세점 쇼핑.</p></details>`};
+/* 설 연휴 칸: 위에서 고른 인원으로 3박 4일, 평소 항공권과 1.5배를 나란히 보여 줘요 */
+const SL={fukuoka:'c5209-fukuoka',osaka:'c29-osaka',danang:'c74-da-nang'};
+const seol=st=>{$('sl-w').textContent=who().replace(/, \d+박 \d+일$/,'');
+$('sl-r').innerHTML=Object.keys(SL).map(c=>{const a=F.calc(c,{...st,n:3,u:1}),b=F.calc(c,{...st,n:3,u:1.5}),k='https://www.klook.com/ko/destination/'+SL[c]+'/',x=' rel="sponsored noopener" target="_blank">';
+return`<div class="sl-c"><h3>${a.name}</h3><dl><div><dt>평소 항공권</dt><dd>${w(a.t)}</dd></div><div><dt>항공권 1.5배면</dt><dd>${w(b.t)}</dd></div></dl>${c==='danang'?'<p>베트남도 이때 음력설이라 문 닫는 가게가 있어요.</p>':''}<p class="sl-b"><a href="${k}3-hotel/?aid=150510"${x}${a.name} 숙소 <small>클룩</small></a><a href="${k}1-things-to-do/?aid=150510"${x}입장권·투어 <small>클룩</small></a></p></div>`}).join('')};
+$('sl-go').addEventListener('click',()=>{S.n=3;S.u=1.5;draw();$('fm-h').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})});
 const draw=()=>{
 const st=cond(),q=F.queryFor(st);
 R=F.rank(st);
 const m=R[R.length-1].t;
 $('fm-r').innerHTML=R.map(x=>`<li><a href="${x.id}-cost?${q}"><b>${x.name}</b><span class="fm-w">${w(x.t)}</span><i style="width:${(x.t/m*100).toFixed(1)}%"></i><small>${S.a>1&&!S.k&&!S.b?'<b>1인당 약 '+w(x.t/S.a)+'</b> ':''}<span>${[['항공',x.air],['숙소',x.h],['식비',x.f],[F.VN[x.vk],x.v],['그 외',x.e]].map(([k,v])=>`<u>${k} ${Math.round(v/1e4)}만</u>`).join(', ')}</span>${x.moved?`<em>${F.VN[S.v]}로 다니기 어려워 ${F.VN[x.vk]}${x.vk==='grab'?'으':''}로 계산했어요</em>`:''}</small></a></li>`).join('');
 $('fm-h').textContent=who()+' 총액';$('fm-opt-s').textContent=[S.t,S.m?'한 끼 '+man(S.m)+'만 원':'물가대로',S.v?F.VN[S.v]:'교통 맞춤'].join(' · ');info();for(const k in L)$('f-'+k).textContent=S[k];$('fm-m').textContent='';
+seol(st);
 document.querySelectorAll('#fm [data-c]').forEach(b=>b.setAttribute('aria-pressed',String(S[b.dataset.c])===b.dataset.v));
 document.querySelectorAll('#fm [data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===[S.a,S.k,S.b].join()));
 document.querySelectorAll('#fm [data-d]').forEach(b=>b.disabled=S[b.dataset.k]===L[b.dataset.k][b.dataset.d>0?1:0])};
